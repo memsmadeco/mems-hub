@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mems Hub</title>
+<meta name="claude:search" content="A business hub for a vintage photo booth company and its 3D printing studio: today's events, an inquiry pipeline board, a booth calendar, invoices and payments, studio orders, team roles, and a socials section with Instagram insights, a 30-day post plan, an ads tracker, a growth checklist and a brand kit. Deep brown and off-white, with a monogram header. Works like a small CRM, booking dashboard and back office in one page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for three owners and booth staff: calm, exact, a little ceremonial like the brand
+   IDEA the booth's own photo strip and its brown drapes: events read like strip frames, the header is the drape
+   PICTURE the run of upcoming events as large hanging dates, each framed like a print strip
+   COLOUR off-white paper, brand brown #431214 dominant, caramel support, rose for anything overdue
+   TYPE Bodoni Moda (matches the wordmark) + Jost
+   LAYOUT brown band with wordmark and tabs; each tab a full-width working view; stacks to one column under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#160b0b);--card:light-dark(#fff,#211212);--ink:light-dark(#2a1012,#f3e9e1);--soft:light-dark(#7b6461,#bba7a2);--line:light-dark(#e7dcd3,#3a2526);--brown:#431214;--band:light-dark(#431214,#2a0d0e);--cara:light-dark(#9a6a4b,#c99a77);--sand:light-dark(#cdb08c,#8e7558);--rose:light-dark(#b3424e,#ec8a93);--ok:light-dark(#4f6b45,#9dc08f);--tint:light-dark(#f3ebe3,#2a1818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);text-wrap:balance}
+h3{font-size:21px}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f6ece4;padding:18px max(4vw,16px) 0;position:relative}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.mark{width:44px;height:46px;background:#f6ece4;-webkit-mask:url(mark.png) center/contain no-repeat;mask:url(mark.png) center/contain no-repeat;flex:none}
+.word{font-family:"Bodoni Moda",Georgia,serif;font-size:26px;letter-spacing:.04em}
+.word small{display:block;font:14px Jost,sans-serif;letter-spacing:0;opacity:.75}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:14px}
+.who select{background:transparent;border:1px solid #f6ece480;border-radius:8px;padding:8px 10px;min-height:40px;color:#f6ece4}
+.who option{color:#2a1012}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
+nav a{flex:none;color:#f6ece4;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cara);outline-offset:2px}
+.quiet{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:22px}
+.quiet b{color:var(--cara)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--brown);background:var(--brown);color:#f6ece4;cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.15)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:24px}
+.fig1{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fig1 b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;white-space:nowrap}
+.fig1 span{color:var(--soft);font-size:14px}
+.fig1.hot b{color:var(--rose)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.strip:hover .nm{text-decoration:underline}
+.day{font-family:"Bodoni Moda",Georgia,serif;text-align:center;width:78px;border:1.5px solid var(--brown);border-radius:10px;padding:6px 0 8px;background:var(--card)}
+:root[data-theme=dark] .day{border-color:var(--cara)}
+.day b{display:block;font-size:34px;line-height:1}
+.day span{font:500 13px Jost,sans-serif;color:var(--soft)}
+.nm{font-weight:600;font-size:17px}
+.meta{color:var(--soft);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.b-Marquee{background:var(--brown);color:#f6ece4;border-color:var(--brown)}
+.tag.b-Heirloom{background:var(--cara);color:#fff;border-color:var(--cara)}
+.tag.b-Keepsake{background:var(--sand);color:#2a1012;border-color:var(--sand)}
+.tag.warn{border-color:var(--rose);color:var(--rose)}
+.tag.good{border-color:var(--ok);color:var(--ok)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel+.panel{margin-top:16px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--brown);flex:none}
+.row .grow{flex:1}
+.empty{color:var(--soft);padding:12px 0}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:var(--tint);border-radius:14px;padding:12px;scroll-snap-align:start;min-height:200px}
+.col h3{font-size:18px;display:flex;justify-content:space-between;margin-bottom:10px}
+.col h3 span{font:500 14px Jost,sans-serif;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
+.card:hover{border-color:var(--cara)}
+.card .nm{font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters input,.filters select,dialog input,dialog select,dialog textarea,.addf input,.addf select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+.filters input{flex:1 1 220px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:13px;color:var(--soft);text-align:center;padding:4px}
+.cell{min-height:92px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px}
+.cell.out{opacity:.4}
+.cell.today{border-color:var(--brown);border-width:2px}
+.cell .n{font-weight:600}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:2px 6px;margin-top:3px;font-size:12.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--tint)}
+.ev.b-Marquee{background:var(--brown);color:#f6ece4}.ev.b-Heirloom{background:var(--cara);color:#fff}.ev.b-Keepsake{background:var(--sand);color:#2a1012}
+.ev.clash{outline:2px solid var(--rose)}
+.calnav{display:flex;gap:8px;align-items:center}
+.calnav b{font-family:"Bodoni Moda",Georgia,serif;font-size:22px;min-width:9ch;text-align:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--tint)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cards3 ul{margin:8px 0 0;padding-left:18px}
+.addf{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.addf input{flex:1 1 160px}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,96vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#1a0a0ab3}
+dialog form{padding:20px}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.fg label{display:flex;flex-direction:column;font-size:14px;color:var(--soft);gap:4px}
+.fg label.w{grid-column:1/-1}
+.fg input,.fg select,.fg textarea{color:var(--ink)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:6px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px;color:var(--ink);flex-direction:row}
+.checks input{width:20px;height:20px;accent-color:var(--brown)}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brown);color:#f6ece4;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordmark.png) center/contain no-repeat;mask:url(wordmark.png) center/contain no-repeat;opacity:.85}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{min-height:44px;padding:8px 18px;border:0;background:var(--card);cursor:pointer;font-weight:500}
+.seg button[aria-pressed]{background:var(--brown);color:#f6ece4}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.subnav a{padding:10px 16px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;min-height:44px}
+.subnav a[aria-current]{background:var(--brown);border-color:var(--brown);color:#f6ece4}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.post{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.post.done{opacity:.6}
+.day.sm{width:58px}.day.sm b{font-size:26px}
+.cap{white-space:pre-wrap;font-size:14.5px;background:var(--tint);border-radius:8px;padding:8px 10px;margin:8px 0 0}
+.prow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prow select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 8px;font-size:15px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14.5px}
+.logos{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0}
+.lg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.mark.big{width:96px;height:100px;background:var(--brown)}
+:root[data-theme=dark] .mark.big,:root[data-theme=dark] .wm.big{background:#f3e9e1}
+.wm.big{width:220px;height:110px;background:var(--brown);-webkit-mask:url(wordmark.png) center/contain no-repeat;mask:url(wordmark.png) center/contain no-repeat}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mark.big,:root:not([data-theme=light]) .wm.big{background:#f3e9e1}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.swc{display:grid;grid-template-columns:36px 1fr;gap:0 10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;min-height:52px}
+.swc i{grid-row:span 2;width:36px;height:36px;border-radius:8px;border:1px solid var(--line)}
+.swc b{font-size:14px;font-weight:600}.swc span{font-size:13px;color:var(--soft)}
+.tpl{border-top:1px solid var(--line);padding:12px 0}.tpl:first-of-type{border-top:0}.tpl .btn{margin-top:8px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.word{font-size:22px}.who{margin-left:0;width:100%}.fg,.checks{grid-template-columns:minmax(0,1fr)}.cell{min-height:64px;padding:3px}.ev{font-size:11px;padding:1px 3px}.day{width:64px}.day b{font-size:28px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="mark" role="img" aria-label="Mems Made Co monogram"></div>
+  <div class="word">Mems Hub<small>Mems Made Co · Photo Booth · Mems Studio</small></div>
+  <label class="who">Viewing as
+   <select id="who"><option>Rim</option><option>Nafisa</option><option>Khadeeja</option><option>Booth staff</option></select>
+  </label>
+ </div>
+ <nav class="wrap" id="nav" aria-label="Hub sections"></nav>
+</header>
+<main class="band"><div class="wrap">
+ <div class="quiet" id="quiet"><b>Quiet mode</b><span>Hub automations are off. Your daily sweep is still the one sending briefs and logging payments. Edit freely here; nothing is emailed or posted.</span></div>
+ <div id="view"><p class="empty">Opening the Hub…</p></div>
+</div></main>
+<footer class="band"><div class="wrap"><div class="wm" role="img" aria-label="Mems Made Co wordmark"></div><span>HQ for Mems Made Co. Data is shared with everyone this page is shared with: share it with the team only. Contact: contact@memsmadeco.com</span></div></footer>
+
+<dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const STAGES=['New','Replied','Quoted','Confirming','Booked','Wrapped','Lost'];
+const STAGE_NOTE={New:'Reply within 24 hours',Replied:'Waiting on them',Quoted:'Follow up in 3 days',Confirming:'Pin down date, booth, package',Booked:'Deposit in, prep the event',Wrapped:'Event done',Lost:'Closed'};
+const BOOTHS=['The Marquee','The Heirloom','The Keepsake','Undecided'];
+const OWNERS=['Rim','Nafisa','Khadeeja','Both'];
+const SOURCES=['Google Form','Instagram','Email','Phone / Text','Website','Referral','Event'];
+const METHODS=['Zelle','Venmo','Cash','Card','Ramp'];
+const PREP=[['template','Print template designed'],['be','Event set up in Booth.Events'],['attract','Attract screen ready'],['drapes','Drapes sewn and pressed'],['stand','Contact paper / stand packed'],['dolly','Dolly wagon packed'],['confirm','Final details confirmed with client'],['staff','Attendant assigned']];
+const TABS=[['today','Today'],['pipeline','Pipeline'],['calendar','Calendar'],['money','Money'],['studio','Mems Studio'],['social','Socials'],['team','Team & tasks']];
+const STAFF_TABS=['today','calendar','team'];
+const PILLARS=['Strip reveal','Guest reactions','Event recap','Behind the scenes','Strip trends','Promo / offer','Educational','Client testimonial'];
+const STUDIO_ST=['Idea','Designing','Printing','Ready','Delivered'];
+const D={clients:[],payments:[],invoices:[],tasks:[],studio:[],posts:[],insights:[],ads:[],growth:[],collabs:[],topposts:[]};
+const $=s=>document.querySelector(s);
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=ymd(new Date());
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const days=s=>s?Math.round((pd(s)-pd(TODAY))/864e5):null;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=s=>{const d=pd(s);return d?MON[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():''):'No date'};
+const money=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:(+n%1)?2:0,maximumFractionDigits:2});
+const bk=b=>(b||'').replace('The ','');
+const paidFor=c=>D.payments.filter(p=>p.client===c.id).reduce((a,p)=>a+(+p.amount||0),0);
+const owed=c=>Math.max(0,(+c.total||0)-paidFor(c));
+const nameOf=id=>(D.clients.find(c=>c.id===id)||{}).name||'';
+let who='Rim',db=null,canWrite=true,calMonth=null;
+try{who=localStorage.getItem('memsWho')||'Rim'}catch(_){}
+$('#who').value=who;
+$('#who').addEventListener('change',ev=>{who=ev.target.value;try{localStorage.setItem('memsWho',who)}catch(_){}render()});
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+const route=()=>{let h=location.hash.slice(1);if(h==='marketing'||h.startsWith('social-'))h='social';if(!TABS.some(t=>t[0]===h))h='today';if(who==='Booth staff'&&!STAFF_TABS.includes(h))h='today';return h};
+
+function nav(){const r=route();$('#nav').innerHTML=TABS.filter(t=>who!=='Booth staff'||STAFF_TABS.includes(t[0])).map(([k,l])=>`<a href="#${k}"${k===r?' aria-current="page"':''}>${l}</a>`).join('')}
+function render(){nav();const r=route();$('#view').innerHTML=V[r]();if(r==='calendar')bindCal();if(r==='social')drawChart()}
+
+const evTags=c=>`<div class="tags">${c.booth&&c.booth!=='Undecided'?`<span class="tag b-${e(bk(c.booth))}">${e(c.booth)}</span>`:'<span class="tag warn">Booth undecided</span>'}${c.pkg?`<span class="tag">${e(c.pkg)}</span>`:''}${who!=='Booth staff'&&c.stage==='Booked'?(owed(c)>0?`<span class="tag warn">${money(owed(c))} due</span>`:(+c.total?'<span class="tag good">Paid in full</span>':'<span class="tag warn">No price set</span>')):''}${prepLeft(c)?`<span class="tag">${prepLeft(c)} prep left</span>`:''}</div>`;
+const prepLeft=c=>c.stage==='Booked'?PREP.filter(([k])=>!(c.prep||{})[k]).length:0;
+const strip=c=>{const d=pd(c.date);return `<div class="strip" data-open="${e(c.id)}" tabindex="0"><div class="day"><span>${d?MON[d.getMonth()]:'—'}</span><b>${d?d.getDate():'?'}</b><span>${d?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:''}</span></div><div><div class="nm">${e(c.name)}</div><div class="meta">${e([c.type,c.time,c.venue].filter(Boolean).join(' · '))}${days(c.date)!==null?` · in ${days(c.date)} day${days(c.date)===1?'':'s'}`:''}</div>${evTags(c)}</div></div>`};
+
+const V={
+today(){
+ const up=D.clients.filter(c=>c.stage==='Booked'&&c.date&&days(c.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
+ const staff=who==='Booth staff';
+ const newOnes=D.clients.filter(c=>c.stage==='New');
+ const fol=D.clients.filter(c=>!['Booked','Wrapped','Lost'].includes(c.stage)&&c.next&&days(c.next)<=0);
+ const due=up.filter(c=>owed(c)>0);
+ const myTasks=D.tasks.filter(t=>!t.done&&(staff?t.who==='Booth staff':(t.who===who||t.who==='Everyone'))).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+ const wk=up.filter(c=>days(c.date)<=14);
+ return `<div class="top"><div><h2>${up.length?`${wk.length} event${wk.length===1?'':'s'} in the next two weeks`:'No booked events ahead'}</h2><p>Good day, ${e(who)}. Booked events, what's owed, and what needs a reply today.</p></div>${staff?'':'<button class="btn" type="button" data-new>New inquiry</button>'}</div>
+ ${staff?'':`<div class="figs"><div class="fig1"><b>${up.length}</b><span>booked events ahead</span></div><div class="fig1 ${newOnes.length?'hot':''}"><b>${newOnes.length}</b><span>new inquiries to answer</span></div><div class="fig1 ${fol.length?'hot':''}"><b>${fol.length}</b><span>follow-ups due today</span></div><div class="fig1"><b>${money(due.reduce((a,c)=>a+owed(c),0))}</b><span>balances still owed</span></div></div>`}
+ <div class="grid2"><section><h3>Upcoming events</h3>${up.map(strip).join('')||'<p class="empty">Nothing booked yet.</p>'}</section>
+ <aside>${staff?'':`<div class="panel"><h3>Needs a reply</h3>${[...newOnes,...fol].map(c=>`<div class="row" data-open="${e(c.id)}" style="cursor:pointer"><div class="grow"><div class="nm" style="font-size:15px">${e(c.name)}</div><div class="meta">${e(c.stage)} · ${e(c.source||'')} · event ${e(fd(c.date))}${c.owner?' · '+e(c.owner):''}</div></div></div>`).join('')||'<p class="empty">All caught up.</p>'}</div>`}
+ <div class="panel"><h3>${staff?'Staff tasks':'Your tasks'}</h3>${myTasks.slice(0,8).map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}</div></aside></div>`},
+
+pipeline(){
+ const q=(V.q||'').toLowerCase(),o=V.o||'';
+ const list=D.clients.filter(c=>(!q||JSON.stringify(c).toLowerCase().includes(q))&&(!o||c.owner===o));
+ return `<div class="top"><div><h2>Inquiry pipeline</h2><p>Every client from first message to wrap-up. Click a card to edit it, move its stage, tick prep and copy a reply.</p></div><button class="btn" type="button" data-new>New inquiry</button></div>
+ <div class="filters"><input id="q" type="search" placeholder="Search name, venue, phone…" value="${e(V.q||'')}" aria-label="Search clients"><select id="o" aria-label="Owner"><option value="">All owners</option>${OWNERS.map(x=>`<option${x===o?' selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="board">${STAGES.map(s=>{const cs=list.filter(c=>c.stage===s).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));return `<div class="col"><h3>${s}<span>${cs.length}</span></h3><div class="meta" style="margin:-6px 0 10px">${STAGE_NOTE[s]}</div>${cs.map(c=>`<button class="card" type="button" data-open="${e(c.id)}"><div class="nm">${e(c.name)}</div><div class="meta">${e(fd(c.date))}${c.booth&&c.booth!=='Undecided'?' · '+e(bk(c.booth)):''}${+c.total?' · '+money(c.total):''}</div>${s==='Lost'&&c.lost?`<div class="meta">${e(c.lost)}</div>`:''}${c.next&&!['Booked','Wrapped','Lost'].includes(s)?`<div class="meta" style="color:${days(c.next)<=0?'var(--rose)':'inherit'}">Follow up ${e(fd(c.next))}</div>`:''}</button>`).join('')}</div>`}).join('')}</div>`},
+
+calendar(){
+ const base=calMonth||(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})();calMonth=base;
+ const start=new Date(base);start.setDate(1-base.getDay());
+ const evs=D.clients.filter(c=>c.date&&['Booked','Wrapped','Confirming','Quoted'].includes(c.stage));
+ const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d);const es=evs.filter(c=>c.date===k);
+  cells.push(`<div class="cell${d.getMonth()!==base.getMonth()?' out':''}${k===TODAY?' today':''}"><span class="n">${d.getDate()}</span>${es.map(c=>{const clash=c.booth!=='Undecided'&&es.filter(x=>x.booth===c.booth&&x.stage==='Booked').length>1;return `<button type="button" class="ev b-${e(bk(c.booth))}${clash?' clash':''}" data-open="${e(c.id)}" title="${e(c.name)}">${c.stage==='Booked'||c.stage==='Wrapped'?'':'? '}${e(c.name.split(/ [—-] /)[0])}</button>`}).join('')}</div>`)}
+ return `<div class="top"><div><h2>Booth calendar</h2><p>Booked and past events in their booth's colour. A "?" means quoted or confirming, so the date isn't held yet. A rose outline means one booth is booked twice that day.</p></div><div class="calnav"><button class="btn ghost" type="button" id="pm" aria-label="Previous month">‹</button><b>${MON[base.getMonth()]} ${base.getFullYear()}</b><button class="btn ghost" type="button" id="nm" aria-label="Next month">›</button></div></div>
+ <div class="tags" style="margin-bottom:12px"><span class="tag b-Marquee">The Marquee</span><span class="tag b-Heirloom">The Heirloom</span><span class="tag b-Keepsake">The Keepsake</span><span class="tag">Booth undecided</span></div>
+ <div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="h">${x}</div>`).join('')}${cells.join('')}</div>`},
+
+money(){
+ const yr=String(new Date().getFullYear());
+ const got=D.payments.filter(p=>(p.date||'').startsWith(yr)).reduce((a,p)=>a+(+p.amount||0),0);
+ const open=D.clients.filter(c=>c.stage==='Booked'&&owed(c)>0);
+ const nums=D.invoices.map(i=>parseInt(String(i.num).replace(/\D/g,''))||0);const next='#'+String(Math.max(1016,...nums)+1).padStart(5,'0');
+ const byM={};D.payments.forEach(p=>{byM[p.method||'Other']=(byM[p.method||'Other']||0)+(+p.amount||0)});
+ return `<div class="top"><div><h2>${money(got)} collected in ${yr}</h2><p>Payments logged by hand while the Hub is in quiet mode. Next invoice number is <b>${next}</b>.</p></div></div>
+ <div class="figs"><div class="fig1"><b>${money(open.reduce((a,c)=>a+owed(c),0))}</b><span>owed on ${open.length} booked event${open.length===1?'':'s'}</span></div>${Object.entries(byM).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="fig1"><b>${money(v)}</b><span>via ${e(m)}</span></div>`).join('')}</div>
+ <div class="grid2"><section class="panel"><h3>Invoices</h3><div class="scroll"><table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>Event</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>${[...D.invoices].sort((a,b)=>String(b.num).localeCompare(String(a.num))).map(i=>`<tr><td>${e(i.num)}</td><td>${e(i.name)}${i.flag?`<div class="meta" style="color:var(--rose)">${e(i.flag)}</div>`:''}</td><td>${e(i.event?fd(i.event):'—')}</td><td class="n">${money(i.total)}</td><td>${e(i.status)}</td></tr>`).join('')}</tbody></table></div></section>
+ <aside class="panel"><h3>Log a payment</h3><div class="addf"><select id="pc" aria-label="Client">${D.clients.filter(c=>['Booked','Confirming','Wrapped'].includes(c.stage)).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${e(c.id)}">${e(c.name)}</option>`).join('')}</select><input id="pa" type="number" step="0.01" min="0" placeholder="Amount" aria-label="Amount"><select id="pm2" aria-label="Method">${METHODS.map(m=>`<option>${m}</option>`).join('')}</select><input id="pdte" type="date" value="${TODAY}" aria-label="Date"><button class="btn" type="button" id="padd">Add payment</button></div>
+ <h3 style="margin-top:18px">Recent payments</h3>${[...D.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,12).map(p=>`<div class="row"><div class="grow">${e(nameOf(p.client)||p.name||'')}<div class="meta">${e(fd(p.date))} · ${e(p.method||'')}${p.note?' · '+e(p.note):''}</div></div><b style="white-space:nowrap">${money(p.amount)}</b></div>`).join('')||'<p class="empty">No payments logged.</p>'}</aside></div>`},
+
+studio(){
+ return `<div class="top"><div><h2>Mems Studio</h2><p>3D printing orders, the keychain bar for The Keepsake, and custom pieces. Led by Khadeeja.</p></div></div>
+ <div class="board">${STUDIO_ST.map(s=>{const os=D.studio.filter(o=>o.status===s);return `<div class="col"><h3>${s}<span>${os.length}</span></h3>${os.map(o=>`<div class="card"><div class="nm">${e(o.item)}</div><div class="meta">${e([o.client,o.qty?o.qty+' pcs':'',o.due?'due '+fd(o.due):'',+o.price?money(o.price):''].filter(Boolean).join(' · '))}</div><div class="tags">${STUDIO_ST.filter(x=>x!==s).map(x=>`<button type="button" class="tag" style="cursor:pointer;background:none" data-so="${e(o.id)}" data-st="${x}">→ ${x}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')}</div>
+ <div class="panel" style="margin-top:16px"><h3>New studio order</h3><div class="addf"><input id="si" placeholder="Item, e.g. 120 name keychains"><input id="sc" placeholder="Client or event"><input id="sq" type="number" min="0" placeholder="Qty"><input id="sp" type="number" step="0.01" min="0" placeholder="Price"><input id="sd" type="date" aria-label="Due date"><button class="btn" type="button" id="sadd">Add order</button></div></div>`},
+
+social(){
+ const sub=(location.hash.slice(1).match(/^social-(\w+)/)||[])[1]||'instagram';
+ const SUBS=[['instagram','Instagram insights'],['facebook','Facebook Page insights'],['plan','30-day plan'],['ads','Ads'],['growth','Growth plan'],['brand','Brand kit']];
+ return `<nav class="subnav" aria-label="Socials">${SUBS.map(([k,l])=>`<a href="#social-${k}"${k===sub?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`+(S[sub==='insights'?'instagram':sub]||S.instagram)()},
+
+team(){
+
+ const open=D.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+ const done=D.tasks.filter(t=>t.done);
+ return `<div class="top"><div><h2>Team, roles and tasks</h2><p>One umbrella: HQ, the Photo Booth division and Mems Studio. Reply to every inquiry within 24 hours, leave a handoff note on every handover, and meet for 20 minutes each week.</p></div></div>
+ <div class="cards3">
+ <div class="panel"><h3>Rim</h3><div class="meta">Product, tech and brand</div><ul><li>Booths: The Marquee, The Heirloom, The Keepsake</li><li>Printing, Booth.Events, website, quote generator</li><li>Design and pricing</li><li>Inbox: email, Google Form, website</li></ul></div>
+ <div class="panel"><h3>Nafisa</h3><div class="meta">Marketing and growth</div><ul><li>Instagram and Facebook: 3 posts a week, daily stories</li><li>Ads, partnerships, reviews</li><li>Inbox: Instagram/Facebook DMs, Google Voice texts</li></ul></div>
+ <div class="panel"><h3>Khadeeja</h3><div class="meta">Mems Studio lead</div><ul><li>3D design and printing</li><li>Keychains for The Keepsake</li><li>Website, SEO, AI tools and automations</li></ul></div>
+ <div class="panel"><h3>Booth staff</h3><div class="meta">Event day</div><ul><li>Arrive 60 minutes early, set up drapes and booth</li><li>Test print and test share before guests arrive</li><li>Keep paper and the printer stocked; tidy props</li><li>Pack down, photograph the setup, text the owner on the way out</li></ul></div>
+ </div>
+ <div class="grid2" style="margin-top:20px"><section class="panel"><h3>Open tasks</h3>${open.map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}
+ <div class="addf"><input id="tt" placeholder="New task"><select id="tw" aria-label="Who">${['Rim','Nafisa','Khadeeja','Everyone','Booth staff'].map(x=>`<option${x===who?' selected':''}>${x}</option>`).join('')}</select><input id="td" type="date" aria-label="Due"><button class="btn" type="button" id="tadd">Add task</button></div></section>
+ <aside class="panel"><h3>Done</h3>${done.slice(-10).reverse().map(taskRow).join('')||'<p class="empty">Nothing ticked off yet.</p>'}</aside></div>`}
+};
+const KPI=[['followers','Followers'],['reach','Accounts reached'],['views','Views'],['interactions','Interactions'],['visits','Profile visits'],['clicks','Link clicks'],['dms','DMs / inquiries']];
+const igInq=()=>D.clients.filter(c=>/insta/i.test(c.source||'')||/instagram/i.test(c.notes||'')&&/heard via:? *instagram/i.test(c.notes||''));
+const S={
+instagram(){S.plat='Instagram';return S.insights()},
+facebook(){S.plat='Facebook';return S.insights()},
+insights(){
+ const plat=S.plat||'Instagram';const ins=D.insights.filter(r=>(r.platform||'Instagram')===plat).sort((a,b)=>(a.week||'').localeCompare(b.week||''));
+ const tops=D.topposts.filter(r=>r.platform===plat).sort((a,b)=>(+b.views||0)-(+a.views||0)).slice(0,8);
+ const last=ins[ins.length-1],prev=ins[ins.length-2];
+ const ch=k=>last&&prev&&prev[k]!==''&&last[k]!==''?(+last[k]-(+prev[k])):null;
+ const igLeads=D.clients.filter(c=>/heard via:? *instagram|how they heard: *instagram/i.test(c.notes||'')||c.source==='Instagram');
+ const booked=igLeads.filter(c=>['Booked','Wrapped'].includes(c.stage));
+ return `<div class="top"><div><h2>${last?`${plat}: ${(+last.followers||0).toLocaleString()} followers${ch('followers')!==null?`, ${ch('followers')>=0?'up':'down'} ${Math.abs(ch('followers')).toLocaleString()} this week`:''}`:`${plat} insights`}</h2><p>${plat==='Instagram'?'@memsmadeco':'Mems Made Co. Facebook Page'}, week by week. Claude fills this in from Windsor.ai; you can also type numbers or upload an Insights screenshot.${last&&last.src?` Source: ${e(last.src)}.`:''}</p></div><button class="btn" type="button" id="insNew">Add this week</button></div>
+ <div class="figs">${KPI.slice(1).map(([k,l])=>`<div class="fig1"><b>${last&&last[k]!==''&&last[k]!=null?(+last[k]).toLocaleString():'—'}</b><span>${l}${ch(k)!==null?` · ${ch(k)>=0?'+':''}${ch(k).toLocaleString()}`:''}</span></div>`).join('')}</div>
+ <div class="grid2"><section class="panel"><h3>${plat} followers over time</h3><div class="fig" id="chartBox" style="min-height:260px"><svg id="chart" role="img" aria-label="Followers by week"></svg></div>${ins.length?'':'<p class="empty">No weeks logged yet. Add your first week to start the chart.</p>'}
+ <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Week of</th>${KPI.map(([,l])=>`<th class="n">${l}</th>`).join('')}</tr></thead><tbody>${ins.slice().reverse().map(r=>`<tr class="click" data-ins="${e(r.id)}"><td style="white-space:nowrap">${e(fd(r.week))}</td>${KPI.map(([k])=>`<td class="n">${r[k]===''||r[k]==null?'—':(+r[k]).toLocaleString()}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+ <aside><div class="panel"><h3>Top ${plat} posts</h3>${tops.map(t=>`<div class="row"><span class="grow">${t.url&&/^https:\/\//.test(t.url)?`<a href="${e(t.url)}">${e(t.text||'(no caption)')}</a>`:e(t.text||'(no caption)')}<span class="meta" style="display:block">${e(fd(t.date))} · ${(+t.engagements||0).toLocaleString()} interactions</span></span><b style="white-space:nowrap">${(+t.views||0).toLocaleString()} views</b></div>`).join('')||'<p class="empty">No posts pulled yet.</p>'}</div>
+ ${plat==='Instagram'?`<div class="panel"><h3>Instagram to bookings</h3><p class="meta">From the pipeline: inquiries that said they found you on Instagram.</p><div class="figs" style="margin:10px 0 0"><div class="fig1"><b>${igLeads.length}</b><span>inquiries from Instagram</span></div><div class="fig1"><b>${booked.length}</b><span>booked</span></div></div></div>
+ <div class="panel"><h3>Booth guests, all time</h3><p class="meta">From Booth.Events as of Dec 10. Each share is a chance to send a guest to @memsmadeco.</p><div class="row"><span class="grow">Guest sessions</span><b>1,292</b></div><div class="row"><span class="grow">Photos and GIFs</span><b>5,623</b></div><div class="row"><span class="grow">Text shares</span><b>980</b></div><div class="row"><span class="grow">Gallery visits</span><b style="color:var(--rose)">165</b></div><p class="meta">Only 1 in 6 shares leads to a gallery visit. The fix is in the growth plan: logo, handle and hashtag on every share.</p></div>`:''}</aside></div>`},
+plan(){
+ const ps=[...D.posts].sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+ const st=['Idea','Filming','Editing','Scheduled','Posted'];
+ const done=ps.filter(p=>p.status==='Posted').length;
+ const nx=ps.filter(p=>p.date>=TODAY&&p.status!=='Posted').slice(0,1)[0];
+ return `<div class="top"><div><h2>${done} of ${ps.length} planned posts are live</h2><p>Dec 11 to Jan 9: 4–5 Reels and 1 carousel a week, a story every day, built around your booked events and Ramadan bookings. ${nx?`Next up: <b>${e(fd(nx.date))}</b>, ${e(nx.title)}.`:''}</p></div></div>
+ <div class="tags" style="margin-bottom:12px">${['Reel','Carousel','Story'].map(f=>`<span class="tag">${ps.filter(p=>p.format===f).length} ${f.toLowerCase()}s</span>`).join('')}</div>
+ <div class="plan">${ps.map(p=>{const d=pd(p.date);return `<article class="post${p.status==='Posted'?' done':''}"><div class="day sm"><span>${d?MON[d.getMonth()]:''}</span><b>${d?d.getDate():'?'}</b><span>${d?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:''}</span></div><div><div class="tags" style="margin:0 0 4px"><span class="tag ${p.format==='Reel'?'b-Marquee':p.format==='Carousel'?'b-Heirloom':'b-Keepsake'}">${e(p.format||'Post')}</span><span class="tag">${e(p.pillar||'')}</span></div><div class="nm" style="font-size:16px">${e(p.title)}</div>${p.hook?`<div class="meta">Hook: “${e(p.hook)}”</div>`:''}${p.shot?`<div class="meta">${e(p.shot)}</div>`:''}${p.caption?`<p class="cap">${e(p.caption)}</p>`:''}
+ <div class="prow"><select data-post="${e(p.id)}" aria-label="Status">${st.map(x=>`<option${x===p.status?' selected':''}>${x}</option>`).join('')}</select><button type="button" class="btn ghost sm" data-cap="${e(p.id)}">${p.caption?'Rewrite caption':'Write caption'}</button>${p.caption?`<button type="button" class="btn ghost sm" data-copycap="${e(p.id)}">Copy</button>`:''}</div></div></article>`}).join('')||'<p class="empty">No posts planned yet.</p>'}</div>
+ <div class="panel" style="margin-top:16px"><h3>Add a post</h3><div class="addf"><input id="mt" placeholder="Post idea"><select id="mf" aria-label="Format"><option>Reel</option><option>Carousel</option><option>Story</option></select><select id="mp" aria-label="Pillar">${PILLARS.map(x=>`<option>${x}</option>`).join('')}</select><input id="md" type="date" aria-label="Post date"><button class="btn" type="button" id="madd">Add post</button></div></div>`},
+ads(){
+ const ads=[...D.ads].sort((a,b)=>(a.start||'').localeCompare(b.start||''));
+ const sp=ads.reduce((a,x)=>a+(+x.spend||0),0),inq=ads.reduce((a,x)=>a+(+x.inquiries||0),0),bk=ads.reduce((a,x)=>a+(+x.bookings||0),0);
+ return `<div class="top"><div><h2>${sp?`${money(sp)} spent, ${inq} inquir${inq===1?'y':'ies'}${inq?`, ${money(sp/inq)} each`:''}`:'Ads: start small, keep what books'}</h2><p>Boost Reels that already did well on their own. Judge each ad by cost per inquiry and bookings, not likes. Update the numbers from Meta Ads Manager each week.</p></div><button class="btn" type="button" id="adNew">New ad</button></div>
+ <div class="figs"><div class="fig1"><b>${money(sp)}</b><span>total spent</span></div><div class="fig1"><b>${inq}</b><span>inquiries from ads</span></div><div class="fig1"><b>${bk}</b><span>bookings from ads</span></div><div class="fig1"><b>${inq?money(sp/inq):'—'}</b><span>cost per inquiry</span></div></div>
+ <section class="panel"><h3>Ad tracker</h3><div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Goal</th><th>Dates</th><th class="n">Budget</th><th class="n">Spent</th><th class="n">Reach</th><th class="n">Inquiries</th><th>Status</th></tr></thead><tbody>${ads.map(a=>`<tr class="click" data-ad="${e(a.id)}"><td>${e(a.name)}<div class="meta">${e(a.audience||'')}</div></td><td>${e(a.goal||'')}</td><td style="white-space:nowrap">${e(a.start?fd(a.start):'')}${a.end?' – '+e(fd(a.end)):''}</td><td class="n">${a.budget?money(a.budget):'—'}</td><td class="n">${a.spend?money(a.spend):'—'}</td><td class="n">${a.reach?(+a.reach).toLocaleString():'—'}</td><td class="n">${a.inquiries||'—'}</td><td>${e(a.status||'')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No ads yet.</td></tr>'}</tbody></table></div></section>
+ <div class="cards3" style="margin-top:16px">
+ <div class="panel"><h3>Who to target</h3><ul><li>Dallas–Fort Worth, 25-mile radius</li><li>Ages 22–45, mostly women</li><li>Interests: weddings, engagement, event planning, bridal showers</li><li>Retarget: people who watched your Reels or visited your profile</li></ul><p class="meta">Meta no longer lets you target by religion, so reach the iftar audience through the ad itself: iftar footage and words like "iftar season".</p></div>
+ <div class="panel"><h3>How to run them</h3><ul><li>Goal: Messages (opens a DM), so every result is a real conversation</li><li>Test 2 ads at $5/day each for 7 days. Keep the one with the cheaper cost per message</li><li>Use a Reel with 2× your usual views, not a new graphic</li><li>First 2 seconds: a strip printing, or a guest's reaction</li></ul></div>
+ <div class="panel"><h3>Budget plan</h3><ul><li>Dec 26 – Jan 8: $70 test, two Reels</li><li>Jan 9 – Feb 7: $150 on the winner, "Iftar season is booking"</li><li>Ramadan: pause ads; post daily and collab with hosts</li><li>Rule: stop any ad over $25 per DM after 3 days</li></ul></div></div>`},
+growth(){
+ const g=[...D.growth].sort((a,b)=>(a.order||0)-(b.order||0));const d=g.filter(x=>x.done).length;
+ const cs=[...D.collabs];const cst=['To ask','Asked','Collab posted','Partner'];
+ return `<div class="top"><div><h2>${d} of ${g.length} growth steps done</h2><p>The plan to grow followers before Ramadan 2027 (starts about Feb 8). Free fixes first, then collabs and the giveaway.</p></div></div>
+ <div class="grid2"><section class="panel"><h3>Growth checklist</h3>${['This week','Every event','January','Ramadan'].map(ph=>{const it=g.filter(x=>x.phase===ph);return it.length?`<h3 style="font-size:17px;margin-top:12px">${ph}</h3>${it.map(x=>`<label class="row"><input type="checkbox" data-grow="${e(x.id)}"${x.done?' checked':''}><span class="grow">${e(x.title)}${x.why?`<span class="meta" style="display:block">${e(x.why)}</span>`:''}</span><span class="meta">${e(x.who||'')}</span></label>`).join('')}`:''}).join('')}</section>
+ <aside><div class="panel"><h3>Collabs</h3><p class="meta">Post every event as an Instagram Collab with the host or venue, so the post shows on their page too.</p>${cst.map(s=>{const it=cs.filter(c=>c.stage===s);return it.length?`<div class="meta" style="margin-top:10px;font-weight:600">${s}</div>${it.map(c=>`<div class="row"><span class="grow">${e(c.name)}<span class="meta" style="display:block">${e([c.kind,c.handle].filter(Boolean).join(' · '))}</span></span><select data-collab="${e(c.id)}" aria-label="Stage">${cst.map(x=>`<option${x===c.stage?' selected':''}>${x}</option>`).join('')}</select></div>`).join('')}`:''}).join('')}
+ <div class="addf"><input id="cn" placeholder="Host, venue or planner"><input id="ch" placeholder="@handle"><select id="ck" aria-label="Type"><option>Host</option><option>Venue</option><option>Planner</option><option>Creator</option></select><button class="btn" type="button" id="cadd">Add</button></div></div>
+ <div class="panel"><h3>Content pillars</h3><ul style="margin:6px 0 0;padding-left:18px"><li><b>Strip reveal:</b> strip coming out of the printer, quick cuts</li><li><b>Guest reactions:</b> friends piling in, families, couples</li><li><b>Event recap:</b> a whole night in 15 seconds</li><li><b>Behind the scenes:</b> templates, setup, Mems Studio printing</li><li><b>Strip trends:</b> poses, "find your strip", generations</li></ul></div></aside></div>`},
+brand(){
+ const C=[['Mems brown','#431214'],['Off-white','#FBF7F2'],['Caramel','#9A6A4B'],['Sand','#CDB08C'],['Rose (alerts only)','#B3424E']];
+ const T=[['Bio','Vintage photo strip booths · DFW 🤎\nWeddings · iftars · socials · Mems Studio keychains\nBook your date ↓'],['Share-screen text','Tag @memsmadeco and #MadeAMem for a chance to be featured 🤎'],['Recap caption','A night of real printed strips at [event] 🤎 Swipe to find yours and tag your people. Booking 2027 dates now, link in bio. #MadeAMem #DFWPhotoBooth'],['DM reply','Hi! Thank you for reaching out to Mems Made Co 🤎 What date and city is your event, and roughly how many guests? I\'ll send your quote right away.'],['Review ask','Thank you for having Mems at your event! If you loved your strips, a quick Google review would mean the world to us 🤎']];
+ return `<div class="top"><div><h2>Mems brand kit</h2><p>Everything that makes a post, print or ad look and sound like Mems. Copy what you need.</p></div></div>
+ <div class="grid2"><section><div class="panel"><h3>Logos</h3><div class="logos"><div class="lg"><div class="mark big"></div><span>Monogram</span></div><div class="lg"><div class="wm big"></div><span>Wordmark</span></div></div><p class="meta">Full files are in Google Drive, in the logo folder: <a href="https://drive.google.com/drive/folders/1p0mTNOaTCMcRRuu5-E94_W9EiETYaeAj">open the logo folder</a>.</p></div>
+ <div class="panel"><h3>Colours</h3><div class="sw">${C.map(([n,h])=>`<button type="button" class="swc" data-copytext="${h}"><i style="background:${h}"></i><b>${n}</b><span>${h}</span></button>`).join('')}</div></div>
+ <div class="panel"><h3>Type and voice</h3><ul style="margin:6px 0 0;padding-left:18px"><li>Headlines: a high-contrast serif like the wordmark (Bodoni Moda in Canva)</li><li>Body: clean sans (Jost or Montserrat)</li><li>Script accent "For the Mems" only, never for long text</li><li>Voice: warm, nostalgic, a little playful. "Mems" = memories</li><li>Emoji: 🤎 only, one per caption</li><li>Hashtags: #MadeAMem #MemsMadeCo #DFWPhotoBooth #DallasWeddings #DFWEvents</li></ul></div></section>
+ <aside class="panel"><h3>Copy you can paste</h3>${T.map(([n,t],i)=>`<div class="tpl"><div class="nm" style="font-size:15px">${n}</div><p class="cap">${e(t)}</p><button type="button" class="btn ghost sm" data-copytext="${e(t)}">Copy</button></div>`).join('')}</aside></div>`}
+};
+function drawChart(){const s=document.getElementById('chart');if(!s)return;const draw=()=>{const ins=D.insights.filter(r=>(r.platform||'Instagram')===(S.plat||'Instagram')&&r.followers!==''&&r.followers!=null).sort((a,b)=>a.week.localeCompare(b.week));const W=s.clientWidth,H=s.clientHeight;if(!W||ins.length<1){s.innerHTML='';return}
+ const L=48,R=56,T=20,B=28,ys=ins.map(r=>+r.followers),mn=Math.min(...ys),mx=Math.max(...ys),pad=Math.max(5,(mx-mn)*.15),lo=Math.max(0,Math.floor((mn-pad)/10)*10),hi=Math.ceil((mx+pad)/10)*10||10;
+ const x=i=>ins.length===1?(L+W-R)/2:L+i*(W-L-R)/(ins.length-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo||1));
+ const pts=ins.map((r,i)=>`${x(i)},${y(+r.followers)}`).join(' ');const step=W<520?Math.ceil(ins.length/4):Math.ceil(ins.length/8);
+ s.innerHTML=`<line x1="${L}" x2="${W-R}" y1="${y(lo)}" y2="${y(lo)}" stroke="var(--line)"/><line x1="${L}" x2="${W-R}" y1="${y(hi)}" y2="${y(hi)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${L-8}" y="${y(hi)+4}" text-anchor="end" font-size="13" fill="var(--soft)">${hi.toLocaleString()}</text><text x="${L-8}" y="${y(lo)+4}" text-anchor="end" font-size="13" fill="var(--soft)">${lo.toLocaleString()}</text>
+ <polygon points="${x(0)},${y(lo)} ${pts} ${x(ins.length-1)},${y(lo)}" fill="var(--cara)" opacity=".18"/><polyline points="${pts}" fill="none" stroke="var(--brown)" stroke-width="3" stroke-linejoin="round"/>${ins.map((r,i)=>`<circle cx="${x(i)}" cy="${y(+r.followers)}" r="${i===ins.length-1?5:3}" fill="var(--brown)"/>${i%step===0||i===ins.length-1?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--soft)">${e(fd(r.week))}</text>`:''}`).join('')}<text x="${x(ins.length-1)+8}" y="${y(ys[ys.length-1])+5}" font-size="14" font-weight="600" fill="var(--ink)">${ys[ys.length-1].toLocaleString()}</text>`};
+ draw();if(drawChart.ro)drawChart.ro.disconnect();drawChart.ro=new ResizeObserver(draw);drawChart.ro.observe(s)}
+let sample=null;
+function openInsight(id){const r=id?{...D.insights.find(x=>x.id===id)}:{week:TODAY,platform:S.plat||'Instagram'};
+ $('#frm').innerHTML=`<div class="dh"><h3>${id?'Edit week':'Add this week'}</h3><button class="btn ghost" type="button" data-close>Close</button></div>
+ <div class="panel" style="margin-bottom:14px"><b>Faster:</b> upload a screenshot of Instagram Insights (Professional dashboard → Insights, last 7 days) and Claude fills in the numbers below. Check them, then save.<div class="addf"><input type="file" id="shot" accept="image/png,image/jpeg,image/webp" aria-label="Insights screenshot"><button type="button" class="btn ghost" id="readShot">Read screenshot</button></div><p class="meta" id="shotMsg"></p></div>
+ <div class="fg"><label>Week of<input name="week" type="date" value="${e(r.week||'')}"></label>${KPI.map(([k,l])=>`<label>${l}<input name="${k}" type="number" min="0" value="${e(r[k]??'')}"></label>`).join('')}<label class="w">Notes (best post, what worked)<textarea name="notes" rows="2">${e(r.notes||'')}</textarea></label></div>
+ <div class="dfoot"><span></span><button class="btn" type="button" id="insSave">Save week</button></div>`;
+ $('#frm')._ins=r;$('#frm')._mode='ins';$('#dlg').showModal()}
+function openAd(id){const a=id?{...D.ads.find(x=>x.id===id)}:{id:uid('a'),status:'Planned',goal:'Messages'};
+ const f=(k,l,t='text')=>`<label>${l}<input name="${k}" type="${t}"${t==='number'?' step="0.01" min="0"':''} value="${e(a[k]??'')}"></label>`;
+ $('#frm').innerHTML=`<div class="dh"><h3>${id?e(a.name):'New ad'}</h3><button class="btn ghost" type="button" data-close>Close</button></div><div class="fg">${f('name','Ad name')}<label>Goal<select name="goal">${['Messages','Profile visits','Website clicks','Reach'].map(x=>`<option${x===a.goal?' selected':''}>${x}</option>`).join('')}</select></label>${f('audience','Audience')}<label>Status<select name="status">${['Planned','Running','Paused','Done'].map(x=>`<option${x===a.status?' selected':''}>${x}</option>`).join('')}</select></label>${f('start','Start','date')}${f('end','End','date')}${f('budget','Total budget ($)','number')}${f('spend','Spent so far ($)','number')}${f('reach','Reach','number')}${f('clicks','Clicks or DMs','number')}${f('inquiries','Inquiries','number')}${f('bookings','Bookings','number')}<label class="w">Notes<textarea name="notes" rows="2">${e(a.notes||'')}</textarea></label></div><div class="dfoot">${id?'<button class="btn ghost" type="button" id="adDel" style="color:var(--rose)">Delete</button>':'<span></span>'}<button class="btn" type="button" id="adSave">Save ad</button></div>`;
+ $('#frm')._ad=a;$('#frm')._mode='ad';$('#dlg').showModal()}
+const formObj=()=>{const o={};for(const[k,v]of new FormData($('#frm')))o[k]=typeof v==='string'?v.trim():v;return o};
+async function readShot(){const f=$('#shot').files[0],m=$('#shotMsg');if(!f){m.textContent='Choose a screenshot first.';return}
+ sample=sample||await window.claude?.use?.('sample');if(!sample){m.textContent='Reading screenshots needs you signed in to claude.ai. Type the numbers instead.';return}
+ m.textContent='Reading…';try{const r=await sample.json(`Read this ${S.plat||'Instagram'} Insights screenshot for Mems Made Co. Return JSON only with these number fields, null if not shown: followers, reach (accounts reached), views, interactions (content interactions), visits (profile visits), clicks (external link taps), dms (messages / conversations started). Numbers only, no commas.`,{images:[f],modelTier:'quick'});
+ let n=0;for(const[k]of KPI){const v=r&&r[k];if(v!=null&&v!==''&&!isNaN(+v)){const inp=$('#frm').querySelector(`[name="${k}"]`);if(inp){inp.value=+v;n++}}}m.textContent=n?`Filled ${n} numbers. Check them, then save.`:'Could not find numbers in that image. Type them instead.'}catch(err){m.textContent=err&&err.code==='not_granted'?'Claude access was declined. Type the numbers instead.':'Could not read it. Type the numbers instead.'}}
+async function writeCaption(id){const p=D.posts.find(x=>x.id===id);if(!p)return;sample=sample||await window.claude?.use?.('sample');if(!sample){toast('Sign in to claude.ai to write captions');return}
+ toast('Writing caption…');try{const r=await sample(`Write one Instagram caption for Mems Made Co, a vintage photo strip booth business in Dallas–Fort Worth (booths: The Marquee, The Heirloom, The Keepsake; Mems Studio makes 3D-printed keychains). Voice: warm, nostalgic, a little playful. Use one 🤎 emoji at most. Under 60 words, end with a soft call to action (book via link in bio, tag friends, or find your strip), then 3–5 hashtags including #MadeAMem. Post: ${p.format}, pillar ${p.pillar}. Idea: ${p.title}. Hook on screen: ${p.hook||'none'}. Return only the caption.`,{modelTier:'quick'});
+ if(r&&r.text)save('posts',{...p,caption:r.text.trim()})}catch(err){toast(err&&err.code==='not_granted'?'Claude access declined':'Could not write it, try again')}}
+function taskRow(t){return `<label class="row"><input type="checkbox" data-task="${e(t.id)}"${t.done?' checked':''}><span class="grow">${e(t.title)}<span class="meta" style="display:block">${e(t.who||'')}${t.area?' · '+e(t.area):''}${t.due?` · <span style="color:${!t.done&&days(t.due)<0?'var(--rose)':'inherit'}">due ${e(fd(t.due))}</span>`:''}</span></span></label>`}
+
+function bindCal(){$('#pm').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);render()};$('#nm').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);render()}}
+
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function save(col,obj){const i=D[col].findIndex(x=>x.id===obj.id);if(i>=0)D[col][i]=obj;else D[col].push(obj);render();
+ if(!db){toast('Not saved: sign in to claude.ai to save');return}
+ try{const {id,...rest}=obj;await db.doc(col+'/'+id).set(rest);toast('Saved')}catch(err){toast(canWrite?'Could not save. Try again.':'You have view-only access')}}
+async function del(col,id){D[col]=D[col].filter(x=>x.id!==id);render();try{await db.doc(col+'/'+id).delete();toast('Deleted')}catch(_){toast('Could not delete')}}
+
+function openClient(id){
+ const c=id?{...D.clients.find(x=>x.id===id)}:{id:uid('c'),stage:'New',source:'Instagram',owner:who==='Booth staff'?'':who,booth:'Undecided',prep:{},received:TODAY,next:TODAY};
+ const staff=who==='Booth staff';
+ const f=(k,l,type='text',w)=>`<label${w?' class="w"':''}>${l}<input name="${k}" type="${type}" value="${e(c[k]||'')}"${type==='number'?' step="0.01" min="0"':''}${staff?' readonly':''}></label>`;
+ const s=(k,l,opts)=>`<label>${l}<select name="${k}"${staff?' disabled':''}>${opts.map(o=>`<option${o===c[k]?' selected':''}>${o}</option>`).join('')}</select></label>`;
+ const pays=D.payments.filter(p=>p.client===c.id);
+ $('#frm').innerHTML=`<div class="dh"><h3>${id?e(c.name):'New inquiry'}</h3><button class="btn ghost" type="button" data-close aria-label="Close">Close</button></div>
+ <div class="fg">${f('name','Client and event','text',1)}${s('stage','Stage',STAGES)}${s('owner','Owner',['',...OWNERS])}${f('date','Event date','date')}${f('time','Start time')}${s('booth','Booth',BOOTHS)}${s('pkg','Package',['','Prints','Digital only','Prints + digital','Keepsake Collection'])}${f('type','Event type')}${f('guests','Guest count')}${f('venue','Venue / city','text',1)}${f('phone','Phone','tel')}${f('email','Email','email')}${s('source','Came in from',SOURCES)}${f('next','Next follow-up','date')}
+ ${staff?'':f('total','Price (total)','number')+f('rate','Rate (standard, founders, non-profit…)')}
+ ${c.stage==='Lost'?f('lost','Why lost','text',1):''}
+ <label class="w">Notes and handoff<textarea name="notes" rows="3"${staff?' readonly':''}>${e(c.notes||'')}</textarea></label></div>
+ <h3 style="margin-top:16px;font-size:18px">Event prep</h3><div class="checks">${PREP.map(([k,l])=>`<label><input type="checkbox" name="prep_${k}"${(c.prep||{})[k]?' checked':''}>${l}</label>`).join('')}</div>
+ ${staff?'':`<p class="meta" style="margin-top:12px">Paid so far: <b>${money(paidFor(c))}</b>${+c.total?` of ${money(c.total)} · ${money(owed(c))} left`:''}${pays.length?' ('+pays.map(p=>e(p.method)+' '+money(p.amount)).join(', ')+')':''}</p>`}
+ <div class="dfoot"><span style="display:flex;gap:8px;flex-wrap:wrap">${staff?'':'<button class="btn ghost" type="button" data-copy>Copy reply text</button>'}${id&&!staff?'<button class="btn ghost" type="button" data-del style="color:var(--rose)">Delete</button>':''}</span>${staff?'':'<button class="btn" type="submit">Save</button>'}</div>`;
+ $('#frm').dataset.id=c.id;$('#frm')._c=c;$('#frm')._mode='client';$('#dlg').showModal();
+}
+function readForm(){const c={...$('#frm')._c},fd2=new FormData($('#frm'));c.prep={};for(const[k,v]of fd2){if(k.startsWith('prep_'))c.prep[k.slice(5)]=true;else c[k]=k==='total'?(v===''?'':+v):String(v).trim()}if(!c.name)c.name='Untitled inquiry';c.updated=TODAY;return c}
+function replyText(c){const first=(c.name||'').split(/[ —-]/)[0];const S={New:`Hi ${first}! Thank you for reaching out to Mems Made Co. We'd love to be part of your ${c.type||'event'}${c.date?' on '+fd(c.date):''}. Could you share your venue, the hours you need and how many guests you expect? Then I'll send your quote.`,Replied:`Hi ${first}, just checking in on your ${c.type||'event'}${c.date?' on '+fd(c.date):''}. Happy to answer any questions about our booths!`,Quoted:`Hi ${first}, following up on the quote for your ${c.type||'event'}. Dates fill up fast, and a deposit holds your date. Want me to send the invoice?`,Confirming:`Hi ${first}, to lock everything in we just need your final booth, package and timing. Once confirmed I'll send the invoice for your deposit.`,Booked:`Hi ${first}, we're so excited for your ${c.type||'event'}${c.date?' on '+fd(c.date):''}! ${owed(c)>0?`Your remaining balance is ${money(owed(c))}, due before the event. `:''}Send us any template ideas or colours and we'll design your print.`,Wrapped:`Hi ${first}, thank you for having Mems Made Co at your event! Your gallery is ready. If you loved it, a quick Google review would mean the world to us.`,Lost:`Hi ${first}, thanks again for considering Mems Made Co. If anything changes, we'd love to help with a future event.`};return S[c.stage]||S.New}
+
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-open],[data-ins],[data-ad]');if(!t)return;
+ if(t.dataset.ins){openInsight(t.dataset.ins);return}
+ if(t.dataset.ad){openAd(t.dataset.ad);return}
+ if(t.id==='insNew'){openInsight(null);return}
+ if(t.id==='adNew'){openAd(null);return}
+ if(t.id==='readShot'){readShot();return}
+ if(t.id==='insSave'){const o=formObj(),r=$('#frm')._ins;const doc={...r,...o};if(!doc.week){toast('Pick the week');return}delete doc.shot;doc.platform=doc.platform||'Instagram';doc.id=r.id&&D.insights.some(x=>x.id===r.id)?r.id:(doc.platform==='Facebook'?'fb':'ig')+doc.week;KPI.forEach(([k])=>{doc[k]=doc[k]===''?'':+doc[k]});$('#dlg').close();save('insights',doc);return}
+ if(t.id==='adSave'){const o=formObj(),a={...$('#frm')._ad,...o};if(!a.name){toast('Name the ad');return}$('#dlg').close();save('ads',a);return}
+ if(t.id==='adDel'){if(t.dataset.sure){$('#dlg').close();del('ads',$('#frm')._ad.id)}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
+ if(t.dataset.cap){writeCaption(t.dataset.cap);return}
+ if(t.dataset.copycap){const p=D.posts.find(x=>x.id===t.dataset.copycap);navigator.clipboard.writeText(p.caption||'').then(()=>toast('Caption copied'),()=>toast('Copy blocked'));return}
+ if(t.dataset.copytext!==undefined){navigator.clipboard.writeText(t.dataset.copytext).then(()=>toast('Copied'),()=>toast('Copy blocked'));return}
+ if(t.id==='cadd'){const n=$('#cn').value.trim();if(!n){toast('Add a name');return}save('collabs',{id:uid('k'),name:n,handle:$('#ch').value.trim(),kind:$('#ck').value,stage:'To ask'});return}
+ if(t.dataset.open){openClient(t.dataset.open);return}
+ if(t.hasAttribute('data-new')){openClient(null);return}
+ if(t.hasAttribute('data-close')){$('#dlg').close();return}
+ if(t.hasAttribute('data-copy')){const c=readForm();navigator.clipboard.writeText(replyText(c)).then(()=>toast('Reply copied. Paste it in DM, text or email.'),()=>toast('Copy blocked: select the text in Notes'));return}
+ if(t.hasAttribute('data-del')){const id=$('#frm').dataset.id;if(t.dataset.sure){$('#dlg').close();del('clients',id)}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
+ if(t.dataset.so){const o=D.studio.find(x=>x.id===t.dataset.so);if(o)save('studio',{...o,status:t.dataset.st});return}
+ if(t.id==='padd'){const a=+$('#pa').value;if(!a){toast('Enter an amount');return}save('payments',{id:uid('p'),client:$('#pc').value,amount:a,method:$('#pm2').value,date:$('#pdte').value||TODAY,by:who});return}
+ if(t.id==='sadd'){const i=$('#si').value.trim();if(!i){toast('Name the item');return}save('studio',{id:uid('s'),item:i,client:$('#sc').value.trim(),qty:$('#sq').value,price:$('#sp').value,due:$('#sd').value,status:'Idea'});return}
+ if(t.id==='madd'){const i=$('#mt').value.trim();if(!i){toast('Write the post idea');return}save('posts',{id:uid('m'),title:i,format:$('#mf').value,pillar:$('#mp').value,date:$('#md').value,status:'Idea',who});return}
+ if(t.id==='tadd'){const i=$('#tt').value.trim();if(!i){toast('Write the task');return}save('tasks',{id:uid('t'),title:i,who:$('#tw').value,due:$('#td').value,done:false});return}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.open)openClient(ev.target.dataset.open)});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.dataset.task){const x=D.tasks.find(y=>y.id===t.dataset.task);if(x)save('tasks',{...x,done:t.checked,doneOn:t.checked?TODAY:''})}
+ if(t.dataset.post){const x=D.posts.find(y=>y.id===t.dataset.post);if(x)save('posts',{...x,status:t.value})}
+ if(t.dataset.grow){const x=D.growth.find(y=>y.id===t.dataset.grow);if(x)save('growth',{...x,done:t.checked})}
+ if(t.dataset.collab){const x=D.collabs.find(y=>y.id===t.dataset.collab);if(x)save('collabs',{...x,stage:t.value})}
+ if(t.id==='o'){V.o=t.value;render()}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){V.q=ev.target.value;clearTimeout(V.qt);V.qt=setTimeout(()=>{render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}});
+$('#frm').addEventListener('submit',ev=>{ev.preventDefault();if($('#frm')._mode!=='client')return;const c=readForm();$('#dlg').close();save('clients',c)});
+window.addEventListener('hashchange',render);
+render();
+
+(async()=>{
+ const timer=setTimeout(()=>{if(!D.clients.length)$('#view').insertAdjacentHTML('afterbegin','<p class="empty">Still loading the shared data… if this stays, sign in to claude.ai.</p>')},10000);
+ try{
+  db=await window.claude?.use?.('db');
+  const user=await window.claude?.use?.('user');
+  if(user){try{const w=await user.can('data.write');if(w===false)canWrite=false}catch(_){}}
+  if(!db){clearTimeout(timer);$('#quiet').insertAdjacentHTML('beforeend','<span>Sign in to claude.ai to see the shared data.</span>');return}
+  Object.keys(D).forEach(col=>{db.collection(col).onSnapshot(snap=>{clearTimeout(timer);D[col]=snap.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{clearTimeout(timer)})});
+ }catch(_){clearTimeout(timer)}
+})();
+}
+</script>
+</body>
+</html>
