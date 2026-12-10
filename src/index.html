@@ -6,13 +6,13 @@
 <title>Mems Hub</title>
 <meta name="claude:search" content="A business hub for a vintage photo booth company and its 3D printing studio: today's events, an inquiry pipeline board, a booth calendar, invoices and payments, studio orders, team roles, and a socials section with Instagram insights, a 30-day post plan, an ads tracker, a growth checklist and a brand kit. Deep brown and off-white, with a monogram header. Works like a small CRM, booking dashboard and back office in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool for three owners and booth staff: calm, exact, a little ceremonial like the brand
    IDEA the booth's own photo strip and its brown drapes: events read like strip frames, the header is the drape
    PICTURE the run of upcoming events as large hanging dates, each framed like a print strip
    COLOUR off-white paper, brand brown #431214 dominant, caramel support, rose for anything overdue
-   TYPE brand guide: Sprat headings, Pinyon Script subheadings, Necto Mono body
+   TYPE Bodoni Moda + Jost for the app; brand guide fonts (Sprat, Pinyon Script, Necto Mono) only in the footer
    LAYOUT brown band with wordmark and tabs; each tab a full-width working view; stacks to one column under 600px */
 @font-face{font-family:Sprat;src:url(fonts/Sprat-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Sprat;src:url(fonts/Sprat-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
@@ -22,10 +22,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Necto Mono",ui-monospace,monospace;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--cara);text-underline-offset:3px}
 header nav.wrap,nav.wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-h1,h2,h3{font-family:Sprat,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:.01em;margin:0}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0}
 h2{font-size:clamp(28px,4vw,40px);text-wrap:balance}
 h3{font-size:21px}
@@ -35,8 +35,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{background:var(--band);color:var(--cream);padding:18px max(4vw,16px) 0;position:relative}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .mark{width:44px;height:46px;background:var(--cream);-webkit-mask:url(mark.png) center/contain no-repeat;mask:url(mark.png) center/contain no-repeat;flex:none}
-.word{font-family:Sprat,Georgia,serif;font-size:26px;letter-spacing:.12em}
-.word small{display:block;font:14px "Necto Mono",ui-monospace,monospace;letter-spacing:0;opacity:.75}
+.word{font-family:"Bodoni Moda",Georgia,serif;font-size:26px;letter-spacing:.04em}
+.word small{display:block;font:14px Jost,system-ui,sans-serif;letter-spacing:0;opacity:.75}
 .who{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:14px}
 .who select{background:transparent;border:1px solid var(--cream)80;border-radius:8px;padding:8px 10px;min-height:40px;color:var(--cream)}
 .who option{color:#431215}
@@ -53,16 +53,16 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .btn:hover{filter:brightness(1.15)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:24px}
 .fig1{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.fig1 b{display:block;font-family:Sprat,Georgia,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;white-space:nowrap}
+.fig1 b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;white-space:nowrap}
 .fig1 span{color:var(--soft);font-size:14px}
 .fig1.hot b{color:var(--rose)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
 .strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
 .strip:hover .nm{text-decoration:underline}
-.day{font-family:Sprat,Georgia,serif;text-align:center;width:78px;border:1.5px solid var(--brown);border-radius:10px;padding:6px 0 8px;background:var(--card)}
+.day{font-family:"Bodoni Moda",Georgia,serif;text-align:center;width:78px;border:1.5px solid var(--brown);border-radius:10px;padding:6px 0 8px;background:var(--card)}
 :root[data-theme=dark] .day{border-color:var(--cara)}
 .day b{display:block;font-size:34px;line-height:1}
-.day span{font:500 13px "Necto Mono",ui-monospace,monospace;color:var(--soft)}
+.day span{font:500 13px Jost,system-ui,sans-serif;color:var(--soft)}
 .nm{font-weight:600;font-size:17px}
 .meta{color:var(--soft);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -73,7 +73,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .tag.warn{border-color:var(--rose);color:var(--rose)}
 .tag.good{border-color:var(--ok);color:var(--ok)}
 /* Status pills, Notion-style: each stage has its own highlight */
-.pill{display:inline-flex;align-items:center;gap:6px;font:13px/1.2 "Necto Mono",ui-monospace,monospace;padding:3px 10px 3px 8px;border-radius:6px;white-space:nowrap;background:var(--pb,var(--tint));color:var(--pt,var(--ink));border:1px solid var(--pbd,transparent)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:13px/1.2 Jost,system-ui,sans-serif;padding:3px 10px 3px 8px;border-radius:6px;white-space:nowrap;background:var(--pb,var(--tint));color:var(--pt,var(--ink));border:1px solid var(--pbd,transparent)}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pd,currentColor);flex:none}
 [data-s]{--pb:light-dark(#EAE4D8,#33221f);--pt:light-dark(#5D2A15,#e6d6c8);--pd:#5D2A15;--acc:#CEC8B2}
 [data-s=new]{--pb:light-dark(#EAE4D8,#3a2a25);--pt:light-dark(#5D2A15,#ead9cb);--pd:light-dark(#5D2A15,#d9b8a0);--acc:#5D2A15}
@@ -109,7 +109,7 @@ tbody tr:hover td{background:var(--tint)}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
 .col{background:var(--tint);border-radius:14px;padding:12px;scroll-snap-align:start;min-height:200px}
 .col h3{font-size:18px;display:flex;justify-content:space-between;margin-bottom:10px}
-.col h3 span{font:500 14px "Necto Mono",ui-monospace,monospace;color:var(--soft)}
+.col h3 span{font:500 14px Jost,system-ui,sans-serif;color:var(--soft)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
 .card:hover{border-color:var(--cara)}
 .card .nm{font-size:15px}
@@ -126,7 +126,7 @@ tbody tr:hover td{background:var(--tint)}
 .ev.b-Marquee{background:var(--brown);color:var(--cream)}.ev.b-Heirloom{background:var(--cara);color:var(--cream)}.ev.b-Keepsake{background:var(--sand);color:#431215}
 .ev.clash{outline:2px solid var(--rose)}
 .calnav{display:flex;gap:8px;align-items:center}
-.calnav b{font-family:Sprat,Georgia,serif;font-size:22px;min-width:9ch;text-align:center}
+.calnav b{font-family:"Bodoni Moda",Georgia,serif;font-size:22px;min-width:9ch;text-align:center}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-weight:500;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line);padding:8px}
@@ -151,7 +151,10 @@ dialog form{padding:20px}
 .dfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brown);color:var(--cream);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
-footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer{color:var(--soft);font:14px/1.6 "Necto Mono",ui-monospace,monospace;border-top:1px solid var(--line)}
+footer .ft{display:flex;flex-direction:column;gap:4px}
+footer .ft h4{font:500 18px/1.2 Sprat,Georgia,serif;letter-spacing:.12em;color:var(--ink);margin:0}
+footer .script{font-size:24px;color:var(--cara);line-height:1.1}
 footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordmark.png) center/contain no-repeat;mask:url(wordmark.png) center/contain no-repeat;opacity:.85}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
@@ -189,7 +192,7 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
 <header>
  <div class="wrap">
   <div class="mark" role="img" aria-label="Mems Made Co monogram"></div>
-  <div class="word">MEMS HUB<small><span class="script" style="font-size:20px;opacity:1">For the Mems</span> · Mems Made Co · Photo Booth · Mems Studio</small></div>
+  <div class="word">Mems Hub<small>Mems Made Co · Photo Booth · Mems Studio</small></div>
   <label class="who">Viewing as
    <select id="who"><option>Rim</option><option>Nafisa</option><option>Khadeeja</option><option>Booth staff</option></select>
   </label>
@@ -200,7 +203,7 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
  <div class="quiet" id="quiet"><b>Quiet mode</b><span>Hub automations are off. Your daily sweep is still the one sending briefs and logging payments. Edit freely here; nothing is emailed or posted.</span></div>
  <div id="view"><p class="empty">Opening the Hub…</p></div>
 </div></main>
-<footer class="band"><div class="wrap"><div class="wm" role="img" aria-label="Mems Made Co wordmark"></div><span>HQ for Mems Made Co. Data is shared with everyone this page is shared with: share it with the team only. Contact: contact@memsmadeco.com</span></div></footer>
+<footer class="band"><div class="wrap"><div class="wm" role="img" aria-label="Mems Made Co wordmark"></div><div class="ft"><span>HQ for Mems Made Co. Data is shared with everyone this page is shared with: share it with the team only. Contact: contact@memsmadeco.com</span></div></div></footer>
 
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -371,7 +374,7 @@ brand(){
  return `<div class="top"><div><h2>Mems brand kit</h2><p>Everything that makes a post, print or ad look and sound like Mems. Copy what you need.</p></div></div>
  <div class="grid2"><section><div class="panel"><h3>Logos</h3><div class="logos"><div class="lg"><img src="logo-badge.png" alt="Mems Made Co badge" style="width:96px;height:auto"><span>Badge</span></div><div class="lg"><div class="mark big"></div><span>Monogram</span></div><div class="lg"><div class="wm big"></div><span>Wordmark</span></div></div><p class="meta">Full files are in Google Drive, in the logo folder: <a href="https://drive.google.com/drive/folders/1p0mTNOaTCMcRRuu5-E94_W9EiETYaeAj">open the logo folder</a>.</p></div>
  <div class="panel"><h3>Colours</h3><div class="sw">${C.map(([n,h])=>`<button type="button" class="swc" data-copytext="${h}"><i style="background:${h}"></i><b>${n}</b><span>${h}</span></button>`).join('')}</div></div>
- <div class="panel"><h3>Type and voice</h3><ul style="margin:6px 0 0;padding-left:18px"><li>Headings: <span style="font-family:Sprat,serif;font-size:18px">Sprat</span></li><li>Subheadings: <span class="script" style="font-size:22px">Pinyon Script</span>, short lines like "For the Mems", never long text</li><li>Paragraph text: Necto Mono</li><li>Font files are in Google Drive: sprat-main.zip and necto-mono-main.zip</li><li>Voice: warm, nostalgic, a little playful. "Mems" = memories</li><li>Emoji: 🤎 only, one per caption</li><li>Hashtags: #MadeAMem #MemsMadeCo #DFWPhotoBooth #DallasWeddings #DFWEvents</li></ul></div></section>
+ <div class="panel"><h3>Type and voice</h3><ul style="margin:6px 0 0;padding-left:18px"><li>Headings: <span style="font-family:Sprat,serif;font-size:18px">Sprat</span></li><li>Subheadings: <span class="script" style="font-size:22px">Pinyon Script</span>, short lines like "For the Mems", never long text</li><li>Paragraph text: <span style="font-family:'Necto Mono',monospace">Necto Mono</span></li><li>Font files are in Google Drive: sprat-main.zip and necto-mono-main.zip</li><li>Voice: warm, nostalgic, a little playful. "Mems" = memories</li><li>Emoji: 🤎 only, one per caption</li><li>Hashtags: #MadeAMem #MemsMadeCo #DFWPhotoBooth #DallasWeddings #DFWEvents</li></ul></div></section>
  <aside class="panel"><h3>Copy you can paste</h3>${T.map(([n,t],i)=>`<div class="tpl"><div class="nm" style="font-size:15px">${n}</div><p class="cap">${e(t)}</p><button type="button" class="btn ghost sm" data-copytext="${e(t)}">Copy</button></div>`).join('')}</aside></div>`}
 };
 function drawChart(){const s=document.getElementById('chart');if(!s)return;const draw=()=>{const ins=D.insights.filter(r=>(r.platform||'Instagram')===(S.plat||'Instagram')&&r.followers!==''&&r.followers!=null).sort((a,b)=>a.week.localeCompare(b.week));const W=s.clientWidth,H=s.clientHeight;if(!W||ins.length<1){s.innerHTML='';return}
