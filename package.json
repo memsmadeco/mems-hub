@@ -4,7 +4,7 @@
   "description": "Mems Made Co owners' hub, hosted on Cloudflare Pages",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && wrangler pages dev public --d1 DB=mems-hub"
+    "dev": "node scripts/build.mjs && wrangler pages dev public"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"
