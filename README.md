@@ -31,3 +31,9 @@ npx wrangler d1 execute mems-hub --local --file=schema.sql
 echo DEV_NO_AUTH=1 > .dev.vars
 npm run dev
 ```
+
+## Cloudflare Pages build settings
+
+- Framework preset: None
+- Build command: `npm run build`
+- Build output directory: `public`
