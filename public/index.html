@@ -72,6 +72,33 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .tag.b-Keepsake{background:var(--sand);color:#431215;border-color:var(--sand)}
 .tag.warn{border-color:var(--rose);color:var(--rose)}
 .tag.good{border-color:var(--ok);color:var(--ok)}
+/* Status pills, Notion-style: each stage has its own highlight */
+.pill{display:inline-flex;align-items:center;gap:6px;font:13px/1.2 "Necto Mono",ui-monospace,monospace;padding:3px 10px 3px 8px;border-radius:6px;white-space:nowrap;background:var(--pb,var(--tint));color:var(--pt,var(--ink));border:1px solid var(--pbd,transparent)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pd,currentColor);flex:none}
+[data-s]{--pb:light-dark(#EAE4D8,#33221f);--pt:light-dark(#5D2A15,#e6d6c8);--pd:#5D2A15;--acc:#CEC8B2}
+[data-s=new]{--pb:light-dark(#EAE4D8,#3a2a25);--pt:light-dark(#5D2A15,#ead9cb);--pd:light-dark(#5D2A15,#d9b8a0);--acc:#5D2A15}
+[data-s=replied]{--pb:light-dark(#E6E7DA,#2c2e22);--pt:light-dark(#4F5238,#d4d6bd);--pd:#838667;--acc:#838667}
+[data-s=quoted]{--pb:light-dark(#F1E2D7,#3b2419);--pt:light-dark(#7A3A22,#efc9b3);--pd:#B0643F;--acc:#B0643F}
+[data-s=confirming]{--pb:light-dark(#F3E7CD,#3a2f17);--pt:light-dark(#6A4A14,#eed9a8);--pd:#B58A3A;--acc:#B58A3A}
+[data-s=booked]{--pb:#431215;--pt:#F9F3E7;--pd:#F9F3E7;--pbd:light-dark(#431215,#7a3a3c);--acc:#431215}
+[data-s=wrapped]{--pb:#838667;--pt:#F9F3E7;--pd:#F9F3E7;--acc:#838667}
+[data-s=lost]{--pb:transparent;--pt:light-dark(#8B7B74,#a99890);--pd:light-dark(#CEC8B2,#6b5a54);--pbd:light-dark(#CEC8B2,#4a3632);--acc:#CEC8B2}
+[data-s=alert]{--pb:light-dark(#F6E1E0,#3d1c1d);--pt:light-dark(#A8323A,#f0a5a5);--pd:#A8323A;--acc:#A8323A}
+.col[data-s]{border-top:3px solid var(--acc)}
+.col h3 span.pill{font-size:14px;color:var(--pt)}
+.col[data-s] .card{border-left:3px solid var(--acc)}
+.col[data-s=lost] .card{opacity:.72}.col[data-s=lost] .card:hover{opacity:1}
+/* Hover: things you can click light up */
+.card,.strip,.row,.fig1,tbody tr td,.subnav a,.pill{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease,border-color .18s ease,opacity .18s ease}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(67,18,21,.35);border-color:var(--acc,var(--cara))}
+.strip{border-radius:12px;margin-inline:-10px;padding-inline:10px}
+.strip:hover{background:var(--tint)}
+.row[data-open]:hover,label.row:hover{background:var(--tint)}
+.row[data-open],label.row{border-radius:10px;margin-inline:-8px;padding-inline:8px}
+tbody tr:hover td{background:var(--tint)}
+.fig1:hover{box-shadow:0 8px 20px -10px rgba(67,18,21,.3);border-color:var(--stone,#CEC8B2)}
+.subnav a:hover{background:var(--tint)}
+@media(prefers-reduced-motion:reduce){.card:hover,.card:focus-visible{transform:none}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .panel+.panel{margin-top:16px}
 .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
@@ -201,6 +228,8 @@ const PREP=[['template','Print template designed'],['be','Event set up in Booth.
 const TABS=[['today','Today'],['pipeline','Pipeline'],['calendar','Calendar'],['money','Money'],['studio','Mems Studio'],['social','Socials'],['team','Team & tasks']];
 const STAFF_TABS=['today','calendar','team'];
 const PILLARS=['Strip reveal','Guest reactions','Event recap','Behind the scenes','Strip trends','Promo / offer','Educational','Client testimonial'];
+const stKey=x=>{x=String(x||'').toLowerCase();if(STAGES.map(y=>y.toLowerCase()).includes(x))return x;if(/paid|posted|delivered|done|complete|ready/.test(x))return 'wrapped';if(/overdue|late|failed|unpaid|paused/.test(x))return 'alert';if(/sent|running|printing|scheduled|editing|filming|designing|partial|deposit/.test(x))return 'confirming';if(/draft|idea|planned/.test(x))return 'new';return 'new'};
+const pill=x=>x?`<span class="pill" data-s="${stKey(x)}">${e(x)}</span>`:'';
 const STUDIO_ST=['Idea','Designing','Printing','Ready','Delivered'];
 const D={clients:[],payments:[],invoices:[],tasks:[],studio:[],posts:[],insights:[],ads:[],growth:[],collabs:[],topposts:[]};
 const $=s=>document.querySelector(s);
@@ -243,7 +272,7 @@ today(){
  return `<div class="top"><div><h2>${up.length?`${wk.length} event${wk.length===1?'':'s'} in the next two weeks`:'No booked events ahead'}</h2><p>Good day, ${e(who)}. Booked events, what's owed, and what needs a reply today.</p></div>${staff?'':'<button class="btn" type="button" data-new>New inquiry</button>'}</div>
  ${staff?'':`<div class="figs"><div class="fig1"><b>${up.length}</b><span>booked events ahead</span></div><div class="fig1 ${newOnes.length?'hot':''}"><b>${newOnes.length}</b><span>new inquiries to answer</span></div><div class="fig1 ${fol.length?'hot':''}"><b>${fol.length}</b><span>follow-ups due today</span></div><div class="fig1"><b>${money(due.reduce((a,c)=>a+owed(c),0))}</b><span>balances still owed</span></div></div>`}
  <div class="grid2"><section><h3>Upcoming events</h3>${up.map(strip).join('')||'<p class="empty">Nothing booked yet.</p>'}</section>
- <aside>${staff?'':`<div class="panel"><h3>Needs a reply</h3>${[...newOnes,...fol].map(c=>`<div class="row" data-open="${e(c.id)}" style="cursor:pointer"><div class="grow"><div class="nm" style="font-size:15px">${e(c.name)}</div><div class="meta">${e(c.stage)} · ${e(c.source||'')} · event ${e(fd(c.date))}${c.owner?' · '+e(c.owner):''}</div></div></div>`).join('')||'<p class="empty">All caught up.</p>'}</div>`}
+ <aside>${staff?'':`<div class="panel"><h3>Needs a reply</h3>${[...newOnes,...fol].map(c=>`<div class="row" data-open="${e(c.id)}" style="cursor:pointer"><div class="grow"><div class="nm" style="font-size:15px">${e(c.name)}</div><div class="meta">${pill(c.stage)} · ${e(c.source||'')} · event ${e(fd(c.date))}${c.owner?' · '+e(c.owner):''}</div></div></div>`).join('')||'<p class="empty">All caught up.</p>'}</div>`}
  <div class="panel"><h3>${staff?'Staff tasks':'Your tasks'}</h3>${myTasks.slice(0,8).map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}</div></aside></div>`},
 
 pipeline(){
@@ -251,7 +280,7 @@ pipeline(){
  const list=D.clients.filter(c=>(!q||JSON.stringify(c).toLowerCase().includes(q))&&(!o||c.owner===o));
  return `<div class="top"><div><h2>Inquiry pipeline</h2><p>Every client from first message to wrap-up. Click a card to edit it, move its stage, tick prep and copy a reply.</p></div><button class="btn" type="button" data-new>New inquiry</button></div>
  <div class="filters"><input id="q" type="search" placeholder="Search name, venue, phone…" value="${e(V.q||'')}" aria-label="Search clients"><select id="o" aria-label="Owner"><option value="">All owners</option>${OWNERS.map(x=>`<option${x===o?' selected':''}>${x}</option>`).join('')}</select></div>
- <div class="board">${STAGES.map(s=>{const cs=list.filter(c=>c.stage===s).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));return `<div class="col"><h3>${s}<span>${cs.length}</span></h3><div class="meta" style="margin:-6px 0 10px">${STAGE_NOTE[s]}</div>${cs.map(c=>`<button class="card" type="button" data-open="${e(c.id)}"><div class="nm">${e(c.name)}</div><div class="meta">${e(fd(c.date))}${c.booth&&c.booth!=='Undecided'?' · '+e(bk(c.booth)):''}${+c.total?' · '+money(c.total):''}</div>${s==='Lost'&&c.lost?`<div class="meta">${e(c.lost)}</div>`:''}${c.next&&!['Booked','Wrapped','Lost'].includes(s)?`<div class="meta" style="color:${days(c.next)<=0?'var(--rose)':'inherit'}">Follow up ${e(fd(c.next))}</div>`:''}</button>`).join('')}</div>`}).join('')}</div>`},
+ <div class="board">${STAGES.map(s=>{const cs=list.filter(c=>c.stage===s).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));return `<div class="col" data-s="${stKey(s)}"><h3>${pill(s)}<span>${cs.length}</span></h3><div class="meta" style="margin:-6px 0 10px">${STAGE_NOTE[s]}</div>${cs.map(c=>`<button class="card" type="button" data-open="${e(c.id)}"><div class="nm">${e(c.name)}</div><div class="meta">${e(fd(c.date))}${c.booth&&c.booth!=='Undecided'?' · '+e(bk(c.booth)):''}${+c.total?' · '+money(c.total):''}</div>${s==='Lost'&&c.lost?`<div class="meta">${e(c.lost)}</div>`:''}${c.next&&!['Booked','Wrapped','Lost'].includes(s)?`<div class="meta" style="color:${days(c.next)<=0?'var(--rose)':'inherit'}">Follow up ${e(fd(c.next))}</div>`:''}</button>`).join('')}</div>`}).join('')}</div>`},
 
 calendar(){
  const base=calMonth||(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})();calMonth=base;
@@ -271,13 +300,13 @@ money(){
  const byM={};D.payments.forEach(p=>{byM[p.method||'Other']=(byM[p.method||'Other']||0)+(+p.amount||0)});
  return `<div class="top"><div><h2>${money(got)} collected in ${yr}</h2><p>Payments logged by hand while the Hub is in quiet mode. Next invoice number is <b>${next}</b>.</p></div></div>
  <div class="figs"><div class="fig1"><b>${money(open.reduce((a,c)=>a+owed(c),0))}</b><span>owed on ${open.length} booked event${open.length===1?'':'s'}</span></div>${Object.entries(byM).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="fig1"><b>${money(v)}</b><span>via ${e(m)}</span></div>`).join('')}</div>
- <div class="grid2"><section class="panel"><h3>Invoices</h3><div class="scroll"><table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>Event</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>${[...D.invoices].sort((a,b)=>String(b.num).localeCompare(String(a.num))).map(i=>`<tr><td>${e(i.num)}</td><td>${e(i.name)}${i.flag?`<div class="meta" style="color:var(--rose)">${e(i.flag)}</div>`:''}</td><td>${e(i.event?fd(i.event):'—')}</td><td class="n">${money(i.total)}</td><td>${e(i.status)}</td></tr>`).join('')}</tbody></table></div></section>
+ <div class="grid2"><section class="panel"><h3>Invoices</h3><div class="scroll"><table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>Event</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>${[...D.invoices].sort((a,b)=>String(b.num).localeCompare(String(a.num))).map(i=>`<tr><td>${e(i.num)}</td><td>${e(i.name)}${i.flag?`<div class="meta" style="color:var(--rose)">${e(i.flag)}</div>`:''}</td><td>${e(i.event?fd(i.event):'—')}</td><td class="n">${money(i.total)}</td><td>${pill(i.status)}</td></tr>`).join('')}</tbody></table></div></section>
  <aside class="panel"><h3>Log a payment</h3><div class="addf"><select id="pc" aria-label="Client">${D.clients.filter(c=>['Booked','Confirming','Wrapped'].includes(c.stage)).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${e(c.id)}">${e(c.name)}</option>`).join('')}</select><input id="pa" type="number" step="0.01" min="0" placeholder="Amount" aria-label="Amount"><select id="pm2" aria-label="Method">${METHODS.map(m=>`<option>${m}</option>`).join('')}</select><input id="pdte" type="date" value="${TODAY}" aria-label="Date"><button class="btn" type="button" id="padd">Add payment</button></div>
  <h3 style="margin-top:18px">Recent payments</h3>${[...D.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,12).map(p=>`<div class="row"><div class="grow">${e(nameOf(p.client)||p.name||'')}<div class="meta">${e(fd(p.date))} · ${e(p.method||'')}${p.note?' · '+e(p.note):''}</div></div><b style="white-space:nowrap">${money(p.amount)}</b></div>`).join('')||'<p class="empty">No payments logged.</p>'}</aside></div>`},
 
 studio(){
  return `<div class="top"><div><h2>Mems Studio</h2><p>3D printing orders, the keychain bar for The Keepsake, and custom pieces. Led by Khadeeja.</p></div></div>
- <div class="board">${STUDIO_ST.map(s=>{const os=D.studio.filter(o=>o.status===s);return `<div class="col"><h3>${s}<span>${os.length}</span></h3>${os.map(o=>`<div class="card"><div class="nm">${e(o.item)}</div><div class="meta">${e([o.client,o.qty?o.qty+' pcs':'',o.due?'due '+fd(o.due):'',+o.price?money(o.price):''].filter(Boolean).join(' · '))}</div><div class="tags">${STUDIO_ST.filter(x=>x!==s).map(x=>`<button type="button" class="tag" style="cursor:pointer;background:none" data-so="${e(o.id)}" data-st="${x}">→ ${x}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')}</div>
+ <div class="board">${STUDIO_ST.map(s=>{const os=D.studio.filter(o=>o.status===s);return `<div class="col" data-s="${stKey(s)}"><h3>${pill(s)}<span>${os.length}</span></h3>${os.map(o=>`<div class="card"><div class="nm">${e(o.item)}</div><div class="meta">${e([o.client,o.qty?o.qty+' pcs':'',o.due?'due '+fd(o.due):'',+o.price?money(o.price):''].filter(Boolean).join(' · '))}</div><div class="tags">${STUDIO_ST.filter(x=>x!==s).map(x=>`<button type="button" class="tag" style="cursor:pointer;background:none" data-so="${e(o.id)}" data-st="${x}">→ ${x}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')}</div>
  <div class="panel" style="margin-top:16px"><h3>New studio order</h3><div class="addf"><input id="si" placeholder="Item, e.g. 120 name keychains"><input id="sc" placeholder="Client or event"><input id="sq" type="number" min="0" placeholder="Qty"><input id="sp" type="number" step="0.01" min="0" placeholder="Price"><input id="sd" type="date" aria-label="Due date"><button class="btn" type="button" id="sadd">Add order</button></div></div>`},
 
 social(){
@@ -334,7 +363,7 @@ ads(){
  const sp=ads.reduce((a,x)=>a+(+x.spend||0),0),inq=ads.reduce((a,x)=>a+(+x.inquiries||0),0),bk=ads.reduce((a,x)=>a+(+x.bookings||0),0);
  return `<div class="top"><div><h2>${sp?`${money(sp)} spent, ${inq} inquir${inq===1?'y':'ies'}${inq?`, ${money(sp/inq)} each`:''}`:'Ads: start small, keep what books'}</h2><p>Boost Reels that already did well on their own. Judge each ad by cost per inquiry and bookings, not likes. Update the numbers from Meta Ads Manager each week.</p></div><button class="btn" type="button" id="adNew">New ad</button></div>
  <div class="figs"><div class="fig1"><b>${money(sp)}</b><span>total spent</span></div><div class="fig1"><b>${inq}</b><span>inquiries from ads</span></div><div class="fig1"><b>${bk}</b><span>bookings from ads</span></div><div class="fig1"><b>${inq?money(sp/inq):'—'}</b><span>cost per inquiry</span></div></div>
- <section class="panel"><h3>Ad tracker</h3><div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Goal</th><th>Dates</th><th class="n">Budget</th><th class="n">Spent</th><th class="n">Reach</th><th class="n">Inquiries</th><th>Status</th></tr></thead><tbody>${ads.map(a=>`<tr class="click" data-ad="${e(a.id)}"><td>${e(a.name)}<div class="meta">${e(a.audience||'')}</div></td><td>${e(a.goal||'')}</td><td style="white-space:nowrap">${e(a.start?fd(a.start):'')}${a.end?' – '+e(fd(a.end)):''}</td><td class="n">${a.budget?money(a.budget):'—'}</td><td class="n">${a.spend?money(a.spend):'—'}</td><td class="n">${a.reach?(+a.reach).toLocaleString():'—'}</td><td class="n">${a.inquiries||'—'}</td><td>${e(a.status||'')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No ads yet.</td></tr>'}</tbody></table></div></section>
+ <section class="panel"><h3>Ad tracker</h3><div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Goal</th><th>Dates</th><th class="n">Budget</th><th class="n">Spent</th><th class="n">Reach</th><th class="n">Inquiries</th><th>Status</th></tr></thead><tbody>${ads.map(a=>`<tr class="click" data-ad="${e(a.id)}"><td>${e(a.name)}<div class="meta">${e(a.audience||'')}</div></td><td>${e(a.goal||'')}</td><td style="white-space:nowrap">${e(a.start?fd(a.start):'')}${a.end?' – '+e(fd(a.end)):''}</td><td class="n">${a.budget?money(a.budget):'—'}</td><td class="n">${a.spend?money(a.spend):'—'}</td><td class="n">${a.reach?(+a.reach).toLocaleString():'—'}</td><td class="n">${a.inquiries||'—'}</td><td>${pill(a.status)}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No ads yet.</td></tr>'}</tbody></table></div></section>
  <div class="cards3" style="margin-top:16px">
  <div class="panel"><h3>Who to target</h3><ul><li>Dallas–Fort Worth, 25-mile radius</li><li>Ages 22–45, mostly women</li><li>Interests: weddings, engagement, event planning, bridal showers</li><li>Retarget: people who watched your Reels or visited your profile</li></ul><p class="meta">Meta no longer lets you target by religion, so reach the iftar audience through the ad itself: iftar footage and words like "iftar season".</p></div>
  <div class="panel"><h3>How to run them</h3><ul><li>Goal: Messages (opens a DM), so every result is a real conversation</li><li>Test 2 ads at $5/day each for 7 days. Keep the one with the cheaper cost per message</li><li>Use a Reel with 2× your usual views, not a new graphic</li><li>First 2 seconds: a strip printing, or a guest's reaction</li></ul></div>
