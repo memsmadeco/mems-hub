@@ -18,8 +18,9 @@
 @font-face{font-family:Sprat;src:url(fonts/Sprat-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Necto Mono";src:url(fonts/NectoMono-Regular.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Brand guide palette: Burgundy #431215, Chestnut #5D2A15, Sage #838667, Stone #CEC8B2, Linen #EAE4D8, Cream #F9F3E7 */
-:root{color-scheme:light dark;--bg:light-dark(#F9F3E7,#1c0c0c);--card:light-dark(#FFFCF6,#261212);--ink:light-dark(#431215,#F9F3E7);--soft:light-dark(#6B5048,#CEC8B2);--line:light-dark(#EAE4D8,#3d2422);--brown:#431215;--band:light-dark(#431215,#2b0c0d);--cara:light-dark(#5D2A15,#c9a48c);--sand:light-dark(#CEC8B2,#838667);--rose:light-dark(#A8323A,#e88d8d);--ok:light-dark(#5E6146,#b4b796);--tint:light-dark(#EAE4D8,#2e1918);--sage:#838667;--cream:#F9F3E7}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#F9F3E7,#1c0c0c);--card:light-dark(#FFFCF6,#261212);--ink:light-dark(#431215,#F9F3E7);--soft:light-dark(#6B5048,#CEC8B2);--line:light-dark(#EAE4D8,#3d2422);--brown:#431215;--band:light-dark(#431215,#2b0c0d);--cara:light-dark(#5D2A15,#c9a48c);--sand:light-dark(#CEC8B2,#838667);--rose:light-dark(#A8323A,#e88d8d);--ok:light-dark(#5E6146,#b4b796);--tint:light-dark(#EAE4D8,#2e1918);--sage:#838667;--cream:#F9F3E7}
+/* Always light: the Hub keeps its cream brand look even when the device or Claude is in dark mode */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -60,7 +61,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
 .strip:hover .nm{text-decoration:underline}
 .day{font-family:"Bodoni Moda",Georgia,serif;text-align:center;width:78px;border:1.5px solid var(--brown);border-radius:10px;padding:6px 0 8px;background:var(--card)}
-:root[data-theme=dark] .day{border-color:var(--cara)}
+
 .day b{display:block;font-size:34px;line-height:1}
 .day span{font:500 13px Jost,system-ui,sans-serif;color:var(--soft)}
 .nm{font-weight:600;font-size:17px}
@@ -178,9 +179,9 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
 .logos{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0}
 .lg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
 .mark.big{width:96px;height:100px;background:var(--brown)}
-:root[data-theme=dark] .mark.big,:root[data-theme=dark] .wm.big{background:#f3e9e1}
+
 .wm.big{width:220px;height:110px;background:var(--brown);-webkit-mask:url(wordmark.png) center/contain no-repeat;mask:url(wordmark.png) center/contain no-repeat}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mark.big,:root:not([data-theme=light]) .wm.big{background:#f3e9e1}}
+
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
 .swc{display:grid;grid-template-columns:36px 1fr;gap:0 10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;min-height:52px}
 .swc i{grid-row:span 2;width:36px;height:36px;border-radius:8px;border:1px solid var(--line)}
