@@ -58,6 +58,10 @@ memsmadeco.com sits on a personal Cloudflare account with two personal domains.
 5. Test: website loads, an email to contact@ arrives, then add `hub.memsmadeco.com` to Pages and Access.
 6. Mems Cloudflare login stays **memsmadeco@gmail.com** (not an @memsmadeco.com address, so a domain problem can't lock you out).
 
+## The website
+Built and hosted the hard-to-hack way: see `security/references/website-hardening.md`. Head of Digital owns the
+accounts and domain steps (sections 2, 3, 6, 7); Security runs the checks; Website & SEO owns the content.
+
 ## Automations (rules)
 - Off until switch day. Then one at a time, each with: what it does, when it runs, who owns it, how to turn it off.
 - Every automation that writes data logs who/what changed it (`updated_by`).

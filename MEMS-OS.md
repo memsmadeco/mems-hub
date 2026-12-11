@@ -97,6 +97,7 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
 | Weekly (Sunday) | Meeting agenda, scorecard, next week's posts | Chief of Staff, Social Planner | `/weekly`, `/plan week` |
 | Weekly (Monday) | Social numbers, ad check | Insights & ads | `/insights` |
 | Weekly (Monday) | Security check (5 min) | Security | `/security weekly check` |
+| Before the website launches, and before any site change | Launch checklist / change check | Security, Website & SEO | `/security website launch check` |
 | Monthly (1st) | Month close, 30-day plan, digital check, scale review | Finance, Social Planner, Head of Digital, Chief of Staff | `/money close`, `/plan`, `/digital`, `/weekly` |
 
 ## Rollout

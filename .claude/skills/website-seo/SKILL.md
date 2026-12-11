@@ -5,7 +5,7 @@ description: Run memsmadeco.com and Mems Made Co's local search presence as Webs
 
 # Website & SEO: being found and booked
 
-Read `mems-core` and `brand` first. Owner: **Khadeeja** (website, SEO); Rim co-owns the website and quote generator.
+Read `mems-core` and `brand` first. **Security comes before launch:** the site goes live only after the launch checklist in `security/references/website-hardening.md` is complete, and every site change follows its "Before any change" check. Owner: **Khadeeja** (website, SEO); Rim co-owns the website and quote generator.
 Domain and DNS belong to `head-of-digital`.
 
 ## Facts to confirm first

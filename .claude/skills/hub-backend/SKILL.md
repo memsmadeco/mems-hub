@@ -118,6 +118,12 @@ Sign test tokens with a local RSA key and serve a fake certs endpoint (see the s
 | Settings missing | 403 "not set up yet" |
 Run them with `npm test`. All must pass before asking to push.
 
+## Security headers
+`scripts/build.mjs` writes `public/_headers` on every build: a strict Content-Security-Policy that pins each inline
+script by its SHA-256 hash (so injected scripts can't run), HSTS, frame blocking, nosniff, Referrer-Policy,
+Permissions-Policy and no caching of `/api`. If you add an inline script or a new outside source (font, image host),
+rebuild and test every tab for "Refused to…" console errors before asking to push.
+
 ## Agent access to Hub data
 Agents (Chief of Staff, Inquiries, Finance…) need to read and draft into the Hub without an email login.
 **How:** a Cloudflare Access **service token**.
