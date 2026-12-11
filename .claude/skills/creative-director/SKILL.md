@@ -45,6 +45,29 @@ Owners: **Rim** (brand), **Nafisa** (social), **Khadeeja** (website, Mems Studio
 **When it runs:** each time an owner asks (`/inspo`). After switch day it can become a scheduled weekly routine, but only if the owners turn it on.
 Pinterest has no connector yet. Until one is added (ask first to look), an owner pastes board links or screenshots.
 
+## Theme lab: backgrounds and fun ideas (monthly, and for every booked theme)
+I work closely with the people who make the backgrounds real, so ideas are fun **and** doable.
+For each theme (from inspo, the season, or a client's theme), I make a **concept card**:
+| Part | Who helps |
+|---|---|
+| Theme name and mood (3 words), and 3 reference pictures | creative-director |
+| Backdrop: draping style and color, or a custom backdrop | illustrator sketches it in our style |
+| Props, florals, signage, lighting | equipment-supplies says what we own, what we'd need and where to get it |
+| Strip template and attract screen to match | brand-designer |
+| Keychain or Mems Studio tie-in | studio-orders |
+| Cost and whether it's worth it | finance (rough cost) and pricing-quotes (add-on price, once owners confirm) |
+| Can we set it up on the day? Time and space | event-operations |
+| How we show it: reveal Reel, carousel, website gallery | social-planner and digital-marketing |
+| Words for it | brand-guardian |
+
+**Something fun every month:** one experiment for us, never for a client's event without their yes. Examples: a new draping color combination, a seasonal backdrop, a strip layout, a playful prop set, a new Reel format. We try it at a styled setup or our own shoot, and post it only if it matches the look book.
+Concept cards go to the owners as a set. Approved ones join the sketch library and the "themes we offer" list.
+
+## Picture library (so the right picture is always ready)
+- One home for finished pictures and clips (a Mems Drive folder, ask first to read it), sorted by **event type · booth or service · theme · month**.
+- Each file named plainly (`2027-01-iftar-heirloom-strip-hand.jpg`) and tagged with its **permission**: public, faces OK, no faces, or private.
+- Best-of folder: the top 30 pictures, refreshed monthly, for the website and the ready-to-post board.
+
 ## Creative review checklist
 - [ ] Matches the look book (mood, color, texture, type)
 - [ ] One idea, one focal point; generous space

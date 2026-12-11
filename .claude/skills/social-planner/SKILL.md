@@ -33,6 +33,34 @@ Read `mems-core`, `brand` and `social-media` first.
 6. Hand writing to Social Media and visuals to Brand Designer with a one-line brief each.
 7. Put every post in the Hub (`posts`) as **Idea** with date, format, pillar, title, who.
 
+## The ready-to-post board (the main thing the owners get)
+Every post arrives **fully laid out**, so an owner only has to approve and press post. A post is **Ready** only when it has all of this:
+| Field | What it holds |
+|---|---|
+| When | Date, time and slot (feed or story), and the reason for that time (from insights-ads: when our people are online) |
+| Format | Reel, carousel, single image or story |
+| Pictures and clips | The exact files **in order** (slide 1, 2, 3… or clip 1, 2, 3…), where each one lives (Drive, Canva, Booth.Events), and its permission status |
+| Cover | The Reel cover or first slide, and how it looks on the grid next to the last 9 posts |
+| On-screen text | The hook and any text on slides or clips |
+| Audio | Sound or music idea (trending or our own), for Reels |
+| Caption | Final caption, checked by brand-guardian |
+| Hashtags and tags | 3–5 hashtags; venue, planner and partner tags (with permission) |
+| Story extras | Sticker (poll, question, link to the quote page), story order |
+| Alt text | For accessibility |
+| Theme | Which theme or background concept it belongs to (creative-director's theme lab) |
+
+**How it's shown:** a weekly board, one card per post in date order, with the pictures in the order they'll be posted, the caption under them and a status. The 9-post grid preview comes at the end.
+Owners approve the week in one sitting (Thursday). Changes go back to the agent who owns them: pictures to creative-director and digital-marketing, words to social-media and brand-guardian.
+
+## The weekly loop with the creative team
+| Day | Who | What |
+|---|---|---|
+| Monday | creative-director | Inspo round and theme lab (`/inspo`, `/themes`): themes, background ideas, 5 post and Reel ideas |
+| Tuesday | social-planner | Draft the board for the next 7–14 days: picks the pictures and clips with creative-director, slots the ideas |
+| Wednesday | social-media, brand-designer, illustrator | Captions, covers, templates and sketches. brand-guardian checks every word, creative-director checks the look |
+| Thursday | Owners | Approve the board; mark anything to change |
+| Friday | social-planner | Final board: everything Ready; filming list for the weekend's events |
+
 ## Weekly (Sunday, before the team meeting)
 - Confirm the next 7 days: every post has a caption, a visual and its permission.
 - Anything missing → move it, swap it for a ready post, or flag it in the brief.
@@ -63,7 +91,7 @@ Dates are suggestions; confirm each year (Ramadan moves about 11 days earlier ea
 Teaser story (−7 days) → reveal Reel (day 0) → explainer carousel (+2) → first-event recap (+first event) → testimonial (+2 weeks).
 
 ## Output
-A table per week:
+The ready-to-post board (above) for the next 7–14 days. For a longer plan (30 days), first a table per week:
 ```
 Date | Slot (feed/story) | Format | Pillar | Booth | Title | Status (needs filming/design/permission/ready) | Who
 ```

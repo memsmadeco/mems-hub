@@ -127,6 +127,14 @@ There's no notes field on studio orders yet.
 | who | Rim · Nafisa · Khadeeja · Everyone |
 | status | Idea · Filming · Editing · Scheduled · Posted |
 | caption | The caption |
+| time | Planned posting time (optional) |
+| assets | Pictures and clips in order: [{file, where, permission}] (optional) |
+| cover | Cover or first slide (optional) |
+| onscreen | On-screen text (optional) |
+| audio | Sound or music idea (optional) |
+| tags | Hashtags and account tags (optional) |
+| alt | Alt text (optional) |
+| theme | Theme or background concept from the theme lab (optional) |
 
 Content pillars: Strip reveal · Guest reactions · Event recap · Behind the scenes · Strip trends · Promo / offer · Educational · Client testimonial.
 

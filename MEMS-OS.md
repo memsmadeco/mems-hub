@@ -52,7 +52,7 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
 | `/quote <lead and details>` | Quote and quote message (confirmed prices only) | Rim |
 | `/event <client or date>` | Prep check, gaps, run sheet, staff brief | Rim |
 | `/after-event <client>` | Gallery, thank-you, review ask, recap posts, balance check | Rim / Nafisa |
-| `/plan [period]` | Content calendar with filming lists and briefs | Nafisa |
+| `/plan [period]` | Ready-to-post board: pictures in order, caption, time, grid preview | Nafisa |
 | `/post <idea>` | Hook, caption, hashtags, shot list | Nafisa |
 | `/design <piece>` | Design brief and draft, from Canva templates | Rim / Khadeeja |
 | `/insights [week]` | Social numbers and what to change | Nafisa |
@@ -60,6 +60,7 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
 | `/security <paste it>` | Is this a scam? What to do now; or the security check | Anyone, any time |
 | `/digital [task]` | Accounts, domain, Hub, website, security steps | Khadeeja |
 | `/inspo` | Weekly inspo from Canva, Pinterest and our posts → post, Reel, website and sketch ideas | Nafisa / Rim |
+| `/themes [theme]` | Theme lab: backdrop and background concepts, fun experiments, cost and setup checked | Rim / Nafisa |
 | `/voice <text>` | Does this sound like Mems? Rewrites in brand voice with official names | Anyone |
 | `/site [task]` | Website team: design, build, quote form, photos, tests, maintenance | Khadeeja / Rim |
 | `/launch` | Landing page launch = switch day: status, next steps, who does what | Khadeeja |
