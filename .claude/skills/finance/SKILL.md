@@ -54,6 +54,7 @@ Follow `references/monthly-close.md`. Output: revenue booked and collected, by b
 
 ## Costs to track (per event and monthly)
 Paper and ink/media · props and drapes · gas/mileage · staff pay · Booth.Events and software subscriptions · ads · Mems Studio filament and blanks · equipment and repairs · card/processing fees.
+**Subscriptions:** keep `references/subscriptions.md` current: every recurring service with plan, cost, renewal date, card and owner. If it has blanks, offer the 10-minute first-time fill-in in that file. Check it at every month-end close and review it every quarter.
 Costs aren't in the Hub yet. Until they are, collect them as a monthly list from the owners (receipts in Drive). Suggest a `costs` collection to Hub backend when ready.
 
 ## Checks (every report)

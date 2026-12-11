@@ -9,11 +9,13 @@ Do in the first week of each month for the month before. Ask before reading the 
 5. **Overdue:** list every Wrapped event with a balance > 0.
 6. **Deposits held:** deposits for future events (money in, event not done yet).
 7. **Costs:** collect the month's receipts from owners (Drive folder `Finance/YYYY-MM`).
+7b. **Subscriptions:** match every recurring charge to `subscriptions.md`; flag new or changed charges; list renewals in the next 30 days.
 8. **Report:**
    - Revenue collected and revenue booked (by event date)
    - By booth · package · event type · lead source
    - Costs by category; profit and profit per event
    - Average booking value; deposits held; overdue
+   - Software and subscriptions: this month's total and upcoming renewals
 9. **Flags:** carry over unresolved known issues; list new ones.
 10. **Owner sign-off:** one owner reviews and replies "closed".
 
@@ -26,7 +28,7 @@ Confirm every item and decision with a qualified accountant; this is an organizi
 - [ ] Costs by category with receipts; equipment bought (date, cost) for depreciation
 - [ ] Mileage log for events
 - [ ] Staff and contractor payments; who received how much (the accountant decides on any 1099s)
-- [ ] Software and subscription list with annual cost
+- [ ] Software and subscription list with annual cost (from references/subscriptions.md)
 - [ ] Sales tax: ask the accountant whether Texas sales tax applies to booth rentals, prints or Mems Studio products, and whether a permit and returns are needed
 - [ ] Texas franchise tax report requirements for the business entity
 - [ ] Business entity details (LLC or other), EIN, owners' split
