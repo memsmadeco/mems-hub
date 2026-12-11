@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mems Hub · mockup 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Sprat;src:url(fonts/Sprat-Medium.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:"Necto Mono";src:url(fonts/NectoMono-Regular.woff2) format("woff2")}
+:root{--bg:#F9F3E7;--card:#FFFCF6;--ink:#431215;--soft:#6B5048;--line:#EAE4D8;--brown:#431215;--cream:#F9F3E7;--rose:#A8323A;--sand:#CEC8B2;
+ /* one color per area */
+ --today:#431215;--today-t:#F1E4E1;
+ --clients:#9A4E35;--clients-t:#F6E6DD;
+ --money:#676B4E;--money-t:#E9EADB;
+ --mkt:#8E5F26;--mkt-t:#F4E8D4;
+ --studio:#4F6176;--studio-t:#E3E8EE;
+ --team:#76695A;--team-t:#ECE7DF;
+ --ops:#4F6176;--ops-t:#E3E8EE;--creative:#8A4558;--creative-t:#F3E3E7;--studio2:#3F6B66;--studio2-t:#E0EBE9;--digital:#5B4A72;--digital-t:#E9E4EF;--company:#5D2A15;--company-t:#F0E3DC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit}
+.sample{background:#B7864A;color:#fff;text-align:center;font:500 11px Jost;letter-spacing:.2em;text-transform:uppercase;padding:5px}
+/* area variable */
+[data-a=today]{--a:var(--today);--at:var(--today-t)}[data-a=clients]{--a:var(--clients);--at:var(--clients-t)}[data-a=money]{--a:var(--money);--at:var(--money-t)}
+[data-a=ops]{--a:var(--ops);--at:var(--ops-t)}[data-a=creative]{--a:var(--creative);--at:var(--creative-t)}[data-a=digital]{--a:var(--digital);--at:var(--digital-t)}[data-a=company]{--a:var(--company);--at:var(--company-t)}
+[data-a=mkt]{--a:var(--mkt);--at:var(--mkt-t)}[data-a=studio]{--a:var(--studio2);--at:var(--studio2-t)}[data-a=team]{--a:var(--team);--at:var(--team-t)}
+
+header{background:var(--brown);color:var(--cream);padding:16px max(3vw,16px) 0}
+.hrow{display:flex;align-items:center;gap:16px}
+.mark{width:40px;height:42px;background:var(--cream);-webkit-mask:url(mark.png) center/contain no-repeat;mask:url(mark.png) center/contain no-repeat}
+.word{font:500 22px Sprat,serif;letter-spacing:.14em}.word small{display:block;font:15px "Pinyon Script",cursive;letter-spacing:0;opacity:.75}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font:14px "Necto Mono",monospace}
+.who b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#5D2A15;border:1.5px solid var(--cream);font:600 15px "Bodoni Moda",serif}
+.quiet{font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(249,243,231,.3);border-radius:99px;padding:4px 10px;color:#E3CDBB}
+.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--cream);opacity:.78;padding:12px 18px 13px;border-radius:10px 10px 0 0;cursor:pointer;font:15px "Necto Mono",monospace;border-top:3px solid transparent}
+.tabs button i{width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 0 1.5px rgba(249,243,231,.7)}
+.tabs button[aria-current=true]{background:var(--at);color:var(--ink);opacity:1;border-top-color:var(--a)}
+.tabs button[aria-current=true] i{box-shadow:none}
+.tabs .n{font:600 11px Jost;background:var(--a);color:#fff;border-radius:99px;padding:1px 7px}
+.subbar{background:var(--at);border-bottom:1px solid var(--line);padding:10px max(3vw,16px)}
+.subbar .in{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.subbar button{padding:8px 16px;border-radius:99px;border:1px solid transparent;background:transparent;cursor:pointer;font-weight:500;font-size:15px;color:var(--ink);min-height:40px}
+.subbar button:hover{background:rgba(255,255,255,.5)}
+.subbar button[aria-pressed=true]{background:var(--a);color:#fff}
+.subbar .lbl{font:500 11px Jost;letter-spacing:.22em;text-transform:uppercase;color:var(--a);margin-right:8px}
+main{padding:28px max(3vw,16px) 70px;max-width:1280px}
+.page{display:none}.page.on{display:block}
+.eyebrow{font:500 12px/1 Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.mast{border-bottom:1px solid var(--ink);padding-bottom:14px}
+.mast .eyebrow{color:var(--a)}
+.mast h2{font-size:clamp(32px,4.6vw,50px)}
+.mast p{margin:6px 0 0;font:italic 18px/1.4 "Bodoni Moda",serif;color:var(--soft)}
+.rule2{height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.meta{color:var(--soft);font-size:14px}
+.btn{min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--a,var(--brown));background:var(--a,var(--brown));color:#fff;cursor:pointer;font-weight:500;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 10.5px Jost;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--at);color:var(--a)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a)}
+
+/* MAP */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.area{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:6px;overflow:hidden}
+.area .hd{background:var(--at);padding:14px 16px}
+.area .hd h3{font-size:22px;color:var(--a)}
+.area .hd p{margin:4px 0 0;font-size:13px;color:var(--soft);line-height:1.35}
+.area ul{list-style:none;margin:0;padding:6px 0}
+.area li{padding:9px 16px;border-top:1px solid var(--line);font-size:15px}
+.area li:first-child{border:0}
+.area li b{font-weight:500;display:block}.area li small{color:var(--soft);font-size:12.5px;line-height:1.3;display:block}
+.area li.new b::after{content:"new";margin-left:6px;font:600 9.5px Jost;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--a);border-radius:3px;padding:1px 5px;vertical-align:2px}
+.area .who2{padding:10px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft);background:var(--bg)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15px}
+.rules b{font:600 18px "Bodoni Moda",serif;display:block;margin-bottom:4px}
+
+/* TODAY */
+.t2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.three{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px;position:relative}
+.three::before{content:"";position:absolute;inset:7px;border:1px solid var(--sand);border-radius:3px;pointer-events:none}
+.three h3{font-size:24px;font-style:italic;font-weight:500}
+.three ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:n}
+.three li{counter-increment:n;display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.three li::before{content:counter(n);font:600 28px/1 "Bodoni Moda",serif;color:var(--a)}
+.three li span small{display:block;margin-top:3px}
+.chk{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--a);background:transparent;cursor:pointer}
+.launch{display:flex;align-items:center;gap:16px;background:var(--brown);color:var(--cream);border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.launch b{font:600 36px/1 "Bodoni Moda",serif}.launch .bar{height:5px;background:rgba(249,243,231,.2);border-radius:9px;margin:6px 0}.launch .bar i{display:block;height:100%;width:43%;background:var(--cream);border-radius:9px}
+.launch span{font-size:14px;color:#E3CDBB}
+.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:6px;padding:14px 16px}
+.box h4{display:flex;justify-content:space-between;align-items:center;font:600 19px "Bodoni Moda",serif;color:var(--a);margin-bottom:6px}
+.box h4 span{font:600 12px Jost;color:#fff;background:var(--a);border-radius:99px;padding:2px 9px}
+.box .r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.box .r:first-of-type{border:0}
+.box .r small{display:block;color:var(--soft);font-size:12.5px}
+.box .num{font:600 30px/1 "Bodoni Moda",serif;color:var(--ink)}
+.h{display:flex;align-items:baseline;gap:14px;margin:30px 0 14px}.h h3{font-size:24px;white-space:nowrap}.h::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+/* CLIENTS PIPELINE */
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.col{background:var(--at);border-radius:6px;padding:10px}
+.col h4{display:flex;justify-content:space-between;font:500 12px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin:4px 4px 10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin-bottom:8px}
+.pc{position:relative}.own{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:var(--cream);font:600 12px "Bodoni Moda",serif}.pc b{padding-right:30px;display:block;font:600 17px "Bodoni Moda",serif}.pc small{display:block;color:var(--soft);font-size:13px}
+.pc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pc .warn{color:var(--rose);font-size:13px;margin-top:6px}
+
+/* CONTENT CALENDAR (from mockup 1) */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cal-top h3{font-size:24px}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow div{font:500 11px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);text-align:center;padding:4px 0}
+.day{min-height:104px;border-radius:4px;background:var(--bg);padding:5px;position:relative}
+.day.out{opacity:.35}.day.today{box-shadow:inset 0 0 0 1.5px var(--a)}
+.day .n{font:500 12px Jost;color:var(--soft)}
+.post{position:relative;margin-top:4px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;border:1px solid rgba(67,18,21,.08)}
+.post .st{position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;border:2px solid var(--card)}
+.st.ok{background:var(--money)}.st.wait{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--soft)}.st.chg{background:var(--rose)}
+.post .tm{position:absolute;left:5px;top:4px;font:600 9.5px Jost;color:var(--cream);background:rgba(67,18,21,.65);padding:1px 4px;border-radius:3px}
+.th{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.th-strip{background:radial-gradient(circle at 50% 30%,#7a3a2a,#2b0d0e)}.th-strip i{width:32%;height:76%;background:var(--cream);transform:rotate(-6deg);box-shadow:0 4px 10px #0006}
+.th-drape{background:var(--cream);position:relative}.th-drape::before{content:"";position:absolute;inset:10% 12% 8%;background:repeating-linear-gradient(90deg,#efe6d6 0 5px,#e2d6c2 5px 8px)}
+.th-drape.navy::before{background:repeating-linear-gradient(90deg,#2a3550 0 5px,#1d2740 5px 8px)}.th-drape.sage::before{background:repeating-linear-gradient(90deg,#9a9d7f 0 5px,#868a6b 5px 8px)}
+.th-type{background:var(--brown);color:var(--cream);text-align:center;padding:10%;font:italic 500 clamp(10px,1vw,15px)/1.15 "Bodoni Moda",serif}.th-type.cream{background:var(--cream);color:var(--brown)}
+.th-booth{background:radial-gradient(circle at 50% 35%,#f6d9a8 0,#5d2a15 55%,#2b0d0e 100%)}.th-booth i{width:40%;height:64%;background:linear-gradient(#431215,#2b0d0e);border-radius:40% 40% 4px 4px;border:2px solid #d8b47a}
+.th-key{background:linear-gradient(160deg,#f3ece0,#ddd2c0)}.th-key i{width:36%;height:48%;border:3px solid #a9a39a;border-radius:6px;background:linear-gradient(160deg,#cfc3b0,#7d6c5c)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--soft)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px}.ig .post{margin:0;border-radius:0}.ig .plan{outline:2px dashed var(--a);outline-offset:-2px}
+
+
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.menu{background:var(--brown);color:var(--cream);position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
+.me{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(249,243,231,.18);border-radius:8px;font:14px "Necto Mono",monospace}
+.me b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#5D2A15;border:1.5px solid var(--cream);font:600 15px "Bodoni Moda",serif}
+.me small{display:block;font:12px Jost;color:#D9C3B0}
+.search{text-align:left;background:rgba(249,243,231,.08);border:1px solid rgba(249,243,231,.18);border-radius:8px;padding:9px 12px;color:#E3CDBB;cursor:pointer;font-size:14px}
+.grp{background:rgba(249,243,231,.04);border-radius:8px;padding:6px 6px 8px;margin-bottom:8px}
+.gh{display:flex;align-items:center;gap:9px;padding:8px 8px 6px;font:500 11.5px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.gh i{width:12px;height:12px;border-radius:3px;background:var(--at);box-shadow:inset 0 0 0 3px var(--a),0 0 0 1px rgba(249,243,231,.5)}
+.gh .n{margin-left:auto;font:600 11px Jost;letter-spacing:0;background:var(--at);color:var(--a);border-radius:99px;padding:1px 8px}
+.grp a{display:flex;justify-content:space-between;align-items:center;padding:7px 10px 7px 29px;border-radius:6px;color:#EBDDCF;text-decoration:none;font-size:14.5px;position:relative;min-height:36px}
+.grp a:hover{background:rgba(249,243,231,.08)}
+.grp a[aria-current=page]{background:var(--at);color:var(--ink);font-weight:500}
+.grp a[aria-current=page]::before{content:"";position:absolute;left:10px;top:9px;bottom:9px;width:4px;border-radius:2px;background:var(--a)}
+.grp a em{font-style:normal;font:600 11px Jost;background:var(--a);color:#fff;border-radius:99px;padding:1px 7px;box-shadow:0 0 0 1px rgba(249,243,231,.4)}
+.quiet2{margin-top:auto;font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:#D9C3B0;padding:8px}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--at);border-bottom:3px solid var(--a);padding:12px max(3vw,16px)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}.crumb b{color:var(--a);font-weight:600}.crumb i{width:12px;height:12px;border-radius:3px;background:var(--a)}
+.topbar .add{margin-left:auto}
+.burger{display:none;background:none;border:0;font-size:24px;cursor:pointer;min-width:44px;min-height:44px;color:var(--ink)}
+.scrim{display:none}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.body{min-width:0}.menu{position:fixed;left:0;top:0;bottom:0;width:86%;max-width:320px;z-index:20;transform:translateX(-100%);transition:transform .25s}
+ body.open .menu{transform:none}body.open .scrim{display:block;position:fixed;inset:0;background:rgba(43,13,14,.45);z-index:15}.burger{display:block}.crumb{min-width:0;flex:1;overflow:hidden}.crumb span,.crumb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb b{flex:none}}
+@media (prefers-reduced-motion:reduce){.menu{transition:none}}
+
+.gh{width:100%;background:none;border:0;cursor:pointer;min-height:40px;border-radius:6px}
+.gh:hover{background:rgba(249,243,231,.08)}
+.gh u{text-decoration:none;width:8px;height:8px;border-right:1.5px solid #D9C3B0;border-bottom:1.5px solid #D9C3B0;transform:rotate(-45deg);margin-left:6px}
+.gh .n+u{margin-left:10px}.gh i+u,.gh u:only-of-type{margin-left:auto}
+.grp.open .gh u{transform:rotate(45deg)}
+.grp .pages{display:none}.grp.open .pages{display:block}
+.grp{border-left:4px solid var(--a);padding:4px 6px}
+.grp.open{background:rgba(249,243,231,.07)}
+.grp a{min-height:34px;padding:6px 10px 6px 29px}
+.search2{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:99px;padding:7px 16px;color:var(--soft);cursor:pointer;font-size:14px;margin-left:auto;min-width:220px;text-align:left}
+.topbar .add{margin-left:0;white-space:nowrap}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:var(--cream);font:600 15px "Bodoni Moda",serif;flex:none}
+@media (max-width:900px){.search2{min-width:0;width:44px;overflow:hidden;color:transparent;padding:0;height:40px;position:relative}.search2::after{content:"⌕";color:var(--ink);position:absolute;inset:0;display:grid;place-items:center;font-size:18px}}
+
+.sect{font:500 10.5px Jost;letter-spacing:.24em;text-transform:uppercase;color:#C9AE98;padding:10px 10px 6px}
+.top-org{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.top-org div{background:var(--brown);color:var(--cream);border-radius:6px;padding:14px 18px;font:600 22px "Bodoni Moda",serif}
+.top-org .o2{background:var(--today-t);color:var(--ink);border-left:5px solid var(--brown)}
+.top-org small{display:block;font:14px Jost;opacity:.85;margin-top:2px}
+.tbd{font-style:italic;color:var(--soft)}.who2 b{font-weight:600;color:var(--ink)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.rh{display:flex;gap:12px;align-items:center}.rh strong{font:600 20px "Bodoni Moda",serif;display:block}.rh small{color:var(--soft);font-size:13.5px}
+.ul{font:500 10.5px Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);width:100%}.rc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.role ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.role li{padding:2px 0}
+.prop{font:600 10.5px Jost;letter-spacing:.14em;text-transform:uppercase;color:#8E5F26;background:#F4E8D4;border-radius:4px;padding:3px 8px;font-style:normal;vertical-align:4px}
+@media (max-width:760px){.roles{grid-template-columns:1fr}}
+.ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pp{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.pp small{display:block;color:var(--soft);font-size:13px}
+.pav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:var(--cream);font:600 18px "Bodoni Moda",serif;flex:none}
+.aig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ai{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:6px;padding:12px 14px}
+.ait{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ait strong{font:600 17px "Bodoni Moda",serif}
+.ais{display:flex;align-items:center;gap:7px;font-size:13.5px;margin-top:8px;font-weight:500}.ais i{width:9px;height:9px;border-radius:50%}
+.ais.ok i{background:#676B4E}.ais.watch i{background:#B7864A}.ais.blocked i{background:var(--rose)}.ais.none i{box-shadow:inset 0 0 0 1.5px var(--soft)}
+.ais.blocked{color:var(--rose)}
+.ai small{color:var(--soft);font-size:13px}
+@media (max-width:1100px){.aig{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.ppl,.top-org{grid-template-columns:1fr}}
+
+:root{--pK:#431215;--pN:#676B4E;--pR:#B0703A}
+.bb-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bb-f{display:flex;gap:6px;flex-wrap:wrap}.bb-f button{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;min-height:38px}
+.bb-f button[aria-pressed=true]{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.bb-who{display:flex;gap:14px;font-size:14px}
+.pz{display:inline-flex;align-items:center;gap:7px;font:600 12px "Bodoni Moda",serif}
+.pz{color:#fff}.pz::before{content:none}
+.pz{background:var(--p);border-radius:99px;padding:3px 10px 3px 3px}
+.pz b{font:500 13px Jost;color:#fff}
+.pz{line-height:1}
+.pz:not(:has(b)){padding:0;width:26px;height:26px;justify-content:center}
+.bb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.bcol{background:#F1EADD;border-radius:8px;padding:10px;min-height:420px}
+.bcol h4{display:flex;justify-content:space-between;align-items:center;font:500 12px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:4px 4px 10px}
+.bcol h4 em{font-style:normal;font:600 12px Jost;letter-spacing:0;background:var(--card);border-radius:99px;padding:1px 9px}
+.bcol[data-c=att] h4{color:var(--rose)}
+.bcol.over{outline:2px dashed var(--brown);outline-offset:-4px}
+.drop{min-height:360px}
+.tc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:6px;padding:11px 12px 10px;margin-bottom:8px;cursor:grab;position:relative}
+.tc.dragging{opacity:.4}
+.tc .tt{font-weight:500;font-size:15px;line-height:1.3;padding-right:4px}
+.tc .tm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.tc .ev{font-size:12.5px;color:var(--soft)}
+.tc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.tc .ft small{color:var(--soft);font-size:12.5px}
+.grab{min-height:34px;padding:5px 12px;border-radius:99px;border:1.5px dashed var(--soft);background:transparent;cursor:pointer;font-size:13.5px;font-weight:500}
+.grab:hover{border-style:solid;border-color:var(--brown)}
+.tc.mine{box-shadow:0 0 0 2px var(--pK)}
+.tc.donec .tt{text-decoration:line-through;color:var(--soft)}
+.tc .ai{all:unset;font:600 10px Jost;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--brown);color:var(--cream);padding:12px 18px;border-radius:8px;font-size:15px;display:none;z-index:30;max-width:90vw}
+.toast button{margin-left:12px;background:var(--cream);color:var(--brown);border:0;border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:500}
+@media (max-width:1100px){.bb{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.bb{grid-template-columns:1fr}.bcol,.drop{min-height:0}.bb-who b{display:none}}
+
+.pz{display:inline-flex;align-items:center;gap:7px;background:none;padding:0;color:var(--ink)}
+.pz i{font:600 12px "Bodoni Moda",serif;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:var(--cream)}
+.pz b{font:500 13.5px Jost;color:var(--ink)}
+.tc.mine{box-shadow:0 0 0 2px var(--brown)}
+.bellw{position:relative}.bell{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.6);cursor:pointer;font-size:17px}
+.bell span{position:absolute;top:-3px;right:-3px;background:var(--rose);color:#fff;font:600 10.5px Jost;border-radius:99px;padding:1px 6px}
+.np{position:absolute;right:0;top:50px;width:340px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(67,18,21,.15);padding:14px;z-index:40}
+.ni{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.ni small{display:block;color:var(--soft);font-size:12.5px}
+.ini{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:var(--cream);font:600 11px "Bodoni Moda",serif}.ini.bot{background:var(--line);color:var(--soft);font:600 9.5px Jost}
+.tc{cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(67,18,21,.12);z-index:35;padding:28px 24px;overflow:auto}
+.drawer .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:28px;cursor:pointer;min-width:44px;min-height:44px}
+.drawer h3{font-size:24px;margin:8px 0 6px}
+.hist{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}.hist li{position:relative;padding:8px 0 8px 18px;font-size:14.5px}.hist li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--sand)}
+.hist li b{display:block;font-size:12.5px;color:var(--soft);font-weight:500}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.layers button{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;min-height:38px}
+.layers button i{width:10px;height:10px;border-radius:3px;background:var(--a)}
+.layers button[aria-pressed=false]{opacity:.45}.layers button[aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 1.5px var(--a)}
+.mcal .day{min-height:112px}
+.ep{display:block;margin-top:4px;font-size:11.5px;line-height:1.25;padding:3px 6px;border-radius:3px;background:var(--at);color:var(--a);border-left:3px solid var(--a);font-weight:500;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep[data-a=ops]{background:var(--a);color:#fff}
+.rule-note{background:var(--card);border:1px dashed var(--sand);border-radius:6px;padding:12px 16px;margin-bottom:16px;font-size:15px}.rule-note.late{border-color:var(--rose);color:var(--rose)}
+.alist{display:flex;flex-direction:column;gap:8px}
+.ar{display:grid;grid-template-columns:170px minmax(0,1fr) 170px auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:6px;padding:12px 16px}
+.ar .ab b{font-weight:500;font-size:16px;display:block}.ar small{color:var(--soft);font-size:13px}
+.aw{font-size:13.5px;color:var(--soft)}.aw.late{color:var(--rose);font-weight:500}.aw em{display:block;font-style:normal;font-size:12px}
+.aa{display:flex;gap:6px}.aa .btn{background:var(--a);border-color:var(--a)}.aa .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.evhead .meta{display:block;margin-bottom:2px}.evhead{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.evhead .pz{margin-top:4px}
+.stagebar{display:flex;flex:1;min-width:300px;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.stagebar span{flex:1;text-align:center;font-size:13px;padding:8px 4px;background:var(--card);color:var(--soft)}
+.stagebar .done{background:var(--clients-t);color:var(--clients)}.stagebar .now{background:var(--ops);color:#fff;font-weight:500}
+.evg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.half{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:6px;padding:16px 20px}
+.hh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.hh h3{font-size:22px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.kv span{color:var(--soft)}.kv b{font-weight:500;text-align:right}
+.kv a{color:var(--ops)}.warn2{color:var(--rose)}
+.pks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pk{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--clients);border-radius:6px;padding:16px 18px}.pk h3{font-size:22px}
+.price{font:600 20px "Bodoni Moda",serif;margin:12px 0 4px}.tbd2{font:italic 500 17px "Bodoni Moda",serif;color:var(--rose)}
+.dlist{display:flex;flex-direction:column;gap:8px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 100px 120px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.dr b{font-weight:500;font-size:16px;display:block}.dr small{color:var(--soft);font-size:13px}
+.dst{font:600 11px Jost;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:4px 8px;border-radius:4px}.dst.open{background:#F4E8D4;color:#8E5F26}.dst.agreed{background:var(--money-t);color:var(--money)}
+.votes{display:flex;gap:6px}.vote{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--sand);font:600 12px "Bodoni Moda",serif;color:var(--soft)}.vote.y{background:var(--brown);border:0;color:var(--cream)}
+.pc.link{cursor:pointer;box-shadow:0 0 0 1.5px var(--clients)}
+.tabbar{display:none}
+@media (max-width:900px){
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;min-height:52px;cursor:pointer;color:var(--ink)}
+ .tabbar span{font-size:11px}.tabbar .plus{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brown);color:var(--cream);font-size:26px;margin-top:-14px}
+ main{padding-bottom:110px}.np{position:fixed;left:12px;right:12px;width:auto;top:70px}
+ .ar{grid-template-columns:1fr}.evg,.pks{grid-template-columns:1fr}.dr{grid-template-columns:1fr auto}.dr .votes{grid-column:1/-1}
+ .mcal .day{min-height:64px}.ep{font-size:0;height:6px;padding:0;border-left:0;margin-top:3px}
+ .topbar .add,.search2{display:none}}
+
+.corg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--at);border-left:5px solid var(--a);border-radius:6px;padding:12px 18px;margin-bottom:14px}
+.corg b{font:600 20px "Bodoni Moda",serif;color:var(--a)}.corg small{width:100%;color:var(--soft);font-size:13px}
+.bpsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.bpsum div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}.bpsum b{font:600 30px/1 "Bodoni Moda",serif;display:block}.bpsum span{font-size:13px;color:var(--soft)}
+.bp-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.bp-f button{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;min-height:38px}
+.bp-f button[aria-pressed=true]{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.bpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.bpa{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:6px;overflow:hidden}
+.bpa .hd{background:var(--at);padding:12px 16px}.bpa h4{font:600 19px "Bodoni Moda",serif;color:var(--a)}.bpa .hd small{color:var(--soft);font-size:12.5px}
+.bpa ul{list-style:none;margin:0;padding:4px 0}.bpa li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 16px;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.bpa li:first-child{border:0}
+.ss{flex:none;font:600 10px Jost;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.ss.have{background:var(--money-t);color:var(--money)}.ss.part{background:var(--ops-t);color:var(--ops)}.ss.miss{background:#F6E1E2;color:var(--rose)}.ss.check{background:#F4E8D4;color:#8E5F26}.ss.later{background:var(--line);color:var(--soft)}
+.goal{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--company);border-radius:6px;padding:18px 22px}
+.goal b.tbd2{font-size:30px}.goal ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.streams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:6px;padding:14px 16px}.st h4{font:600 19px "Bodoni Moda",serif;margin:8px 0 4px}.st p{margin:0 0 6px;font-size:14px;color:var(--soft)}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}.q b{font:600 18px "Bodoni Moda",serif}.q ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tr{display:grid;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);font-size:14.5px}.tr:first-child{border:0}
+.tr.th{font:500 11px Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);background:var(--bg)}
+.sc .tr{grid-template-columns:1.2fr 1.6fr 1fr .7fr}.lg .tr{grid-template-columns:1.6fr 120px 1fr .8fr}.ct .tr{grid-template-columns:1.4fr 120px 1fr 1fr}
+.tr small{color:var(--soft);font-size:13px}.tr .tbd2{font-size:15px}
+.board.dl{grid-template-columns:repeat(6,minmax(200px,1fr));overflow-x:auto;padding-bottom:6px}.col h4{gap:8px}
+@media (max-width:1100px){.bpg{grid-template-columns:1fr 1fr}.streams,.qs{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.bpg,.streams,.qs,.goal{grid-template-columns:1fr}.bpsum{grid-template-columns:repeat(2,1fr)}.board.dl{grid-template-columns:1fr}
+ .sc .tr,.lg .tr,.ct .tr{grid-template-columns:1fr}.tr.th{display:none}}
+
+.av2{flex:none;background:var(--brown);color:var(--cream);border-radius:99px;padding:8px 16px;font:500 14px Jost;white-space:nowrap}
+.own{width:auto!important;height:auto!important;border-radius:99px!important;padding:3px 10px;font:500 12px Jost!important;display:inline-block!important}
+.pc b{padding-right:0}.pc .own{position:static!important;margin-top:8px;background:var(--brown);color:var(--cream)}.ri .chip,.ri .pz{justify-self:start}
+.pz b{background:var(--brown);color:var(--cream)!important;border-radius:99px;padding:4px 11px;font:500 13px Jost}
+.vote{width:auto!important;padding:0 11px;border-radius:99px!important;font:500 12.5px Jost!important;height:30px}
+.votes{flex-wrap:wrap}.dr{grid-template-columns:minmax(0,1fr) 100px auto!important}
+.ini.nm{width:auto;padding:0 9px;border-radius:99px;font:500 11.5px Jost}
+.rem{display:flex;flex-direction:column;gap:12px}
+.rd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}
+.rdd{padding-top:12px}.rdd b{font:600 18px "Bodoni Moda",serif;display:block}.rdd small{color:var(--soft);font-size:12.5px}
+.rdi{display:flex;flex-direction:column;gap:8px}
+.ri{display:grid;grid-template-columns:150px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:6px;padding:10px 14px}
+.ri .rt{font-weight:500}.ra{display:flex;gap:6px}
+.ri.isdone .rt{text-decoration:line-through;color:var(--soft)}
+@media (max-width:900px){.av2{padding:7px 12px;font-size:13px}.rd{grid-template-columns:1fr}.rdd{padding:0}.ri{grid-template-columns:1fr}}
+
+.bell{display:grid;place-items:center;color:var(--brown);background:var(--cream)!important;border:1px solid rgba(67,18,21,.18)!important}
+.bell span{background:var(--brown)!important;color:var(--cream)!important;box-shadow:0 0 0 2px var(--cream);font:600 10.5px Jost}
+.dt{width:74px;text-align:center;background:var(--card);border:1px solid var(--sand);border-radius:8px;overflow:hidden;box-shadow:0 1px 0 var(--sand)}
+.dt .dm{display:block;background:var(--brown);color:var(--cream);font:500 10.5px Jost;letter-spacing:.22em;text-transform:uppercase;padding:4px 0 3px}
+.dt b{display:block;font:600 30px/1.1 "Bodoni Moda",serif;color:var(--brown);padding-top:4px}
+.dt .dw{display:block;font:italic 13px "Bodoni Moda",serif;color:var(--soft);padding-bottom:5px}
+.rdd{padding-top:0!important;display:flex;flex-direction:column;gap:6px}.rdd small{font:italic 13.5px "Bodoni Moda",serif;color:#8E5F26}
+.rd{grid-template-columns:110px minmax(0,1fr)!important;padding:14px 0;border-top:1px solid var(--line)}.rd:first-child{border:0}
+.ri{background:linear-gradient(90deg,var(--at) 0,var(--card) 38%)!important}
+.ini.due{width:auto;padding:0 8px;border-radius:99px;background:var(--cream);color:#8E5F26;border:1px solid #D9B98A;font:600 10px Jost;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){.rd{grid-template-columns:1fr!important}.rdd{flex-direction:row;align-items:center;gap:12px}}
+@media (max-width:1100px){.map{grid-template-columns:repeat(3,1fr)}.desk{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.map,.desk,.t2,.rules,.cal-wrap{grid-template-columns:1fr}.board{grid-template-columns:repeat(5,80%);overflow-x:auto}.who span,.quiet{display:none}.word small{display:none}.day{min-height:70px}}
+</style>
+</head>
+<body>
+<div class="sample">Mockup 3 · sample data only · nothing here is saved or sent</div>
+<div class="shell">
+<aside class="menu" id="menu">
+ <div class="brand"><div class="mark"></div><div class="word">MEMS HUB<small>For the Mems</small></div></div>
+ <nav id="nav">
+  <div class="grp open" data-a="today"><button class="gh" aria-expanded="true"><i></i>Home<span class="n">7</span><u></u></button><div class="pages"><a data-p="today" aria-current="page">Dashboard</a><a data-p="cal">Calendar</a><a data-p="appr">Approvals <em>7</em></a><a data-p="board">Team Board <em>4</em></a><a data-p="rem">Reminders <em>11</em></a><a data-p="x">Daily Briefing</a></div></div>
+  <div class="grp" data-a="company"><button class="gh" aria-expanded="false"><i></i>Company<span class="n">3</span><u></u></button><div class="pages"><a data-p="bp">Blueprint</a><a data-p="plan">2027 Plan</a><a data-p="score">Scorecard</a><a data-p="dec">Decisions <em>3</em></a><a data-p="legal">Legal</a><a data-p="contracts">Contracts</a></div></div>
+  <div class="sect">Departments</div>
+  <div class="grp" data-a="clients"><button class="gh" aria-expanded="false"><i></i>Sales<span class="n">3</span><u></u></button><div class="pages"><a data-p="clients">Leads &amp; Pipeline</a><a data-p="pkg">Packages &amp; Pricing</a><a data-p="x">Quotes &amp; Proposals</a><a data-p="contracts">Contracts</a><a data-p="event">Client Accounts</a></div></div>
+  <div class="grp" data-a="ops"><button class="gh" aria-expanded="false"><i></i>Operations<u></u></button><div class="pages"><a data-p="event">Events</a><a data-p="x">Event Prep</a><a data-p="x">Availability</a><a data-p="x">Equipment</a><a data-p="x">Staffing</a><a data-p="x">Galleries &amp; Delivery</a></div></div>
+  <div class="grp" data-a="money"><button class="gh" aria-expanded="false"><i></i>Finance<span class="n">1</span><u></u></button><div class="pages"><a data-p="x">Overview</a><a data-p="x">Invoices &amp; Payments</a><a data-p="x">Expenses</a><a data-p="x">Subscriptions</a></div></div>
+  <div class="grp" data-a="mkt"><button class="gh" aria-expanded="false"><i></i>Marketing<span class="n">6</span><u></u></button><div class="pages"><a data-p="mkt">Content Calendar</a><a data-p="x">Idea Bank</a><a data-p="x">Analytics</a><a data-p="x">Advertising</a><a data-p="deals">Partnerships &amp; Brand Deals</a><a data-p="x">Reviews</a><a data-p="x">Media Kit</a></div></div>
+  <div class="grp" data-a="creative"><button class="gh" aria-expanded="false"><i></i>Creative &amp; Brand<u></u></button><div class="pages"><a data-p="x">Brand Guidelines</a><a data-p="x">Look Book</a><a data-p="x">Theme Lab</a><a data-p="x">Asset Library</a></div></div>
+  <div class="grp" data-a="studio"><button class="gh" aria-expanded="false"><i></i>Mems Studio<u></u></button><div class="pages"><a data-p="x">Orders</a><a data-p="x">Production Queue</a><a data-p="x">Product Catalog</a><a data-p="x">Materials</a></div></div>
+  <div class="grp" data-a="digital"><button class="gh" aria-expanded="false"><i></i>Digital<span class="n">2</span><u></u></button><div class="pages"><a data-p="x">Website</a><a data-p="x">Launch Plan</a><a data-p="x">Hub &amp; Security</a></div></div>
+  <div class="grp" data-a="team"><button class="gh" aria-expanded="false"><i></i>People<u></u></button><div class="pages"><a data-p="dir">Team Directory</a><a data-p="x">Daily Reports</a><a data-p="map">Org Chart</a></div></div>
+ </nav>
+</aside>
+<div class="body">
+<div class="topbar" id="topbar" data-a="today"><button class="burger" id="burger" aria-label="Menu">&#9776;</button><span class="crumb"><i></i><b id="c1">Home</b> › <span id="c2">Dashboard</span></span><button class="search2">Search the Hub</button><div class="bellw"><button class="bell" id="bell" aria-label="Notifications" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M12 3v2"/></svg><span>4</span></button><div class="np" id="np" hidden><div class="eyebrow">For you</div><div class="ni"><b class="ini nm">Rim</b><div>Rim took over <b>Confirm attendant</b><small>12 min ago</small></div></div><div class="ni"><b class="ini bot">AI</b><div>3 new cards for <b>Saturday wedding setup</b><small>Event Operations · 9:00a</small></div></div><div class="ni"><b class="ini due">Due</b><div>Reminder for Sunday: <b>approve the department colors</b><small>Due Dec 13</small></div></div><div class="ni"><b class="ini bot">AI</b><div>Morning summary is ready<small>Chief of Staff · 7:02a</small></div></div><div class="meta" style="margin-top:8px">You get one morning summary, plus a ping only when someone takes over your card or a client of yours replies.</div></div></div><button class="btn add">+ New</button><span class="av2" title="Viewing as Khadeeja">Khadeeja</span></div>
+<main>
+<!-- ============ MAP ============ -->
+<section class="page" id="p-map" data-a="team">
+ <div class="mast"><div class="eyebrow">People · Org Chart</div><h2>Three owners, eight departments.</h2><p>The same names in the Hub menu, on the AI staff and in every playbook.</p></div><div class="rule2"></div>
+ <div class="top-org"><div class="o1">Owners<small>Khadeeja · Nafisa · Rim · any owner approves, sends, pays</small></div><div class="o2">Chief of Staff<small>AI · Daily Briefing, Calendar, Approvals, Team Board</small></div></div>
+ <div class="corg" data-a="company"><b>Company</b><span>Blueprint · 2027 Plan · Scorecard · Decisions · Legal · Contracts</span><small>AI staff: Chief of Staff · Legal &amp; Compliance (new, not set up yet)</small></div>
+ <div class="map"><div class="area" data-a="clients"><div class="hd"><h3>Sales</h3><p>Inquiries to signed booking</p></div><ul><li><b>Leads &amp; Pipeline</b></li><li><b>Packages &amp; Pricing</b></li><li><b>Quotes &amp; Proposals</b></li><li><b>Contracts</b></li><li><b>Client Accounts</b></li></ul><div class="who2"><b>AI staff:</b> Inquiries Coordinator · Pricing &amp; Quotes</div></div><div class="area" data-a="ops"><div class="hd"><h3>Operations</h3><p>Every event delivered well</p></div><ul><li><b>Events</b></li><li><b>Event Prep</b></li><li><b>Availability</b></li><li><b>Equipment</b></li><li><b>Staffing</b></li><li><b>Galleries &amp; Delivery</b></li></ul><div class="who2"><b>AI staff:</b> Event Operations · Equipment &amp; Supplies · Staffing · Client Experience</div></div><div class="area" data-a="money"><div class="hd"><h3>Finance</h3><p>What comes in, goes out, is due</p></div><ul><li><b>Overview</b></li><li><b>Invoices &amp; Payments</b></li><li><b>Expenses</b></li><li><b>Subscriptions</b></li></ul><div class="who2"><b>AI staff:</b> Finance</div></div><div class="area" data-a="mkt"><div class="hd"><h3>Marketing</h3><p>Being seen and booked</p></div><ul><li><b>Content Calendar</b></li><li><b>Idea Bank</b></li><li><b>Analytics</b></li><li><b>Advertising</b></li><li><b>Partnerships &amp; Brand Deals</b></li><li><b>Reviews</b></li><li><b>Media Kit</b></li></ul><div class="who2"><b>AI staff:</b> Social Planner · Social Media · Insights &amp; Ads · Partnerships · Digital Marketing</div></div><div class="area" data-a="creative"><div class="hd"><h3>Creative &amp; Brand</h3><p>How Mems looks and sounds</p></div><ul><li><b>Brand Guidelines</b></li><li><b>Look Book</b></li><li><b>Theme Lab</b></li><li><b>Asset Library</b></li></ul><div class="who2"><b>AI staff:</b> Creative Director · Brand Designer · Illustrator · Brand Guardian</div></div><div class="area" data-a="studio"><div class="hd"><h3>Mems Studio</h3><p>Keepsakes and 3D printing</p></div><ul><li><b>Orders</b></li><li><b>Production Queue</b></li><li><b>Product Catalog</b></li><li><b>Materials</b></li></ul><div class="who2"><b>AI staff:</b> Studio Orders (more planned)</div></div><div class="area" data-a="digital"><div class="hd"><h3>Digital</h3><p>Website, Hub and security</p></div><ul><li><b>Website</b></li><li><b>Launch Plan</b></li><li><b>Hub &amp; Security</b></li></ul><div class="who2"><b>AI staff:</b> Head of Digital · Web team (6) · Security · Hub engineers</div></div><div class="area" data-a="team"><div class="hd"><h3>People</h3><p>Team, tasks and reports</p></div><ul><li><b>Team Directory</b></li><li><b>Daily Reports</b></li><li><b>Org Chart</b></li></ul><div class="who2"><b>AI staff:</b> Team &amp; Tasks</div></div></div>
+ <div class="rules">
+  <div><b>One name, everywhere.</b>A department is called the same thing in the menu, on its AI staff and in its playbook.</div>
+  <div><b>Any owner can approve.</b>AI staff draft, any of you says yes. Prices, new products, spending, hiring and legal: all three decide. Nothing goes out without an owner.</div>
+  <div><b>Clients have one owner.</b>Whoever takes the inquiry follows that client to the end: quote, event, thank-you, review.</div>
+ </div>
+</section>
+
+<!-- ============ TODAY ============ -->
+<section class="page on" id="p-today" data-a="today">
+ <div class="mast"><div class="eyebrow">Friday · December 11</div><h2>Good morning, Khadeeja.</h2><p>Three things today, one launch to land.</p></div><div class="rule2"></div>
+ <div class="t2">
+  <div class="three" data-a="today"><div class="eyebrow">Today's priorities</div><h3>Just these.</h3>
+   <ol>
+    <li><span>Confirm Marquee and Heirloom prices<small><span class="chip" data-a="clients">Sales</span></small></span><button class="chk"></button></li>
+    <li><span>Pick an attendant for Saturday<small><span class="chip" data-a="ops">Operations</span></small></span><button class="chk"></button></li>
+    <li><span>Approve next week's posts<small><span class="chip" data-a="mkt">Marketing</span></small></span><button class="chk"></button></li>
+   </ol>
+  </div>
+  <div>
+   <div class="launch"><b>18</b><div style="flex:1"><div style="font:italic 500 17px 'Bodoni Moda',serif">days until memsmadeco.com goes live</div><div class="bar"><i></i></div><span>6 of 14 launch tasks done</span></div></div>
+   <div class="card"><div class="eyebrow">Next event</div><div style="display:flex;gap:14px;align-items:center"><div style="text-align:center;padding-right:14px;border-right:1px solid var(--line)"><b style="font:600 34px/1 'Bodoni Moda',serif;display:block">12</b><span class="meta">SAT</span></div><div style="flex:1"><b style="font:600 19px 'Bodoni Moda',serif">Spring wedding · Irving</b><div class="meta">The Marquee · prep 75%</div></div><span class="chip" data-a="ops">Operations</span></div></div>
+  </div>
+ </div>
+
+ <div class="h"><h3>Departments at a glance</h3></div>
+ <div class="desk">
+  <div class="box" data-a="clients"><h4>Sales <span>3</span></h4>
+   <div class="r"><div>Reply to a new wedding inquiry<small>Drafted, waiting for you</small></div><button class="btn">Review</button></div>
+   <div class="r"><div>Quote: corporate party<small>Needs prices</small></div><button class="btn ghost">Open</button></div>
+   <div class="r"><div><span class="num">14</span> inquiries · <span class="num">5</span> booked<small>December</small></div></div></div>
+  <div class="box" data-a="money"><h4>Finance <span>1</span></h4>
+   <div class="r"><div>Balance overdue · spring wedding<small>Reminder drafted</small></div><button class="btn">Review</button></div>
+   <div class="r"><div>Deposit missing on one booking<small>Check the bank</small></div><button class="btn ghost">Open</button></div>
+   <div class="r"><div><span class="num">2</span> balances due this month</div></div></div>
+  <div class="box" data-a="mkt"><h4>Marketing <span>6</span></h4>
+   <div class="r"><div>5 posts for Dec 14–20<small>Ready for approval</small></div><button class="btn">Review</button></div>
+   <div class="r"><div>Pitch to a Plano venue<small>Goes to Gmail drafts</small></div><button class="btn">Review</button></div>
+   <div class="r"><div><span class="num">12.4k</span> Reel views · 7 days</div></div></div>
+  <div class="box" data-a="studio"><h4>Mems Studio <span>0</span></h4>
+   <div class="r"><div>60 keychains for Saturday<small>Printing · QC Friday</small></div><span class="chip" data-a="money">On track</span></div>
+   <div class="r"><div>Filament: ivory running low<small>Order by Dec 15</small></div><button class="btn ghost">Open</button></div></div>
+  <div class="box" data-a="team"><h4>People <span>0</span></h4>
+   <div class="r"><div>9 of 11 AI staff reported<small>1 blocked: Inquiries, waiting on prices</small></div><button class="btn ghost">Daily Reports</button></div>
+   <div class="r"><div>Pick a switch day<small>Everyone</small></div><button class="btn ghost">Open</button></div></div>
+  <div class="box" data-a="digital"><h4>Digital <span>2</span></h4>
+   <div class="r"><div>Booking form spam protection<small>Khadeeja · Dec 22</small></div></div>
+   <div class="r"><div>Privacy page approved<small>Rim · Dec 24</small></div></div></div>
+ </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="page" id="p-clients" data-a="clients">
+ <div class="mast"><div class="eyebrow">Sales · Leads &amp; Pipeline</div><h2>Every lead, one board.</h2><p>Whoever takes the inquiry owns the client to the end. Their name is on the card.</p></div><div class="rule2"></div>
+ <div class="board">
+  <div class="col"><h4>New <span>3</span></h4>
+   <div class="pc"><b>Wedding · Frisco</b><small>Jun 13, 2027 · 180 guests</small><div class="tags"><span class="chip">Reply drafted</span><div><span class="own" title="Client owner">Khadeeja</span></div></div></div>
+   <div class="pc"><b>Graduation · Irving</b><small>May 2027 · 90 guests</small><div><span class="own" title="Client owner">Nafisa</span></div></div>
+   <div class="pc"><b>Iftar · Richardson</b><small>Feb 2027</small><div class="warn">No reply in 2 days<div><span class="own" title="Client owner">Rim</span></div></div></div></div>
+  <div class="col"><h4>Quoted <span>2</span></h4>
+   <div class="pc"><b>Corporate holiday · Plano</b><small>Dec 19 · The Heirloom</small><div class="warn">Needs prices<div><span class="own" title="Client owner">Nafisa</span></div></div></div>
+   <div class="pc"><b>Sweet 16 · Allen</b><small>Mar 2027</small><div class="tags"><span class="chip">Follow up Dec 14</span><div><span class="own" title="Client owner">Khadeeja</span></div></div></div></div>
+  <div class="col"><h4>Booked <span>4</span></h4>
+   <div class="pc link" data-goto="event"><b>Spring wedding · Irving</b><small>Dec 12 · The Marquee</small><div class="tags"><span class="chip" data-a="money">Balance overdue</span><span class="chip" data-a="studio">Keepsakes</span><div><span class="own" title="Client owner">Rim</span></div></div></div>
+   <div class="pc"><b>Family Eid party · Frisco</b><small>Dec 27 · The Marquee</small><div><span class="own" title="Client owner">Khadeeja</span></div></div></div>
+  <div class="col"><h4>Event done <span>1</span></h4>
+   <div class="pc"><b>Engagement · Dallas</b><small>Dec 6</small><div class="tags"><span class="chip" data-a="mkt">Recap post</span><div><span class="own" title="Client owner">Nafisa</span></div></div></div></div>
+  <div class="col"><h4>Wrapped <span>12</span></h4>
+   <div class="pc"><b>Wedding · McKinney</b><small>Nov 21 · reviewed 5★</small><div><span class="own" title="Client owner">Rim</span></div></div></div>
+ </div>
+</section>
+
+<!-- ============ MARKETING ============ -->
+<section class="page" id="p-mkt" data-a="mkt">
+ <div class="mast"><div class="eyebrow">Marketing · Content calendar</div><h2>December, laid out.</h2><p>Every post ready to go: pictures in order, caption, time.</p></div><div class="rule2"></div>
+ <div class="cal-wrap">
+  <div class="cal">
+   <div class="cal-top"><h3>December 2026</h3><button class="btn">Approve week of Dec 14</button></div>
+   <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+   <div class="grid" id="grid"></div>
+   <div class="legend"><span><i style="background:var(--money)"></i>Approved</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--soft)"></i>Waiting for you</span><span><i style="background:var(--rose)"></i>Changes requested</span></div>
+  </div>
+  <div class="card"><div class="eyebrow">Your Instagram grid</div><div class="meta">Dashed = planned</div><div class="ig" id="ig"></div></div>
+ </div>
+</section>
+
+<section class="page" id="p-dir" data-a="team">
+ <div class="mast"><div class="eyebrow">People · Team Directory</div><h2>Everyone who works at Mems.</h2><p>Owners and AI staff, by department. AI staff file a Daily Report each morning.</p></div><div class="rule2"></div>
+ <div class="h" style="margin-top:0"><h3>Owners</h3><span class="meta">Any owner can approve anything. This is just who usually handles what.</span></div><div class="roles"><div class="role"><div class="rh"><b class="pav">K</b><div><strong>Khadeeja</strong><small>Co-founder · can approve anything</small></div></div><div class="rc"><span class="ul">Usually handles</span><span class="chip" data-a="digital">Digital</span><span class="chip" data-a="studio">Mems Studio</span></div><ul><li>Runs the Hub, the AI staff and the website</li><li>Launch plan and security</li><li>3D printing, keepsake orders and materials</li><li>Owns every client she takes on</li></ul></div><div class="role"><div class="rh"><b class="pav">N</b><div><strong>Nafisa</strong><small>Co-founder · can approve anything</small></div></div><div class="rc"><span class="ul">Usually handles</span><span class="chip" data-a="mkt">Marketing</span></div><ul><li>Approves posts and the content calendar</li><li>Content, Reels and analytics</li><li>Owns every client she takes on</li><li>Partnerships and ads</li></ul></div><div class="role"><div class="rh"><b class="pav">R</b><div><strong>Rim</strong><small>Co-founder · can approve anything</small></div></div><div class="rc"><span class="ul">Usually handles</span><span class="chip" data-a="creative">Creative &amp; Brand</span><span class="chip" data-a="ops">Operations</span><span class="chip" data-a="money">Finance</span><span class="chip" data-a="team">People</span></div><ul><li>Look, brand and design decisions</li><li>Event days: prep, equipment, setup</li><li>Booth staff and team tasks</li><li>Invoices, deposits, expenses</li><li>Backup for almost everything</li></ul></div></div>
+ <div class="h"><h3>AI staff</h3><span class="meta">9 of 11 reported today · full reports in People › Daily Reports</span></div>
+ <div class="aig"><div class="ai" data-a="today"><div class="ait"><strong>Chief of Staff</strong><span class="chip">Home</span></div><div class="ais ok"><i></i>Reported</div><small>Daily Briefing sent 7:02a</small></div><div class="ai" data-a="clients"><div class="ait"><strong>Inquiries Coordinator</strong><span class="chip">Sales</span></div><div class="ais blocked"><i></i>Blocked</div><small>Waiting on package prices</small></div><div class="ai" data-a="clients"><div class="ait"><strong>Pricing &amp; Quotes</strong><span class="chip">Sales</span></div><div class="ais ok"><i></i>Reported</div><small>1 quote drafted</small></div><div class="ai" data-a="ops"><div class="ait"><strong>Event Operations</strong><span class="chip">Operations</span></div><div class="ais watch"><i></i>Needs a look</div><small>Saturday prep at 75%</small></div><div class="ai" data-a="ops"><div class="ait"><strong>Staffing</strong><span class="chip">Operations</span></div><div class="ais ok"><i></i>Reported</div><small>Attendant options ready</small></div><div class="ai" data-a="money"><div class="ait"><strong>Finance</strong><span class="chip">Finance</span></div><div class="ais watch"><i></i>Needs a look</div><small>1 balance overdue</small></div><div class="ai" data-a="mkt"><div class="ait"><strong>Social Planner</strong><span class="chip">Marketing</span></div><div class="ais ok"><i></i>Reported</div><small>5 posts ready for approval</small></div><div class="ai" data-a="creative"><div class="ait"><strong>Creative Director</strong><span class="chip">Creative &amp; Brand</span></div><div class="ais ok"><i></i>Reported</div><small>3 theme ideas</small></div><div class="ai" data-a="studio"><div class="ait"><strong>Studio Orders</strong><span class="chip">Mems Studio</span></div><div class="ais ok"><i></i>Reported</div><small>60 keychains printing</small></div><div class="ai" data-a="digital"><div class="ait"><strong>Head of Digital</strong><span class="chip">Digital</span></div><div class="ais ok"><i></i>Reported</div><small>Launch 6 of 14 done</small></div><div class="ai" data-a="digital"><div class="ait"><strong>Security</strong><span class="chip">Digital</span></div><div class="ais none"><i></i>Not in yet</div><small>Not in yet</small></div><div class="ai" data-a="company"><div class="ait"><strong>Legal &amp; Compliance</strong><span class="chip">Company</span></div><div class="ais none"><i></i>Not set up yet</div><small>Tracks renewals, fills approved templates, flags contract risks</small></div></div>
+</section>
+<section class="page" id="p-board" data-a="team">
+ <div class="mast"><div class="eyebrow">Home · Team Board</div><h2>Who's on what.</h2><p>Grab a card, it gets your name. Everyone sees it, nobody doubles up.</p></div><div class="rule2"></div>
+ <div class="bb-bar">
+  <div class="bb-f" id="bbf"><button aria-pressed="true" data-f="all">Everything</button><button aria-pressed="false" data-f="sat">Saturday wedding setup</button><button aria-pressed="false" data-f="mine">Just mine</button></div>
+  <div class="meta">Tap a card to see its history.</div>
+ </div>
+ <div class="bb" id="bb">
+  <div class="bcol" data-c="open"><h4><span>Up for grabs</span><em></em></h4><div class="drop"></div></div>
+  <div class="bcol" data-c="doing"><h4><span>In progress</span><em></em></h4><div class="drop"></div></div>
+  <div class="bcol" data-c="att"><h4><span>Needs attention</span><em></em></h4><div class="drop"></div></div>
+  <div class="bcol" data-c="done"><h4><span>Done</span><em></em></h4><div class="drop"></div></div>
+ </div>
+ <div class="toast" id="toast" role="status"></div>
+ <aside class="drawer" id="drawer" hidden><button class="x" id="dx" aria-label="Close">&times;</button><div id="dbody"></div></aside>
+</section>
+<section class="page" id="p-cal" data-a="today">
+ <div class="mast"><div class="eyebrow">Home · Calendar</div><h2>The whole month, one place.</h2><p>Events, posts, launch and studio work together. Turn layers on and off.</p></div><div class="rule2"></div>
+ <div class="layers" id="layers"><button aria-pressed="true" data-l="ops" data-a="ops"><i></i>Events</button><button aria-pressed="true" data-l="mkt" data-a="mkt"><i></i>Posts</button><button aria-pressed="true" data-l="digital" data-a="digital"><i></i>Launch</button><button aria-pressed="true" data-l="studio" data-a="studio"><i></i>Studio</button><button aria-pressed="true" data-l="money" data-a="money"><i></i>Payments</button></div>
+ <div class="cal"><div class="cal-top"><h3>December 2026</h3><span class="meta">Tap an event to open its page</span></div>
+ <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+ <div class="grid mcal"><div class="day out"><span class="n">29</span></div><div class="day out"><span class="n">30</span></div><div class="day"><span class="n">1</span><span class="ep" data-a="mkt" data-l="mkt">Post · Booking 2027</span></div><div class="day"><span class="n">2</span></div><div class="day"><span class="n">3</span><span class="ep" data-a="mkt" data-l="mkt">Post · strip reel</span></div><div class="day"><span class="n">4</span></div><div class="day"><span class="n">5</span><span class="ep" data-a="ops" data-l="ops">Engagement · Dallas</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">6</span><span class="ep" data-a="ops" data-l="ops">Engagement · Dallas</span></div><div class="day"><span class="n">7</span></div><div class="day"><span class="n">8</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">9</span></div><div class="day"><span class="n">10</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day today"><span class="n">11</span><span class="ep" data-a="studio" data-l="studio">Keychain QC</span></div><div class="day"><span class="n">12</span><span class="ep" data-a="ops" data-l="ops">Spring wedding · Irving</span><span class="ep" data-a="money" data-l="money">Balance due</span></div><div class="day"><span class="n">13</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">14</span><span class="ep" data-a="mkt" data-l="mkt">Approve week</span></div><div class="day"><span class="n">15</span><span class="ep" data-a="mkt" data-l="mkt">Post</span><span class="ep" data-a="studio" data-l="studio">Order filament</span></div><div class="day"><span class="n">16</span></div><div class="day"><span class="n">17</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">18</span></div><div class="day"><span class="n">19</span><span class="ep" data-a="ops" data-l="ops">Corporate · Plano</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">20</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">21</span></div><div class="day"><span class="n">22</span><span class="ep" data-a="digital" data-l="digital">Spam protection</span></div><div class="day"><span class="n">23</span></div><div class="day"><span class="n">24</span><span class="ep" data-a="digital" data-l="digital">Privacy page</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">25</span></div><div class="day"><span class="n">26</span></div><div class="day"><span class="n">27</span><span class="ep" data-a="ops" data-l="ops">Family Eid · Frisco</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">28</span></div><div class="day"><span class="n">29</span><span class="ep" data-a="digital" data-l="digital">Launch · site live</span><span class="ep" data-a="mkt" data-l="mkt">Post</span></div><div class="day"><span class="n">30</span></div><div class="day"><span class="n">31</span></div><div class="day out"><span class="n">1</span></div><div class="day out"><span class="n">2</span></div></div></div>
+</section>
+<section class="page" id="p-appr" data-a="today">
+ <div class="mast"><div class="eyebrow">Home · Approvals</div><h2>Waiting for a yes.</h2><p>Drafts from the AI staff. Any owner can approve. Nothing goes out until one of you does.</p></div><div class="rule2"></div>
+ <div class="rule-note">Anything waiting more than 2 days also lands on the Team Board under <b>Needs attention</b>, so it can't be forgotten.</div>
+ <div class="alist"><div class="ar" data-a="clients"><span class="chip">Sales</span><div class="ab"><b>Reply to the Frisco wedding inquiry</b><small>Drafted by Inquiries Coordinator · client owner Khadeeja</small></div><div class="aw">New today</div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div><div class="ar" data-a="money"><span class="chip">Finance</span><div class="ab"><b>Balance reminder · spring wedding</b><small>Drafted by Finance · due Dec 12</small></div><div class="aw late">Waiting 2 days<em>On the Team Board</em></div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div><div class="ar" data-a="mkt"><span class="chip">Marketing</span><div class="ab"><b>5 posts for Dec 14–20</b><small>Social Planner · pictures, captions, times</small></div><div class="aw">New today</div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div><div class="ar" data-a="mkt"><span class="chip">Marketing</span><div class="ab"><b>Pitch to a Plano venue</b><small>Partnerships · goes to Gmail drafts, you send</small></div><div class="aw">Waiting 1 day</div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div><div class="ar" data-a="creative"><span class="chip">Creative & Brand</span><div class="ab"><b>3 Theme Lab backgrounds</b><small>Creative Director · for January posts</small></div><div class="aw">New today</div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div><div class="ar" data-a="digital"><span class="chip">Digital</span><div class="ab"><b>Privacy page text</b><small>Head of Digital · needed for launch</small></div><div class="aw">Waiting 1 day</div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div><div class="ar" data-a="studio"><span class="chip">Mems Studio</span><div class="ab"><b>Keychain proof for Saturday</b><small>Studio Orders · 60 pieces</small></div><div class="aw">New today</div><div class="aa"><button class="btn">Approve</button><button class="btn ghost">Edit</button><button class="btn ghost">Send back</button></div></div></div>
+</section>
+<section class="page" id="p-event" data-a="clients">
+ <div class="mast"><div class="eyebrow">Client Accounts · Events</div><h2>Spring wedding · Irving</h2><p>Saturday, December 12 · The Marquee · 150 guests</p></div><div class="rule2"></div>
+ <div class="evhead"><div><span class="meta">Client owner</span><div class="pz"><b>Rim</b></div></div><div class="stagebar"><span class="done">Inquiry</span><span class="done">Quoted</span><span class="done">Booked</span><span class="now">Prep</span><span>Event</span><span>Wrapped</span></div></div>
+ <div class="evg">
+  <div class="half" data-a="clients"><div class="hh"><span class="chip">Sales</span><h3>The booking</h3></div>
+   <div class="kv"><span>Package</span><b>The Marquee</b></div>
+   <div class="kv"><span>Quote</span><b>Sent Nov 2 · accepted</b></div>
+   <div class="kv"><span>Contract</span><b>Signed Nov 4</b></div>
+   <div class="kv" data-a="money"><span>Deposit</span><b>Paid</b></div>
+   <div class="kv" data-a="money"><span>Balance</span><b class="warn2">Overdue · reminder drafted</b></div>
+   <div class="kv"><span>Keepsakes</span><b>60 keychains · Studio-made</b></div></div>
+  <div class="half" data-a="ops"><div class="hh"><span class="chip">Operations</span><h3>The event</h3></div>
+   <div class="kv"><span>Prep</span><b>5 of 8 done · <a href="#" data-goto="board">see Team Board</a></b></div>
+   <div class="kv"><span>Booth</span><b>Vintage booth · ivory drape</b></div>
+   <div class="kv"><span>Attendant</span><b class="warn2">Not confirmed</b></div>
+   <div class="kv"><span>Arrive</span><b>3:30p · setup 60 min</b></div>
+   <div class="kv"><span>Strip template</span><b>Loaded · test print pending</b></div>
+   <div class="kv"><span>After</span><b>Gallery → thank-you → review ask</b></div></div>
+ </div>
+ <div class="h"><h3>History</h3></div>
+ <ul class="hist"><li><b>Today 10:40a</b> Rim grabbed "Steam and pack the ivory drape"</li><li><b>Today 9:00a</b> Event Operations added 3 prep cards</li><li><b>Dec 9</b> Finance drafted the balance reminder</li><li><b>Nov 4</b> Contract signed</li><li><b>Nov 2</b> Rim sent the quote</li><li><b>Oct 30</b> Inquiry came in by Instagram DM · Rim took it</li></ul>
+</section>
+<section class="page" id="p-pkg" data-a="clients">
+ <div class="mast"><div class="eyebrow">Sales · Packages &amp; Pricing</div><h2>One price list, every quote.</h2><p>Quotes, the website and the AI staff all read from here. Prices are set by all three owners.</p></div><div class="rule2"></div>
+ <div class="rule-note late">Inquiries Coordinator is blocked until prices are set. Setting them is on <b>People › Decisions</b>.</div>
+ <div class="pks"><div class="pk"><h3>The Marquee</h3><p class="meta">Vintage booth · drape · unlimited strips</p><div class="price">Price <span class="tbd2">to set</span></div><div class="meta">Hours, add-ons and travel: to set</div></div><div class="pk"><h3>The Heirloom</h3><p class="meta">Premium booth · styled backdrop · guest book</p><div class="price">Price <span class="tbd2">to set</span></div><div class="meta">Hours, add-ons and travel: to set</div></div><div class="pk"><h3>Keepsake · Classic</h3><p class="meta">Outsourced · the affordable option</p><div class="price">Price <span class="tbd2">to set</span></div><div class="meta">Hours, add-ons and travel: to set</div></div><div class="pk"><h3>Keepsake · Studio-made</h3><p class="meta">3D printed in our studio · premium</p><div class="price">Price <span class="tbd2">to set</span></div><div class="meta">Hours, add-ons and travel: to set</div></div></div>
+</section>
+<section class="page" id="p-dec" data-a="company">
+ <div class="mast"><div class="eyebrow">Company · Decisions</div><h2>Decided once, written down.</h2><p>Prices, products, spending, hiring and legal need all three. Each of you ticks yes.</p></div><div class="rule2"></div>
+ <div class="dlist"><div class="dr"><div><b>Package prices</b><small>Unblocks quotes and Sales</small></div><span class="dst open">Open</span><div class="votes"><span class="vote">Khadeeja</span><span class="vote">Nafisa</span><span class="vote">Rim</span></div></div><div class="dr"><div><b>Keepsake name and tier names</b><small>Classic / Studio-made are working names</small></div><span class="dst open">Open</span><div class="votes"><span class="vote">Khadeeja</span><span class="vote">Nafisa</span><span class="vote">Rim</span></div></div><div class="dr"><div><b>8 department colors</b><small>Accent tones beyond the brand palette</small></div><span class="dst open">Open</span><div class="votes"><span class="vote y">Khadeeja</span><span class="vote">Nafisa</span><span class="vote">Rim</span></div></div><div class="dr"><div><b>Any owner can approve; big decisions by all three</b><small>Dec 11</small></div><span class="dst agreed">Agreed</span><div class="votes"><span class="vote y">Khadeeja</span><span class="vote y">Nafisa</span><span class="vote y">Rim</span></div></div><div class="dr"><div><b>Whoever takes an inquiry owns the client</b><small>Dec 11</small></div><span class="dst agreed">Agreed</span><div class="votes"><span class="vote y">Khadeeja</span><span class="vote y">Nafisa</span><span class="vote y">Rim</span></div></div></div>
+</section>
+
+<section class="page" id="p-bp" data-a="company">
+ <div class="mast"><div class="eyebrow">Company · Blueprint</div><h2>Everything a lasting brand needs.</h2><p>Every part of the business in one list, with an honest status. Nothing marked "in place" unless it is.</p></div><div class="rule2"></div>
+ <div class="bpsum" id="bpsum"></div>
+ <div class="bp-f" id="bpf"><button aria-pressed="true" data-s="all">All</button><button aria-pressed="false" data-s="miss">Missing</button><button aria-pressed="false" data-s="check">To confirm</button><button aria-pressed="false" data-s="part">Started</button><button aria-pressed="false" data-s="have">In place</button><button aria-pressed="false" data-s="later">Later</button></div>
+ <div class="bpg" id="bpg"></div>
+ <p class="meta" style="margin-top:18px">Legal and tax items are a checklist, not advice. A lawyer and a CPA confirm them once; the Legal &amp; Compliance AI keeps the dates.</p>
+</section>
+
+<section class="page" id="p-plan" data-a="company">
+ <div class="mast"><div class="eyebrow">Company · 2027 Plan</div><h2>Where we're going in 2027.</h2><p>Draft for the three owners. The numbers stay empty until you set them together.</p></div><div class="rule2"></div>
+ <div class="goal"><div><div class="eyebrow">2027 revenue goal</div><b class="tbd2">to set by all three</b></div><div class="need"><div class="eyebrow">To build the math, we need</div><ul><li>2026 revenue, roughly</li><li>Events done in 2026 and typical booking value</li><li>Booths you own and busy weekends per month</li><li>Studio sales so far</li></ul></div></div>
+ <div class="h"><h3>Four ways Mems earns</h3></div>
+ <div class="streams">
+  <div class="st" data-a="ops"><span class="chip">Events</span><h4>Weddings and parties</h4><p>The base and the brand engine. Grows with more booths and trained attendants.</p><div class="kv"><span>2027 target</span><b class="tbd2">to set</b></div></div>
+  <div class="st" data-a="clients"><span class="chip">Corporate</span><h4>Corporate and brand activations</h4><p>Bigger tickets, weekday dates, repeat clients.</p><div class="kv"><span>2027 target</span><b class="tbd2">to set</b></div></div>
+  <div class="st" data-a="studio"><span class="chip">Mems Studio</span><h4>Keepsakes and products</h4><p>Not limited by weekends: add-ons, online shop, wholesale.</p><div class="kv"><span>2027 target</span><b class="tbd2">to set</b></div></div>
+  <div class="st" data-a="mkt"><span class="chip">Partnerships</span><h4>Venues, planners, brands</h4><p>Steady referrals and paid brand collaborations.</p><div class="kv"><span>2027 target</span><b class="tbd2">to set</b></div></div>
+ </div>
+ <div class="h"><h3>The year in four quarters</h3><span class="meta">Proposed</span></div>
+ <div class="qs">
+  <div class="q"><b>Q1 · Foundations</b><ul><li>Website live, prices set</li><li>Contracts reviewed, insurance confirmed</li><li>Trademarks filed</li><li>Scorecard running every Sunday</li></ul></div>
+  <div class="q"><b>Q2 · Wedding season</b><ul><li>Fast replies, more bookings</li><li>Reviews after every event</li><li>First venue and planner partners</li><li>Profit per package checked</li></ul></div>
+  <div class="q"><b>Q3 · New income</b><ul><li>Corporate offer launched</li><li>Studio products sold beyond events</li><li>First brand deal</li><li>Decide on another booth</li></ul></div>
+  <div class="q"><b>Q4 · Review and 2028</b><ul><li>Holiday and corporate season</li><li>Year review against the goal</li><li>2028 plan and budget</li><li>Hiring plan if needed</li></ul></div>
+ </div>
+</section>
+
+<section class="page" id="p-score" data-a="company">
+ <div class="mast"><div class="eyebrow">Company · Scorecard</div><h2>The numbers that matter.</h2><p>Reviewed every Sunday. Filled in by the Hub automatically once it's collecting the data.</p></div><div class="rule2"></div>
+ <div class="sc" id="sc"></div>
+</section>
+
+<section class="page" id="p-legal" data-a="company">
+ <div class="mast"><div class="eyebrow">Company · Legal</div><h2>Protected from the start.</h2><p>Business papers, insurance, trademarks, policies and every renewal date. Checked once by a lawyer and a CPA.</p></div><div class="rule2"></div>
+ <div class="lg" id="lg"></div>
+</section>
+
+<section class="page" id="p-contracts" data-a="company">
+ <div class="mast"><div class="eyebrow">Company · Contracts</div><h2>Every agreement, one library.</h2><p>Templates, who reviewed them, and every signed copy. Sales and Partnerships open the same library.</p></div><div class="rule2"></div>
+ <div class="ct" id="ct"></div>
+</section>
+
+<section class="page" id="p-deals" data-a="mkt">
+ <div class="mast"><div class="eyebrow">Marketing · Partnerships &amp; Brand Deals</div><h2>Who we grow with.</h2><p>Venues, planners, brands and creators. What each side gives, and the signed agreement.</p></div><div class="rule2"></div>
+ <div class="board dl">
+  <div class="col"><h4>Prospect <span>2</span></h4>
+   <div class="pc"><b>Bridal boutique · Frisco</b><small>Booth at their trunk show</small><div class="tags"><span class="chip">We get: referrals</span></div></div>
+   <div class="pc"><b>Local coffee brand</b><small>Brand activation at a pop-up</small><div class="tags"><span class="chip">We get: paid event</span></div></div></div>
+  <div class="col"><h4>Pitched <span>1</span></h4>
+   <div class="pc"><b>Venue · Plano</b><small>Preferred vendor list</small><div class="tags"><span class="chip">Pitch in Approvals</span></div></div></div>
+  <div class="col"><h4>Proposal <span>1</span></h4>
+   <div class="pc"><b>Wedding planner · McKinney</b><small>Referral fee</small><div class="warn">Fee to set · contract template missing</div></div></div>
+  <div class="col"><h4>Signed <span>0</span></h4><p class="meta" style="margin:4px">Needs the partnership contract first.</p></div>
+  <div class="col"><h4>Live <span>0</span></h4></div>
+  <div class="col"><h4>Renew / wrap <span>0</span></h4></div>
+ </div>
+</section>
+<section class="page" id="p-rem" data-a="today">
+ <div class="mast"><div class="eyebrow">Home · Reminders</div><h2>What we still need.</h2><p>Each one pings the right person the morning it's due, and shows on the Dashboard the week before.</p></div><div class="rule2"></div>
+ <div class="rule-note">Suggested dates. Sunday ones go on that week's meeting agenda. Move any date that doesn't work.</div>
+ <div class="rem"><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Dec</span><b>13</b><span class="dw">Sun</span></div><small>Sunday meeting</small></div><div class="rdi"><div class="ri" data-a="company"><span class="chip">Company</span><span class="rt">Approve the 8 department colors</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div><div class="ri" data-a="team"><span class="chip">People</span><span class="rt">OK the new Daily Reports design</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Dec</span><b>18</b><span class="dw">Fri</span></div><small></small></div><div class="rdi"><div class="ri" data-a="digital"><span class="chip">Digital</span><span class="rt">Put the landing page code in a private GitHub repo</span><span class="pz"><b>Khadeeja</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Dec</span><b>20</b><span class="dw">Sun</span></div><small>Sunday meeting</small></div><div class="rdi"><div class="ri" data-a="clients"><span class="chip">Sales</span><span class="rt">Set package prices · needed before launch</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div><div class="ri" data-a="studio"><span class="chip">Mems Studio</span><span class="rt">Decide The Keepsake name and tier names</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Dec</span><b>29</b><span class="dw">Tue</span></div><small>Launch day</small></div><div class="rdi"><div class="ri" data-a="digital"><span class="chip">Digital</span><span class="rt">memsmadeco.com goes live · switch day steps</span><span class="pz"><b>Khadeeja</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Jan</span><b>3</b><span class="dw">Sun</span></div><small>Sunday meeting</small></div><div class="rdi"><div class="ri" data-a="company"><span class="chip">Company</span><span class="rt">Send the four numbers for the 2027 goal</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div><div class="ri" data-a="company"><span class="chip">Company</span><span class="rt">Go through the 20 "To confirm" items</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Jan</span><b>15</b><span class="dw">Fri</span></div><small></small></div><div class="rdi"><div class="ri" data-a="company"><span class="chip">Company</span><span class="rt">Confirm insurance and get a certificate for venues</span><span class="pz"><b>Rim</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Jan</span><b>31</b><span class="dw">Sun</span></div><small></small></div><div class="rdi"><div class="ri" data-a="company"><span class="chip">Company</span><span class="rt">Owners agreement reviewed with a lawyer</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div><div class="ri" data-a="company"><span class="chip">Company</span><span class="rt">Client contract reviewed with a lawyer</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div><div class="rd"><div class="rdd"><div class="dt"><span class="dm">Mar</span><b>31</b><span class="dw">Wed</span></div><small>End of Q1</small></div><div class="rdi"><div class="ri" data-a="creative"><span class="chip">Creative & Brand</span><span class="rt">Trademarks filed: Mems Made Co, Mems Studio</span><span class="pz"><b>Everyone</b></span><span class="ra"><button class="btn ghost rdone">Done</button><button class="btn ghost">Move date</button></span></div></div></div></div>
+</section>
+<section class="page" id="p-x"><div class="card"><h3>Not part of this mockup</h3><p class="meta">Same shape as the others: colored tab, its pages in the bar, then the page.</p></div></section>
+</main>
+</div></div>
+<div class="scrim" id="scrim"></div>
+<nav class="tabbar"><button data-goto="today">&#8962;<span>Home</span></button><button data-goto="board">&#9638;<span>Board</span></button><button class="plus">+</button><button data-goto="appr">&#10003;<span>Approvals</span></button><button id="more">&#9776;<span>Menu</span></button></nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const go=a=>{$$('#nav a').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');const g=a.closest('.grp');$$('.grp').forEach(x=>{const o=x===g;x.classList.toggle('open',o);x.querySelector('.gh').setAttribute('aria-expanded',o)});$('#topbar').dataset.a=g.dataset.a;$('#c1').textContent=g.querySelector('.gh').childNodes[1].textContent;$('#c2').textContent=a.childNodes[0].textContent.trim();$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+a.dataset.p));document.body.classList.remove('open');window.scrollTo(0,0)};
+$$('#nav a').forEach(a=>{a.href='#';a.onclick=e=>{e.preventDefault();go(a)}});
+$('#burger').onclick=()=>document.body.classList.add('open');$('#scrim').onclick=()=>document.body.classList.remove('open');
+window.go=go;
+$$('.gh').forEach(h=>{h.onclick=()=>{const g=h.closest('.grp');g.classList.toggle('open');h.setAttribute('aria-expanded',g.classList.contains('open'))}});
+const _go=go;
+
+const ME='K', NAMES={K:'Khadeeja',N:'Nafisa',R:'Rim'};
+const TASKS=[
+ {id:1,t:'Steam and pack the ivory drape',a:'ops',d:'Operations',ev:'sat',c:'doing',w:'R',at:'since 10:40a'},
+ {id:2,t:'Print 60 keychains · QC before Friday',a:'studio',d:'Mems Studio',ev:'sat',c:'doing',w:'K',at:'since 9:15a'},
+ {id:3,t:'Test the booth printer and load paper',a:'ops',d:'Operations',ev:'sat',c:'open',ai:1},
+ {id:4,t:'Load the strip template and test print',a:'creative',d:'Creative & Brand',ev:'sat',c:'open',ai:1},
+ {id:5,t:'Charge iPads and camera batteries',a:'ops',d:'Operations',ev:'sat',c:'open'},
+ {id:6,t:'Props box: restock and check signs',a:'ops',d:'Operations',ev:'sat',c:'done',w:'N',at:'done 11:05a'},
+ {id:7,t:'Confirm attendant for Saturday',a:'ops',d:'Operations',ev:'sat',c:'att',w:'R',at:'no reply yet'},
+ {id:8,t:'Send balance reminder · spring wedding',a:'money',d:'Finance',ev:'sat',c:'att',ai:1},
+ {id:9,t:'Approve posts for Dec 14–20',a:'mkt',d:'Marketing',c:'doing',w:'N',at:'since 8:50a'},
+ {id:10,t:'Reply to the Frisco wedding inquiry',a:'clients',d:'Sales',c:'open',ai:1},
+ {id:11,t:'Booking form spam protection',a:'digital',d:'Digital',c:'doing',w:'K',at:'since yesterday'},
+ {id:12,t:'Order ivory filament',a:'studio',d:'Mems Studio',c:'open'},
+];
+let filt='all';
+const pzz=w=>`<span class="pz"><b>${NAMES[w]}</b></span>`;
+function drawBoard(){
+ $$('#bb .bcol').forEach(col=>{
+  const c=col.dataset.c, list=TASKS.filter(x=>x.c===c&&(filt==='all'||(filt==='sat'&&x.ev==='sat')||(filt==='mine'&&x.w===ME)));
+  col.querySelector('em').textContent=list.length;
+  col.querySelector('.drop').innerHTML=list.map(x=>`<div class="tc ${x.w===ME&&c!=='done'?'mine':''} ${c==='done'?'donec':''}" data-a="${x.a}" draggable="true" data-id="${x.id}">
+   <div class="tt">${x.t}</div>
+   <div class="tm"><span class="chip">${x.d}</span>${x.ev?'<span class="ev">Saturday wedding</span>':''}${x.ai?'<span class="ai">Added by AI staff</span>':''}</div>
+   <div class="ft">${x.w?`${pzz(x.w)}<small>${x.at||''}</small>`:`<button class="grab" data-grab="${x.id}">I've got it</button>`}</div></div>`).join('');
+ });
+}
+function toast(html,ms=2600){const t=$('#toast');t.innerHTML=html;t.style.display='block';clearTimeout(t._h);if(ms)t._h=setTimeout(()=>t.style.display='none',ms)}
+function move(id,c,force){
+ const x=TASKS.find(t=>t.id==id);
+ if(x.w&&x.w!==ME&&c!=='done'&&!force&&c!==x.c){toast(`${NAMES[x.w]} is on this. <button id="take">Take it over</button>`,0);$('#take').onclick=()=>{move(id,c,true);};return}
+ if(c==='open'){x.w=null;x.at=''}else if(!x.w||force){x.w=ME;x.at=c==='done'?'done just now':'just now'}
+ if(c==='done')x.at='done just now';
+ x.c=c;drawBoard();toast(c==='open'?'Back up for grabs':`${NAMES[x.w]} · ${c==='done'?'done':c==='att'?'needs attention':'in progress'}. Everyone can see it.`);
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-grab]');if(g)move(g.dataset.grab,'doing')});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.tc');if(c){e.dataTransfer.setData('text',c.dataset.id);c.classList.add('dragging')}});
+document.addEventListener('dragend',e=>{$$('.tc.dragging').forEach(c=>c.classList.remove('dragging'));$$('.bcol.over').forEach(c=>c.classList.remove('over'))});
+$$('#bb .bcol').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});col.addEventListener('dragleave',()=>col.classList.remove('over'));col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');move(e.dataTransfer.getData('text'),col.dataset.c)})});
+$$('#bbf button').forEach(b=>b.onclick=()=>{$$('#bbf button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt=b.dataset.f;drawBoard()});
+drawBoard();
+
+const BP=[
+ ['company','Strategy & goals','Company · 2027 Plan, Scorecard',[
+  ['Purpose, mission and values','part','6 values drafted, not approved'],['2027 goal and plan','miss'],['Weekly scorecard and Sunday meeting','part','/weekly exists, scorecard not in the Hub'],
+  ['Quarterly review','miss'],['Risk list','miss']]],
+ ['creative','Brand','Creative & Brand',[
+  ['Logo, colors, fonts, brand guide','have'],['Voice guide','part','drafted'],['Official names: The Keepsake, tiers','miss'],
+  ['Trademarks: Mems Made Co, Mems Studio','check'],['Picture library with permissions','part']]],
+ ['clients','Products & pricing','Sales · Packages & Pricing',[
+  ['Packages defined: Marquee, Heirloom','part'],['Prices, add-ons, travel and rush fees','miss'],['Cost and profit per package','miss'],
+  ['Deposit, cancellation and reschedule policy','check'],['Peak-date pricing','later']]],
+ ['clients','Sales','Sales',[
+  ['Inquiry pipeline in the Hub','have'],['Reply-time goal for inquiries','miss'],['Quote and contract templates','part'],
+  ['E-signature and online deposits','check'],['Follow-ups and why-we-lost notes','part'],['Corporate sales outreach','later']]],
+ ['ops','Client experience','Operations · Events',[
+  ['Planning questionnaire for clients','check'],['Strip design proof and approval','part'],['Gallery, thank-you and review ask','part','/after-event exists'],
+  ['Referral offer for past clients','miss'],['Complaint and refund process','miss']]],
+ ['ops','Operations','Operations',[
+  ['Event prep checklists and run sheets','have'],['Equipment list and repair log','part'],['Backup gear for event day','check'],
+  ['Venue needs: insurance certificate, power, load-in','check'],['Attendant training guide','miss'],['Transport and packing list','part']]],
+ ['studio','Mems Studio','Mems Studio',[
+  ['Two keepsake tiers','have'],['Supplier list for the outsourced tier','part','table is empty'],['Material costs and lead times','miss'],
+  ['Quality check and packaging standard','part'],['Online shop and wholesale','later'],['Studio AI team','later','planned']]],
+ ['mkt','Marketing','Marketing',[
+  ['Content calendar and ready-to-post board','have'],['Website launch and SEO','part','in progress'],['Google Business Profile','check'],
+  ['Wedding directories (The Knot, WeddingWire)','check'],['Email list and newsletter','miss'],['Reviews with permission to use','part'],
+  ['Partnerships & Brand Deals pipeline','miss'],['Press, bridal shows, styled shoots','later']]],
+ ['money','Finance','Finance',[
+  ['Separate business bank account','check'],['Bookkeeping and monthly close','part'],['Payment processor and invoices','check'],
+  ['Sales tax registration and filing','check','ask a CPA'],['Quarterly estimated taxes','check','ask a CPA'],['Budget and cash-flow forecast','miss'],
+  ['Subscriptions register','part'],['Emergency reserve','miss']]],
+ ['company','Legal','Company · Legal, Contracts',[
+  ['LLC and EIN','check'],['Owners agreement: shares, decisions, exit','check'],['General liability and equipment insurance','check'],
+  ['Client contract reviewed by a lawyer','check'],['Partner, brand, contractor, wholesale contracts','miss'],['Website privacy policy and terms','part','on the launch list'],
+  ['Consent to use guest photos and reviews','part'],['Consent rules for texts and marketing emails','miss'],['City business licenses or permits','check']]],
+ ['team','People','People',[
+  ['Attendant contractor agreement and pay rates','miss'],['Hiring and onboarding steps','miss'],['Team Board and Daily Reports','part','designed'],
+  ['Cover when an owner is away','part','any owner can approve']]],
+ ['digital','Technology & security','Digital · Hub & Security',[
+  ['Hub with secure login','have'],['AI staff and playbooks','have'],['Two-step login (2FA)','part','set for switch day'],
+  ['Database backups and a restore test','check'],['Domain and business email','part','domain move pending'],
+  ['Password manager and who-has-access list','check'],['Booth iPads and device list','check']]],
+ ['company','Risk & growth','Company · 2027 Plan',[
+  ['Payment disputes and chargebacks plan','miss'],['If an owner is unavailable','part'],['Capacity math: booths × weekends','miss'],
+  ['Corporate and brand activation offer','later'],['Second booth or attendant plan','later'],['Playbooks ready for a new hire','part']]]
+];
+const SL={have:'In place',part:'Started',miss:'Missing',check:'To confirm',later:'Later'};
+let bpF='all';
+function drawBP(){
+ const all=BP.flatMap(a=>a[3]);const c=k=>all.filter(x=>x[1]===k).length;
+ $('#bpsum').innerHTML=['have','part','check','miss','later'].map(k=>`<div><b>${c(k)}</b><span class="ss ${k}">${SL[k]}</span></div>`).join('');
+ $('#bpg').innerHTML=BP.map(([a,t,w,items])=>{const it=items.filter(x=>bpF==='all'||x[1]===bpF);if(!it.length)return'';
+  return `<div class="bpa" data-a="${a}"><div class="hd"><h4>${t}</h4><small>In the Hub: ${w}</small></div><ul>${it.map(([n,k,note])=>`<li><span>${n}${note?`<br><small class="meta">${note}</small>`:''}</span><span class="ss ${k}">${SL[k]}</span></li>`).join('')}</ul></div>`}).join('');
+}
+$$('#bpf button').forEach(b=>b.onclick=()=>{$$('#bpf button').forEach(x=>x.setAttribute('aria-pressed',x===b));bpF=b.dataset.s;drawBP()});
+drawBP();
+const SC=[['Inquiries','How many people asked','Sales pipeline'],['Booking rate','Inquiries that became bookings','Sales pipeline'],['Average booking value','What a typical booking brings in','Quotes'],
+ ['Booked weekends vs capacity','How full the booths are','Events calendar'],['Reply time','How fast inquiries get an answer','Sales pipeline'],['Studio sales','Keepsakes and products sold','Mems Studio'],
+ ['Partner referrals','Bookings that came from partners','Partnerships'],['New reviews','Reviews received this week','Reviews'],['Profit per event','What an event earns after costs','Finance'],['Cash in the bank','Money available','Finance']];
+$('#sc').innerHTML='<div class="tbl"><div class="tr th"><span>Number</span><span>What it tells you</span><span>Comes from</span><span>2027 target</span></div>'+SC.map(([n,d,f])=>`<div class="tr"><b style="font-weight:500">${n}</b><small>${d}</small><small>${f}</small><span class="tbd2">to set</span></div>`).join('')+'</div>';
+const LG=BP.find(a=>a[1]==='Legal')[3].concat(BP.find(a=>a[1]==='Finance')[3].filter(x=>/tax/i.test(x[0])),BP.find(a=>a[1]==='Brand')[3].filter(x=>/Trademark/.test(x[0])));
+$('#lg').innerHTML='<div class="tbl"><div class="tr th"><span>Item</span><span>Status</span><span>Renews or due</span><span>Checked by</span></div>'+LG.map(([n,k])=>`<div class="tr"><span>${n}</span><span class="ss ${k}">${SL[k]}</span><small>Add date</small><small>${/tax/i.test(n)?'CPA':'Lawyer'}</small></div>`).join('')+'</div>';
+const CT=[['Client agreement','check','Sales · every booking'],['Venue and planner partnership','miss','Partnerships'],['Brand collaboration','miss','Brand Deals'],['Influencer and creator (UGC)','miss','Brand Deals'],
+ ['Attendant contractor and confidentiality','miss','People'],['Supplier terms (outsourced keepsakes)','miss','Mems Studio'],['Studio wholesale','later','Mems Studio']];
+$('#ct').innerHTML='<div class="tbl"><div class="tr th"><span>Template</span><span>Status</span><span>Used by</span><span>Lawyer review</span></div>'+CT.map(([n,k,u])=>`<div class="tr"><b style="font-weight:500">${n}</b><span class="ss ${k}">${SL[k]}</span><small>${u}</small><small>Not yet</small></div>`).join('')+'</div>';
+
+const openPage=p=>{const a=$(`#nav a[data-p="${p}"]`);if(a)go(a)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){e.preventDefault();openPage(g.dataset.goto)}});
+$('#more').onclick=()=>document.body.classList.add('open');
+$('#bell').onclick=e=>{e.stopPropagation();const n=$('#np');n.hidden=!n.hidden;$('#bell').setAttribute('aria-expanded',!n.hidden)};
+document.addEventListener('click',e=>{if(!e.target.closest('.bellw'))$('#np').hidden=true});
+$$('#layers button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$$(`.mcal .ep[data-l="${b.dataset.l}"]`).forEach(x=>x.hidden=!on)});
+$$('.mcal .ep[data-l=ops]').forEach(x=>x.onclick=()=>openPage('event'));
+const HIST={1:[['Today 10:40a','Rim grabbed it'],['Today 9:00a','Event Operations added it for Saturday']],7:[['Today 10:52a','Rim moved it to Needs attention · attendant hasn\'t replied'],['Yesterday','Rim grabbed it'],['Dec 9','Staffing added it']]};
+document.addEventListener('click',e=>{const c=e.target.closest('.tc');if(!c||e.target.closest('button'))return;const x=TASKS.find(t=>t.id==c.dataset.id);
+ const h=(HIST[x.id]||[]).concat(x.w&&!HIST[x.id]?[['Today',NAMES[x.w]+' grabbed it']]:[]).concat(HIST[x.id]?[]:[['Earlier',x.ai?'Added by AI staff':'Added by an owner']]);
+ $('#dbody').innerHTML=`<span class="chip" data-a="${x.a}">${x.d}</span><h3>${x.t}</h3><div class="meta" style="margin-bottom:16px">${x.w?'With '+NAMES[x.w]:'Up for grabs'}${x.ev?' · Saturday wedding':''}</div><div class="eyebrow">History</div><ul class="hist">${h.map(([w,t])=>`<li><b>${w}</b>${t}</li>`).join('')}</ul>`;
+ $('#drawer').hidden=false});
+$('#dx').onclick=()=>$('#drawer').hidden=true;
+$$('.rdone').forEach(b=>b.onclick=()=>{const r=b.closest('.ri');r.classList.toggle('isdone');b.textContent=r.classList.contains('isdone')?'Undo':'Done'});
+
+const T={strip:'<div class="th th-strip"><i></i></div>',drape:'<div class="th th-drape"></div>',navy:'<div class="th th-drape navy"></div>',sage:'<div class="th th-drape sage"></div>',booth:'<div class="th th-booth"><i></i></div>',key:'<div class="th th-key"><i></i></div>',t1:'<div class="th th-type">Wait for the third frame.</div>',t2:'<div class="th th-type cream">Booking 2027 dates now</div>',t3:'<div class="th th-type">Phones down. Strips up.</div>'};
+const P={1:['t2','ok','12p'],3:['strip','ok','7p'],5:['booth','ok','11a'],8:['drape','ok','7p'],10:['t1','ok','7p'],13:['strip','ok','6p'],15:['key','wait','12p'],17:['navy','wait','7:30p'],19:['booth','chg','6p'],20:['t3','wait','11a'],24:['t2','wait','12p'],27:['sage','wait','6p'],29:['strip','wait','7p']};
+let h='<div class="day out"><span class="n">29</span></div><div class="day out"><span class="n">30</span></div>';
+for(let d=1;d<=31;d++){const p=P[d];h+=`<div class="day${d===11?' today':''}"><span class="n">${d}</span>${p?`<div class="post">${T[p[0]]}<span class="tm">${p[2]}</span><span class="st ${p[1]}"></span></div>`:''}</div>`}
+h+='<div class="day out"><span class="n">1</span></div><div class="day out"><span class="n">2</span></div>';$('#grid').innerHTML=h;
+$('#ig').innerHTML=[['strip',1],['t2',1],['sage',1],['t3',1],['booth',1],['navy',1],['key',1],['strip',0],['t1',0],['drape',0],['booth',0],['t2',0]].map(([k,p])=>`<div class="post ${p?'plan':''}">${T[k]}</div>`).join('');
+</script>
+</body>
+</html>
