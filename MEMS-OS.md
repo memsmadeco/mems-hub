@@ -17,6 +17,9 @@ everything that goes out.
  quotes    supplies                   insights-ads                         website-seo
            staffing                   partnerships-growth                  hub-ui
                                       client-experience                    hub-backend
+                                                                           web team ↓
+     Web team (led by head-of-digital): digital-marketing · ux-ui-engineer · fullstack-engineer
+                                        backend-engineer · web-qa · web-maintenance
                                  │
                  Mems Hub (Cloudflare D1)  ← the single source of truth
 ```
@@ -55,6 +58,8 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
 | `/money [task]` | Balances, overdue, deposits, month close | Rim |
 | `/security <paste it>` | Is this a scam? What to do now; or the security check | Anyone, any time |
 | `/digital [task]` | Accounts, domain, Hub, website, security steps | Khadeeja |
+| `/site [task]` | Website team: design, build, quote form, photos, tests, maintenance | Khadeeja / Rim |
+| `/launch` | Landing page launch = switch day: status, next steps, who does what | Khadeeja |
 
 ## The approval rules (never change)
 1. **Ask before any outside call**, reads included: Hub data, Gmail, Drive, Canva, Pinterest, Windsor,
@@ -104,7 +109,7 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
 | Phase | When | What changes |
 |---|---|---|
 | 0. Drafting | Now | Agents work from what owners paste and the skills. Nothing is read or saved without a yes. |
-| 1. Hub live | Switch day | Hosted Hub is the source of truth; the old Claude Hub goes read-only; the old daily sweep is off. |
+| 1. Hub live | Switch day = landing page launch day (`head-of-digital/references/launch-plan.md`) | Hosted Hub is the source of truth; the old Claude Hub goes read-only; the old daily sweep is off. |
 | 2. Agents read and save | After switch day | Service token on; agents read the Hub and save drafts, always asked first. |
 | 3. Scheduled routines | When the owners choose, one at a time | e.g. the morning brief each weekday. Each one listed in Head of Digital's estate with its owner and off switch. |
 | 4. Trusted routines | After 8 good weeks | The owners may allow specific read-only routines to run without asking each time, written into `CLAUDE.md`. |

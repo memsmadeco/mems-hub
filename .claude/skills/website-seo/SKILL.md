@@ -6,7 +6,7 @@ description: Run memsmadeco.com and Mems Made Co's local search presence as Webs
 # Website & SEO: being found and booked
 
 Read `mems-core` and `brand` first. **Security comes before launch:** the site goes live only after the launch checklist in `security/references/website-hardening.md` is complete, and every site change follows its "Before any change" check. Owner: **Khadeeja** (website, SEO); Rim co-owns the website and quote generator.
-Domain and DNS belong to `head-of-digital`.
+Domain and DNS belong to `head-of-digital`. Part of the web team (`head-of-digital/references/web-team.md`): photos and page message come from `digital-marketing`, layout from `ux-ui-engineer`, building from `fullstack-engineer`.
 
 ## Facts to confirm first
 - **Where the website is built/hosted** (unknown: Squarespace, Wix, Shopify, Framer, custom…). Fill in here once known: `Host: ______ · Login: ______ · Who can edit: ______`.

@@ -37,10 +37,12 @@ See `references/estate.md` for every account, what it's for and who can get in.
 - [x] Variables: `ALLOWED_EMAILS=contact@memsmadeco.com`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`
 - [x] Login tested; phone app installed
 - [ ] Optional: tighten the Access policy from the whole domain to `contact@memsmadeco.com` only
-- [ ] Switch day (below)
+- [ ] Switch day = landing page launch day (below and `references/launch-plan.md`)
 - [ ] Domain moved to the Mems Cloudflare account, then `hub.memsmadeco.com`
 
 ## Switch day (from the Claude Hub to the hosted Hub)
+Switch day is the **landing page launch day**: the site goes live and its quote form feeds the hosted Hub.
+The full countdown is in `references/launch-plan.md`; these are the Hub steps inside it.
 1. Pick a quiet day. Tell all three owners: no edits in the old Hub after the start time.
 2. Export the latest data from the Claude Hub (ask first) and load it into D1 (owner runs it in the D1 console, or via wrangler with approval).
 3. Check counts per collection match.
@@ -62,6 +64,8 @@ memsmadeco.com sits on a personal Cloudflare account with two personal domains.
 ## The website
 Built and hosted the hard-to-hack way: see `security/references/website-hardening.md`. Head of Digital owns the
 accounts and domain steps (sections 2, 3, 6, 7); Security runs the checks; Website & SEO owns the content.
+Head of Digital leads the **web team** (`references/web-team.md`): ux-ui-engineer, fullstack-engineer, backend-engineer,
+digital-marketing, website-seo, web-qa, web-maintenance, security. Owners use `/site` and `/launch`.
 
 ## Automations (rules)
 - Off until switch day. Then one at a time, each with: what it does, when it runs, who owns it, how to turn it off.

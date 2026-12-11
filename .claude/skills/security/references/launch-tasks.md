@@ -1,6 +1,6 @@
 # Website security tasks (ready to load into the Hub's tasks after an owner says yes)
 
-No client data. Area: HQ. Due dates are suggestions relative to the website launch (L).
+No client data. Area: HQ. Due dates are suggestions relative to the website launch (L), which is also switch day (`head-of-digital/references/launch-plan.md`).
 
 | # | Task | Who | Due |
 |---|---|---|---|
