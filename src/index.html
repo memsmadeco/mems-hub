@@ -169,6 +169,73 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
 .subnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .subnav a{padding:10px 16px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;min-height:44px}
 .subnav a[aria-current]{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+/* Check-ins: the daily dispatch */
+.dx-mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:4px}
+.dx-eyebrow{font:500 12px/1 Jost,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.dx-mast h2{font-size:clamp(34px,5vw,54px)}
+.dx-mast p{margin:6px 0 0;font:italic 18px/1.4 "Bodoni Moda",Georgia,serif;color:var(--soft)}
+.dx-days{display:flex;align-items:center;gap:4px}
+.dx-days button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:99px;color:var(--ink);cursor:pointer;font-size:18px}
+.dx-days button:disabled{opacity:.35;cursor:default}
+.dx-days span{min-width:7.5em;text-align:center;font:500 13px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.dx-rule{height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 22px}
+.dx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px}
+.dx-stats div{padding:4px 18px;border-left:1px solid var(--line)}.dx-stats div:first-child{border-left:0;padding-left:0}
+.dx-stats b{display:block;font:600 clamp(30px,4vw,44px)/1 "Bodoni Moda",Georgia,serif}
+.dx-stats span{display:block;line-height:1.3;margin-top:4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.dx-stats .hot b{color:var(--rose)}
+.dx-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-bottom:34px;align-items:start}
+.dx-letter{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:28px 30px 24px;box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(67,18,21,.45)}
+.dx-letter::before{content:"";position:absolute;inset:7px;border:1px solid var(--sand);border-radius:2px;pointer-events:none}
+.dx-letter .dx-eyebrow{margin-bottom:12px}
+.dx-letter h3{font-size:26px;font-style:italic;font-weight:500;margin-bottom:10px}
+.dx-letter ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:n}
+.dx-letter li{counter-increment:n;display:grid;grid-template-columns:2.2em 1fr;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.dx-letter li::before{content:counter(n,upper-roman)".";font:italic 600 16px "Bodoni Moda",Georgia,serif;color:var(--cara)}
+.dx-sign{margin-top:16px;text-align:right;font:italic 16px "Bodoni Moda",Georgia,serif;color:var(--soft)}
+.dx-desk{background:var(--brown);color:var(--cream);border-radius:4px;padding:26px 26px 20px}
+.dx-desk .dx-eyebrow{color:#E3CDBB}
+.dx-desk h3{color:var(--cream);font-size:26px;margin-bottom:14px}
+.dx-item{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid rgba(249,243,231,.18)}
+.dx-item button{width:24px;height:24px;margin-top:2px;border-radius:50%;border:1.5px solid var(--cream);background:transparent;cursor:pointer;padding:0;position:relative}
+.dx-item button:hover,.dx-item button:focus-visible{background:rgba(249,243,231,.18)}
+.dx-item small{display:block;color:#E3CDBB;font-size:13px;letter-spacing:.06em}
+.dx-desk .empty{color:#E3CDBB;font-style:italic}
+.dx-h{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}
+.dx-h h3{font-size:24px;white-space:nowrap}
+.dx-h::after{content:"";flex:1;border-top:1px solid var(--line)}
+.dx-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:12px}
+.dx-quiet{margin:0 0 34px;font-size:14px;color:var(--soft);line-height:1.7}.dx-quiet span{font:500 11px Jost,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-right:10px}
+.dx-roster button{display:flex;align-items:center;gap:9px;text-align:left;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;font:15px/1.2 Jost,system-ui,sans-serif}
+.dx-roster button:hover{border-color:var(--sand);background:#FFFDF9}
+.dx-roster button small{display:block;font-size:12px;color:var(--soft)}
+.dx-roster .off{background:transparent;border-style:dashed;color:var(--soft);cursor:default}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--sand)}
+.dot.ok{background:var(--sage)}.dot.watch{background:#B7864A}.dot.blocked{background:var(--rose);box-shadow:0 0 0 3px rgba(168,50,58,.16)}
+.dx-dept{font:500 12px Jost,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:30px 0 4px}
+.dx-rep{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:22px;padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.dx-who b{display:block;font:600 22px/1.15 "Bodoni Moda",Georgia,serif}
+.dx-who .st{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.dx-rep .lead{margin:0 0 14px;font:italic 20px/1.35 "Bodoni Moda",Georgia,serif}
+.dx-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dx-cols span,.dx-flag span{display:block;font:500 11px Jost,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.dx-cols ul{margin:0;padding:0;list-style:none}.dx-cols li{font-size:15px;padding:3px 0 3px 14px;position:relative}
+.dx-cols li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:1px;background:var(--cara)}
+.dx-cols .nil{font-size:14px;color:var(--sand);font-style:italic}
+.dx-flag{margin-top:16px;padding:12px 16px;border-radius:4px;background:#F6E9E4;border-left:3px solid var(--rose)}
+.dx-flag span{color:var(--rose);border:0;margin:0;padding:0 0 4px}
+.dx-flag p{margin:0;font-size:15px}
+.dx-need{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.dx-need div{display:flex;align-items:center;gap:10px;background:var(--tint);border-radius:99px;padding:6px 6px 6px 14px;font-size:14.5px}
+.dx-need div.done{opacity:.5;text-decoration:line-through;padding-right:14px}
+.dx-need button{min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:500 13px Jost,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips button{padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Jost,system-ui,sans-serif;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.dx-rep.flash{animation:dxflash 1.4s ease}
+@keyframes dxflash{0%{background:var(--tint)}100%{background:transparent}}
+@media (max-width:820px){.dx-top{grid-template-columns:1fr}.dx-desk{order:-1}.dx-mast h2{font-size:40px}.dx-rep{grid-template-columns:1fr;gap:10px}.dx-cols{grid-template-columns:1fr;gap:12px}.dx-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.dx-stats div:nth-child(3){border-left:0;padding-left:0}.dx-letter{padding:24px 22px 20px}}
+@media (prefers-reduced-motion:reduce){.dx-rep.flash{animation:none}}
 .plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .post{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .post.done{opacity:.6}
@@ -223,13 +290,20 @@ const OWNERS=['Rim','Nafisa','Khadeeja','Both'];
 const SOURCES=['Google Form','Instagram','Email','Phone / Text','Website','Referral','Event'];
 const METHODS=['Zelle','Venmo','Cash','Card','Ramp'];
 const PREP=[['template','Print template designed'],['be','Event set up in Booth.Events'],['attract','Attract screen ready'],['drapes','Drapes sewn and pressed'],['stand','Contact paper / stand packed'],['dolly','Dolly wagon packed'],['confirm','Final details confirmed with client'],['staff','Attendant assigned']];
-const TABS=[['today','Today'],['pipeline','Pipeline'],['calendar','Calendar'],['money','Money'],['studio','Mems Studio'],['social','Socials'],['team','Team & tasks']];
+const TABS=[['today','Today'],['checkins','Check-ins'],['pipeline','Pipeline'],['calendar','Calendar'],['money','Money'],['studio','Mems Studio'],['social','Socials'],['team','Team & tasks']];
 const STAFF_TABS=['today','calendar','team'];
 const PILLARS=['Strip reveal','Guest reactions','Event recap','Behind the scenes','Strip trends','Promo / offer','Educational','Client testimonial'];
 const stKey=x=>{x=String(x||'').toLowerCase();if(STAGES.map(y=>y.toLowerCase()).includes(x))return x;if(/paid|posted|delivered|done|complete|ready/.test(x))return 'wrapped';if(/overdue|late|failed|unpaid|paused/.test(x))return 'alert';if(/sent|running|printing|scheduled|editing|filming|designing|partial|deposit/.test(x))return 'confirming';if(/draft|idea|planned/.test(x))return 'new';return 'new'};
 const pill=x=>x?`<span class="pill" data-s="${stKey(x)}">${e(x)}</span>`:'';
+const AGENTS=[['chief-of-staff','Chief of Staff','Office of the owners'],['inquiries','Inquiries','Sales'],['pricing-quotes','Pricing & quotes','Sales'],['event-operations','Event operations','Operations'],['equipment-supplies','Equipment & supplies','Operations'],['staffing','Staffing','Operations'],['studio-orders','Studio orders','Mems Studio'],['social-planner','Social Planner','Marketing'],['social-media','Social Media','Marketing'],['insights-ads','Insights & ads','Marketing'],['partnerships-growth','Partnerships & growth','Marketing'],['client-experience','Client experience','Marketing'],['brand-designer','Brand Designer','Creative'],['finance','Finance','Finance'],['head-of-digital','Head of Digital','Digital'],['security','Security','Digital'],['website-seo','Website & SEO','Digital'],['hub-ui','Hub look','Digital'],['hub-backend','Hub engine','Digital'],['creative-director','Creative Director','Creative'],['illustrator','Illustrator','Creative'],['brand-guardian','Brand Guardian','Creative'],['digital-marketing','Digital marketing','Web team'],['ux-ui-engineer','UX/UI engineer','Web team'],['fullstack-engineer','Full-stack engineer','Web team'],['backend-engineer','Backend engineer','Web team'],['web-qa','Website QA','Web team'],['web-maintenance','Website care','Web team'],['team-tasks','Team & tasks','People']];
+const agentName=k=>(AGENTS.find(a=>a[0]===k)||[k,k])[1];
+const CI_ST={ok:['On track','wrapped'],watch:['Needs attention','confirming'],blocked:['Blocked','alert']};
+const ciPill=st=>{const x=CI_ST[st]||CI_ST.ok;return `<span class="pill" data-s="${x[1]}">${x[0]}</span>`};
+const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
+const ciOpen=c=>arr(c.needs).filter(n=>!n.done);
+let ciView='all',ciDay=null;
 const STUDIO_ST=['Idea','Designing','Printing','Ready','Delivered'];
-const D={clients:[],payments:[],invoices:[],tasks:[],studio:[],posts:[],insights:[],ads:[],growth:[],collabs:[],topposts:[]};
+const D={clients:[],payments:[],invoices:[],tasks:[],studio:[],posts:[],insights:[],ads:[],growth:[],collabs:[],topposts:[],checkins:[]};
 const $=s=>document.querySelector(s);
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -259,6 +333,42 @@ const prepLeft=c=>c.stage==='Booked'?PREP.filter(([k])=>!(c.prep||{})[k]).length
 const strip=c=>{const d=pd(c.date);return `<div class="strip" data-open="${e(c.id)}" tabindex="0"><div class="day"><span>${d?MON[d.getMonth()]:'—'}</span><b>${d?d.getDate():'?'}</b><span>${d?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:''}</span></div><div><div class="nm">${e(c.name)}</div><div class="meta">${e([c.type,c.time,c.venue].filter(Boolean).join(' · '))}${days(c.date)!==null?` · in ${days(c.date)} day${days(c.date)===1?'':'s'}`:''}</div>${evTags(c)}</div></div>`};
 
 const V={
+checkins(){
+ const days_=[...new Set(D.checkins.map(c=>c.date).filter(Boolean))].sort().reverse();
+ const day=ciDay&&days_.includes(ciDay)?ciDay:days_[0];
+ const di=days_.indexOf(day);
+ const list=D.checkins.filter(c=>c.date===day);
+ const forMe=n=>n.who===who||n.who==='Everyone';
+ const desk=list.flatMap(c=>arr(c.needs).map((n,i)=>({...n,i,c})).filter(n=>!n.done&&forMe(n)));
+ const blocked=list.filter(c=>c.status==='blocked');
+ const wins=list.reduce((a,c)=>a+arr(c.worked).length,0);
+ const brief=list.find(c=>c.agent==='chief-of-staff');
+ const reps=list.filter(c=>c.agent!=='chief-of-staff');
+ let shown=reps;
+ if(ciView==='me')shown=shown.filter(c=>ciOpen(c).some(forMe));
+ if(ciView==='blocked')shown=shown.filter(c=>c.status!=='ok');
+ const depts=[...new Set(AGENTS.map(a=>a[2]))];
+ const ag=k=>AGENTS.find(a=>a[0]===k)||[k,k,''];
+ const stK=c=>CI_ST[c.status]?c.status:'ok';
+ const dd=pd(day);const long=dd?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dd.getDay()]+' · '+fd(day):'';
+ const col=(label,items)=>`<div><span>${label}</span>${arr(items).length?`<ul>${arr(items).map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'<div class="nil">Nothing to note</div>'}</div>`;
+ const rep=c=>`<article class="dx-rep" id="ci-${e(c.agent)}"><div class="dx-who"><b>${e(agentName(c.agent))}</b><div class="meta">${c.time?e(c.time):''}</div><div class="st"><i class="dot ${stK(c)}"></i>${e(CI_ST[stK(c)][0])}</div></div>
+  <div>${c.summary?`<p class="lead">${e(c.summary)}</p>`:''}
+  <div class="dx-cols">${col('Done',c.done)}${col('What worked',c.worked)}${col('Still to do',c.todo)}</div>
+  ${arr(c.blockers).length?`<div class="dx-flag"><span>Roadblock</span>${arr(c.blockers).map(x=>`<p>${e(x)}</p>`).join('')}</div>`:''}
+  ${arr(c.needs).length?`<div class="dx-need">${arr(c.needs).map((n,i)=>`<div class="${n.done?'done':''}"><span><b>${e(n.who)}</b> · ${e(n.text)}</span>${n.done?'':`<button type="button" data-need="${e(c.id)}|${i}">Handled</button>`}</div>`).join('')}</div>`:''}</div></article>`;
+ if(!list.length)return `<div class="dx-mast"><div><div class="dx-eyebrow">The daily check-in</div><h2>Today at Mems</h2><p>What the team did, what worked, and where we're stuck.</p></div></div><div class="dx-rule"></div><p class="empty">No check-ins yet. Each agent adds one here every time it runs.</p>`;
+ return `<div class="dx-mast"><div><div class="dx-eyebrow">The daily check-in · ${e(long)}</div><h2>Today at Mems</h2><p>What the team did, what worked, and where we're stuck.</p></div>
+ ${days_.length>1?`<div class="dx-days"><button type="button" data-ciday="${e(days_[di+1]||'')}" aria-label="Earlier day" ${days_[di+1]?'':'disabled'}>‹</button><span>${e(fd(day))}</span><button type="button" data-ciday="${e(days_[di-1]||'')}" aria-label="Later day" ${di>0?'':'disabled'}>›</button></div>`:''}</div><div class="dx-rule"></div>
+ <div class="dx-stats"><div><b>${reps.length}</b><span>Checked in</span></div><div class="${desk.length?'hot':''}"><b>${desk.length}</b><span>On ${e(who)}'s desk</span></div><div class="${blocked.length?'hot':''}"><b>${blocked.length}</b><span>Blocked</span></div><div><b>${wins}</b><span>Things that worked</span></div></div>
+ <div class="dx-top">${brief?`<section class="dx-letter"><div class="dx-eyebrow">The brief</div><h3>Good morning, ${e(who)}.</h3>${brief.summary?`<p style="margin:0">${e(brief.summary)}</p>`:''}<ol>${arr(brief.todo).map(x=>`<li><span>${e(x)}</span></li>`).join('')}</ol><div class="dx-sign">— Chief of Staff${brief.time?', '+e(brief.time):''}</div></section>`:'<section class="dx-letter"><div class="dx-eyebrow">The brief</div><p class="empty">The Chief of Staff hasn\'t written today\'s brief yet.</p></section>'}
+ <section class="dx-desk"><div class="dx-eyebrow">On your desk</div><h3>${desk.length?desk.length+' thing'+(desk.length===1?'':'s')+' for '+e(who):'All clear'}</h3>${desk.map(n=>`<div class="dx-item"><button type="button" data-need="${e(n.c.id)}|${n.i}" aria-label="Mark handled: ${e(n.text)}"></button><div>${e(n.text)}<small>${e(agentName(n.c.agent))}${n.who==='Everyone'?' · for everyone':''}</small></div></div>`).join('')||'<p class="empty">Nothing waiting on you today.</p>'}</section></div>
+ <div class="dx-h"><h3>The team today</h3></div>
+ <div class="dx-roster">${['blocked','watch','ok'].flatMap(k=>reps.filter(c=>stK(c)===k)).map(c=>`<button type="button" data-cito="${e(c.agent)}"><i class="dot ${stK(c)}"></i><span>${e(agentName(c.agent))}<small>${e(CI_ST[stK(c)][0])}</small></span></button>`).join('')}</div>
+ ${(()=>{const q=AGENTS.filter(a=>a[0]!=='chief-of-staff'&&!reps.some(r=>r.agent===a[0])).map(a=>a[1]);return q.length?`<p class="dx-quiet"><span>Not in yet</span>${e(q.join(' · '))}</p>`:''})()}
+ <div class="dx-h"><h3>Reports</h3></div>
+ <div class="chips">${[['all','Everyone'],['me','Waiting on '+who],['blocked','Needs attention']].map(([k,l])=>`<button type="button" data-ciview="${k}" aria-pressed="${ciView===k}">${e(l)}</button>`).join('')}</div>
+ ${depts.map(d=>{const cs=shown.filter(c=>ag(c.agent)[2]===d);return cs.length?`<div class="dx-dept">${e(d)}</div>${cs.map(rep).join('')}`:''}).join('')||'<p class="empty">Nothing here for this filter.</p>'}`},
 today(){
  const up=D.clients.filter(c=>c.stage==='Booked'&&c.date&&days(c.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
  const staff=who==='Booth staff';
@@ -271,6 +381,7 @@ today(){
  ${staff?'':`<div class="figs"><div class="fig1"><b>${up.length}</b><span>booked events ahead</span></div><div class="fig1 ${newOnes.length?'hot':''}"><b>${newOnes.length}</b><span>new inquiries to answer</span></div><div class="fig1 ${fol.length?'hot':''}"><b>${fol.length}</b><span>follow-ups due today</span></div><div class="fig1"><b>${money(due.reduce((a,c)=>a+owed(c),0))}</b><span>balances still owed</span></div></div>`}
  <div class="grid2"><section><h3>Upcoming events</h3>${up.map(strip).join('')||'<p class="empty">Nothing booked yet.</p>'}</section>
  <aside>${staff?'':`<div class="panel"><h3>Needs a reply</h3>${[...newOnes,...fol].map(c=>`<div class="row" data-open="${e(c.id)}" style="cursor:pointer"><div class="grow"><div class="nm" style="font-size:15px">${e(c.name)}</div><div class="meta">${pill(c.stage)} · ${e(c.source||'')} · event ${e(fd(c.date))}${c.owner?' · '+e(c.owner):''}</div></div></div>`).join('')||'<p class="empty">All caught up.</p>'}</div>`}
+ ${staff?'':(()=>{const lat=[...new Set(D.checkins.map(c=>c.date))].sort().pop();const cs=D.checkins.filter(c=>c.date===lat);const ns=cs.flatMap(c=>ciOpen(c).filter(n=>n.who===who||n.who==='Everyone').map(n=>({...n,agent:c.agent})));const bl=cs.filter(c=>c.status==='blocked').length;return cs.length?`<div class="panel"><h3>From the agents</h3>${ns.slice(0,5).map(n=>`<div class="row"><div class="grow"><div style="font-size:15px">${e(n.text)}</div><div class="meta">${e(agentName(n.agent))}</div></div></div>`).join('')||'<p class="empty">Nothing waiting on you.</p>'}<p class="meta" style="margin:8px 0 0">${bl?`${bl} agent${bl===1?' is':'s are'} blocked · `:''}<a href="#checkins">All check-ins</a></p></div>`:''})()}
  <div class="panel"><h3>${staff?'Staff tasks':'Your tasks'}</h3>${myTasks.slice(0,8).map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}</div></aside></div>`},
 
 pipeline(){
@@ -439,6 +550,10 @@ function readForm(){const c={...$('#frm')._c},fd2=new FormData($('#frm'));c.prep
 function replyText(c){const first=(c.name||'').split(/[ —-]/)[0];const S={New:`Hi ${first}! Thank you for reaching out to Mems Made Co. We'd love to be part of your ${c.type||'event'}${c.date?' on '+fd(c.date):''}. Could you share your venue, the hours you need and how many guests you expect? Then I'll send your quote.`,Replied:`Hi ${first}, just checking in on your ${c.type||'event'}${c.date?' on '+fd(c.date):''}. Happy to answer any questions about our booths!`,Quoted:`Hi ${first}, following up on the quote for your ${c.type||'event'}. Dates fill up fast, and a deposit holds your date. Want me to send the invoice?`,Confirming:`Hi ${first}, to lock everything in we just need your final booth, package and timing. Once confirmed I'll send the invoice for your deposit.`,Booked:`Hi ${first}, we're so excited for your ${c.type||'event'}${c.date?' on '+fd(c.date):''}! ${owed(c)>0?`Your remaining balance is ${money(owed(c))}, due before the event. `:''}Send us any template ideas or colours and we'll design your print.`,Wrapped:`Hi ${first}, thank you for having Mems Made Co at your event! Your gallery is ready. If you loved it, a quick Google review would mean the world to us.`,Lost:`Hi ${first}, thanks again for considering Mems Made Co. If anything changes, we'd love to help with a future event.`};return S[c.stage]||S.New}
 
 document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-open],[data-ins],[data-ad]');if(!t)return;
+ if(t.dataset.ciview){ciView=t.dataset.ciview;render();return}
+ if(t.dataset.ciday!==undefined){if(t.dataset.ciday){ciDay=t.dataset.ciday;render()}return}
+ if(t.dataset.cito){if(ciView!=='all'){ciView='all';render()}const el=document.getElementById('ci-'+t.dataset.cito);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}return}
+ if(t.dataset.need){const[id,i]=t.dataset.need.split('|');const c=D.checkins.find(x=>x.id===id);if(c){const needs=arr(c.needs).map((n,j)=>j===+i?{...n,done:true,doneBy:who,doneOn:TODAY}:n);save('checkins',{...c,needs})}return}
  if(t.dataset.ins){openInsight(t.dataset.ins);return}
  if(t.dataset.ad){openAd(t.dataset.ad);return}
  if(t.id==='insNew'){openInsight(null);return}
@@ -464,6 +579,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-o
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.open)openClient(ev.target.dataset.open)});
 document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.id==='ciDay'){ciDay=t.value;render();return}
  if(t.dataset.task){const x=D.tasks.find(y=>y.id===t.dataset.task);if(x)save('tasks',{...x,done:t.checked,doneOn:t.checked?TODAY:''})}
  if(t.dataset.post){const x=D.posts.find(y=>y.id===t.dataset.post);if(x)save('posts',{...x,status:t.value})}
  if(t.dataset.grow){const x=D.growth.find(y=>y.id===t.dataset.grow);if(x)save('growth',{...x,done:t.checked})}
