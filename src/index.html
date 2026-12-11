@@ -408,6 +408,34 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
 .bd-top .chips{margin:0}
 @media (max-width:1100px){.bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.bd{grid-template-columns:minmax(0,1fr)}.bcol{min-height:0}.tk{cursor:default}}
+
+/* Step 4: Packages & Pricing, Approvals */
+.chip{display:inline-block;font:500 11px Jost,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:var(--at,var(--tint));color:var(--a,var(--ink));white-space:nowrap}
+.rule-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a,var(--sage));border-radius:6px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.rule-note.late{border-left-color:var(--rose)}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pk{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a-clients);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.pk-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pk h3{margin:0;font-size:22px}
+.pk .price{font-size:15px;margin:8px 0 2px}.pk .price b{font:500 28px 'Bodoni Moda',Georgia,serif;margin-right:6px}
+.tbd{display:inline-block;font-style:italic;color:var(--a-clients);border:1px dashed var(--a-clients);border-radius:99px;padding:2px 12px;font-size:15px}
+.agree{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+.agree .meta{margin-right:2px}
+.agree button{min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font:inherit;font-size:14px}
+.agree button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:var(--cream)}
+.agree button:disabled{cursor:default}
+.pk .kv{grid-template-columns:minmax(0,6em) minmax(0,1fr);padding:7px 0}
+.pk-hist{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft)}
+.pk-hist b{color:var(--ink);font-weight:500}
+.alist{display:flex;flex-direction:column;gap:10px}
+.ar{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:8px 16px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:8px;padding:14px 16px}
+.ar .ab b{display:block;font-size:17px;font-weight:500}.ar .ab small{color:var(--soft);font-size:13px}
+.ar .ap-d{white-space:pre-wrap;margin:8px 0 0;font-size:14px;color:var(--ink);max-height:9.5em;overflow:auto}
+.ar .aw{font-size:13px;color:var(--soft);text-align:right;white-space:nowrap}.ar .aw.late{color:var(--rose);font-weight:500}.ar .aw em{display:block;font-style:normal;font-weight:400}
+.ar .aa{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap}
+.ar.dn{border-left-color:var(--line);padding:10px 16px}.ar>.chip,.ar>.tag{justify-self:start}.ar.dn .ab b{font-size:15px}
+@media(max-width:700px){.ar{grid-template-columns:minmax(0,1fr)}.ar .aw{text-align:left}.ar .aa{grid-column:auto}}
+a.tk.tk-ap{display:block;text-decoration:none;color:inherit;border-style:dashed}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -443,10 +471,10 @@ const METHODS=['Zelle','Venmo','Cash','Card','Ramp'];
 const PREP=[['template','Print template designed'],['be','Event set up in Booth.Events'],['attract','Attract screen ready'],['drapes','Drapes sewn and pressed'],['stand','Contact paper / stand packed'],['dolly','Dolly wagon packed'],['confirm','Final details confirmed with client'],['staff','Attendant assigned']];
 // The side menu. Each page: [hash, label, view]. A view of null means the page is planned and shows "coming soon" with the build step.
 const MENU=[
- {a:'today',name:'Home',pages:[['today','Dashboard','today'],['calendar','Calendar','calendar'],['approvals','Approvals',null,4],['board','Task Cards','board'],['reminders','Reminders',null,6]]},
+ {a:'today',name:'Home',pages:[['today','Dashboard','today'],['calendar','Calendar','calendar'],['approvals','Approvals','approvals'],['board','Task Cards','board'],['reminders','Reminders',null,6]]},
  {a:'company',name:'Company',pages:[['blueprint','Blueprint',null,6],['plan','2027 Plan',null,6],['scorecard','Scorecard',null,6],['decisions','Decisions',null,6],['legal','Legal',null,6],['contracts','Contracts',null,6]]},
  {sect:'Departments'},
- {a:'clients',name:'Sales',pages:[['pipeline','Leads & Pipeline','pipeline'],['packages','Packages & Pricing',null,4],['quotes','Quotes & Proposals',null,6],['accounts','Client Accounts','accounts']]},
+ {a:'clients',name:'Sales',pages:[['pipeline','Leads & Pipeline','pipeline'],['packages','Packages & Pricing','packages'],['quotes','Quotes & Proposals',null,6],['accounts','Client Accounts','accounts']]},
  {a:'ops',name:'Operations',pages:[['events','Events','events'],['prep','Event Prep','prep'],['availability','Availability',null,6],['equipment','Equipment',null,6],['staffing','Staffing',null,6],['galleries','Galleries & Delivery',null,6]]},
  {a:'money',name:'Finance',pages:[['money','Invoices & Payments','money'],['expenses','Expenses',null,6],['subscriptions','Subscriptions',null,6]]},
  {a:'mkt',name:'Marketing',pages:[['social-plan','Content Calendar','social'],['social-instagram','Analytics','social'],['social-ads','Advertising','social'],['social-growth','Growth & Collabs','social'],['deals','Partnerships & Brand Deals',null,6],['reviews','Reviews',null,6],['mediakit','Media Kit',null,6]]},
@@ -460,6 +488,16 @@ PAGES['social-facebook']={...PAGES['social-instagram'],h:'social-facebook'};
 const STAFF_PAGES=['today','calendar','team','events'];
 const OLD_HASH={social:'social-instagram','social-insights':'social-instagram',marketing:'social-plan'};
 let openGrp=null;
+// Step 4 helpers. Packages: a price counts as set once all three owners tick it. Approvals: drafts waiting for an owner's OK.
+const AREA_NAME=Object.fromEntries(MENU.filter(g=>g.a).map(g=>[g.a,g.name]));
+const PK_KIND=[['booth','Booth package'],['keepsake','Keepsake'],['addon','Add-on']];
+const pkHas=p=>p.price!==''&&p.price!=null&&!isNaN(+p.price);
+const pkSet=p=>pkHas(p)&&['Rim','Nafisa','Khadeeja'].every(n=>arr(p.agreed).includes(n));
+const boothOpts=()=>[...new Set([...D.packages.filter(p=>p.kind!=='addon'&&p.name).map(p=>p.name),...BOOTHS.filter(b=>b!=='Undecided'),'Undecided'])];
+const apWait=()=>D.approvals.filter(a=>(a.status||'waiting')==='waiting').sort((a,b)=>(a.on||'').localeCompare(b.on||''));
+const apAge=a=>a.on?Math.max(0,-days(a.on)):0;
+const apLate=a=>(a.status||'waiting')==='waiting'&&apAge(a)>2;
+const apWaitTxt=a=>{const n=apAge(a);return n===0?'New today':'Waiting '+n+' day'+(n===1?'':'s')};
 // Task Cards: a shared task list as cards. Your name goes on a card when you take it.
 const TK_COLS=[['open','Up for grabs','Anyone can take these'],['doing','In progress','Name on the card = who is on it'],['stuck','Needs attention','Stuck, waiting, or needs a decision'],['done','Done','Finished']];
 const TK_NAME=Object.fromEntries(TK_COLS.map(c=>[c[0],c[1]]));
@@ -479,7 +517,7 @@ const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
 const ciOpen=c=>arr(c.needs).filter(n=>!n.done);
 let ciView='all',ciDay=null;
 const STUDIO_ST=['Idea','Designing','Printing','Ready','Delivered'];
-const D={clients:[],payments:[],invoices:[],tasks:[],studio:[],posts:[],insights:[],ads:[],growth:[],collabs:[],topposts:[],checkins:[]};
+const D={clients:[],payments:[],invoices:[],tasks:[],studio:[],posts:[],insights:[],ads:[],growth:[],collabs:[],topposts:[],checkins:[],packages:[],approvals:[]};
 const $=s=>document.querySelector(s);
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -506,6 +544,7 @@ function badge(h){
  if(who==='Booth staff')return 0;
  if(h==='pipeline')return D.clients.filter(c=>c.stage==='New').length;
  if(h==='board')return D.tasks.filter(t=>['open','stuck'].includes(tkSt(t))).length;
+ if(h==='approvals')return apWait().length;
  if(h==='money')return D.clients.filter(c=>c.stage==='Booked'&&owed(c)>0&&days(c.date)!==null&&days(c.date)<=14).length;
  if(h==='checkins'){const lat=[...new Set(D.checkins.map(c=>c.date).filter(Boolean))].sort().pop();return D.checkins.filter(c=>c.date===lat).flatMap(c=>ciOpen(c)).filter(n=>n.who===who||n.who==='Everyone').length}
  return 0}
@@ -532,6 +571,33 @@ const prepLeft=c=>c.stage==='Booked'?PREP.filter(([k])=>!(c.prep||{})[k]).length
 const strip=c=>{const d=pd(c.date);return `<div class="strip" data-open="${e(c.id)}" tabindex="0"><div class="day"><span>${d?MON[d.getMonth()]:'—'}</span><b>${d?d.getDate():'?'}</b><span>${d?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:''}</span></div><div><div class="nm">${e(c.name)}</div><div class="meta">${e([c.type,c.time,c.venue].filter(Boolean).join(' · '))}${days(c.date)!==null?` · in ${days(c.date)} day${days(c.date)===1?'':'s'}`:''}</div>${evTags(c)}</div></div>`};
 
 const V={
+packages(){
+ const ps=D.packages.slice().sort((a,b)=>PK_KIND.findIndex(k=>k[0]===(a.kind||'booth'))-PK_KIND.findIndex(k=>k[0]===(b.kind||'booth'))||(a.name||'').localeCompare(b.name||''));
+ const unset=ps.filter(p=>!pkSet(p)).length;
+ const hist=p=>{const cs=D.clients.filter(c=>c.booth===p.name&&+c.total>0);if(!cs.length)return '';const t=cs.map(c=>+c.total),std=[...new Set(cs.filter(c=>/^standard/i.test(c.rate||'')).map(c=>+c.total))].sort((a,b)=>a-b);
+  return `<div class="pk-hist">From your bookings: <b>${cs.length}</b> with a price, ${money(Math.min(...t))}${Math.min(...t)!==Math.max(...t)?' to '+money(Math.max(...t)):''}.${std.length?` At standard rate: ${std.map(money).join(', ')}.`:''}</div>`};
+ const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><b>${e(v)}</b></div>`:'';
+ const card=p=>{const ok=arr(p.agreed),has=pkHas(p),set=pkSet(p);
+  return `<article class="pk" data-pk="${e(p.id)}"><div class="pk-h"><div><div class="meta">${e((PK_KIND.find(k=>k[0]===(p.kind||'booth'))||PK_KIND[0])[1])}</div><h3>${e(p.name||'Untitled')}</h3></div><button type="button" class="btn ghost" data-pked="${e(p.id)}">Edit</button></div>
+  ${p.desc?`<p class="meta" style="margin:2px 0 0">${e(p.desc)}</p>`:''}
+  <div class="price">${has?`<b>${money(p.price)}</b>${set?'<span class="tag good">Agreed by all three</span>':`<span class="meta">proposed · ${ok.length} of 3 agreed</span>`}`:'Price <span class="tbd">to set</span>'}</div>
+  ${has?`<div class="agree" role="group" aria-label="Owners who agreed"><span class="meta">Agreed:</span>${PEOPLE.map(n=>`<button type="button" data-pkok="${e(p.id)}" data-n="${n}" aria-pressed="${ok.includes(n)}" ${n===who?'':'disabled'} title="${n===who?(ok.includes(n)?'Untick your agreement':'Tick to agree to this price'):'Only '+n+' can tick this'}">${ok.includes(n)?'✓ ':''}${n}</button>`).join('')}</div>`:''}
+  ${kv('Hours',p.hours)}${kv('Add-ons',p.addons)}${kv('Travel',p.travel)}${kv('Notes',p.notes)}
+  ${hist(p)}</article>`};
+ return `<div class="top"><div><h2>Packages &amp; Pricing</h2><p>One price list for every quote. Prices are decided by all three owners: when someone proposes a price, each of you ticks your name, and it counts as set once all three have.</p></div><button class="btn" type="button" id="pkNew">Add a package</button></div>
+ ${ps.length&&unset?`<div class="rule-note late" data-a="clients"><b>${unset} of ${ps.length}</b> package price${ps.length===1?'':'s'} still to set. Quotes wait on these.</div>`:''}
+ ${ps.length?`<div class="pks">${ps.map(card).join('')}</div>`:`<div class="soonpg" data-a="clients"><div class="eyebrow">Sales · Packages &amp; Pricing</div><h2>No packages yet</h2><p>Start with the three booths already used in your bookings: <b>${BOOTHS.filter(b=>b!=='Undecided').map(e).join(', ')}</b>. Their prices start as “to set”, and you fill in the rest together.</p><p><button class="btn" type="button" id="pkStart">Add the 3 booths</button></p></div>`}
+ <p class="meta" style="margin-top:18px">“From your bookings” is worked out from the prices in Client Accounts, for reference only. Viewing as <b>${e(who)}</b>: you can tick only your own name.</p>`},
+approvals(){
+ const w=apWait();
+ const done=D.approvals.filter(a=>a.status&&a.status!=='waiting').sort((a,b)=>(b.decidedOn||'').localeCompare(a.decidedOn||'')).slice(0,20);
+ const cl=a=>a.client&&nameOf(a.client)?` · for <a href="#client-${e(a.client)}">${e(nameOf(a.client))}</a>`:'';
+ return `<div class="top"><div><h2>Waiting for a yes.</h2><p>Drafts that need an owner's OK before they go out. Any owner can approve. Approving here doesn't send anything: whoever sends it still does that, from where it was drafted.</p></div><button class="btn" type="button" id="apNew">Ask for a yes</button></div>
+ <div class="rule-note" data-a="today">Anything waiting more than 2 days also shows on <a href="#board">Task Cards</a> under <b>Needs attention</b>, so it can't be forgotten.</div>
+ ${w.length?`<div class="alist">${w.map(a=>`<div class="ar" data-a="${e(a.area||'today')}"><span class="chip">${e(AREA_NAME[a.area]||'Home')}</span><div class="ab"><b>${e(a.title)}</b><small>${a.from?'From '+e(a.from):'Added by '+e(a.by||'')}${cl(a)}</small>${a.detail?`<p class="ap-d">${e(a.detail)}</p>`:''}</div><div class="aw${apLate(a)?' late':''}">${e(apWaitTxt(a))}${apLate(a)?'<em>On Task Cards</em>':''}</div>
+  <div class="aa"><button type="button" class="btn" data-apok="${e(a.id)}">Approve</button><button type="button" class="btn ghost" data-aped="${e(a.id)}">Edit</button><button type="button" class="btn ghost" data-apback="${e(a.id)}">Send back</button></div></div>`).join('')}</div>`
+ :'<div class="panel"><p class="empty" style="padding:4px 0">Nothing waiting for a yes. Once the AI staff start on switch day, their drafts land here. Until then, add anything that needs another owner\'s OK.</p></div>'}
+ ${done.length?`<div class="sec-h" style="margin-top:30px"><h3>Recently decided</h3></div><div class="alist">${done.map(a=>`<div class="ar dn" data-a="${e(a.area||'today')}">${a.status==='approved'?'<span class="tag good">Approved</span>':'<span class="tag warn">Sent back</span>'}<div class="ab"><b>${e(a.title)}</b><small>${a.status==='approved'?'Approved':'Sent back'} by ${e(a.decidedBy||'')} · ${e(fd(a.decidedOn))}${a.note?' · “'+e(a.note)+'”':''}${cl(a)}</small></div><div class="aw"><button type="button" class="btn ghost" data-apre="${e(a.id)}">Reopen</button></div></div>`).join('')}</div>`:''}`},
 client(){
  const id=location.hash.slice(8),c=D.clients.find(x=>x.id===id),staff=who==='Booth staff';
  if(!c)return `<div class="soonpg" data-a="clients"><div class="eyebrow">Client Accounts</div><h2>${D.clients.length?'Client not found':'Loading…'}</h2><p>${D.clients.length?'This client may have been deleted.':''} <a href="#accounts">See all client accounts</a></p></div>`;
@@ -597,8 +663,8 @@ board(){
   ${lg?`<div class="tk-log">${e(lg.what)} · ${e(fd(lg.on))}</div>`:''}</article>`};
  return `<div class="top"><div><h2>Task Cards</h2><p>Grab a card and your name goes on it, so everyone can see who's on what. Drag cards between columns, or use the menu on each card. Viewing as <b>${e(who)}</b>.</p></div></div>
  <div class="bd-top"><div class="chips">${[['all','Everyone'],['mine','Mine'],['open','Up for grabs']].map(([k,l])=>`<button type="button" data-bdv="${k}" aria-pressed="${bdView===k}">${l}</button>`).join('')}</div></div>
- <div class="bd">${TK_COLS.map(([k,l,h])=>{let cs=shown.filter(t=>tkSt(t)===k).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));const n=cs.length;if(k==='done')cs=cs.sort((a,b)=>(b.doneOn||'').localeCompare(a.doneOn||'')).slice(0,15);
-  return `<section class="bcol" data-c="${k}" data-drop="${k}" aria-label="${l}"><h3>${l}<span>${n}</span></h3><p class="hint">${h}</p>${k==='open'?'<div class="bd-add"><input id="bdNew" placeholder="Add a card…" aria-label="New card"><button type="button" class="btn" id="bdAdd">Add</button></div>':''}${cs.map(card).join('')||'<p class="empty" style="margin:4px">Nothing here.</p>'}</section>`}).join('')}</div>`},
+ <div class="bd">${TK_COLS.map(([k,l,h])=>{let cs=shown.filter(t=>tkSt(t)===k).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));const aps=k==='stuck'&&bdView!=='open'?D.approvals.filter(apLate):[];const n=cs.length+aps.length;if(k==='done')cs=cs.sort((a,b)=>(b.doneOn||'').localeCompare(a.doneOn||'')).slice(0,15);
+  return `<section class="bcol" data-c="${k}" data-drop="${k}" aria-label="${l}"><h3>${l}<span>${n}</span></h3><p class="hint">${h}</p>${k==='open'?'<div class="bd-add"><input id="bdNew" placeholder="Add a card…" aria-label="New card"><button type="button" class="btn" id="bdAdd">Add</button></div>':''}${aps.map(a=>`<a class="tk tk-ap" href="#approvals" style="--c:var(--bc-stuck)"><div class="tk-t">Waiting for a yes: ${e(a.title)}</div><div class="meta">${e(apWaitTxt(a))}${a.from?' · from '+e(a.from):''} · open Approvals</div></a>`).join('')}${cs.map(card).join('')||(aps.length?'':'<p class="empty" style="margin:4px">Nothing here.</p>')}</section>`}).join('')}</div>`},
 checkins(){
  const days_=[...new Set(D.checkins.map(c=>c.date).filter(Boolean))].sort().reverse();
  const day=ciDay&&days_.includes(ciDay)?ciDay:days_[0];
@@ -646,7 +712,7 @@ today(){
  return `<div class="top"><div><h2>${up.length?`${wk.length} event${wk.length===1?'':'s'} in the next two weeks`:'No booked events ahead'}</h2><p>Good day, ${e(who)}. Booked events, what's owed, and what needs a reply today.</p></div>${staff?'':'<button class="btn" type="button" data-new>New inquiry</button>'}</div>
  ${staff?'':`<div class="figs"><div class="fig1"><b>${up.length}</b><span>booked events ahead</span></div><div class="fig1 ${newOnes.length?'hot':''}"><b>${newOnes.length}</b><span>new inquiries to answer</span></div><div class="fig1 ${fol.length?'hot':''}"><b>${fol.length}</b><span>follow-ups due today</span></div><div class="fig1"><b>${money(due.reduce((a,c)=>a+owed(c),0))}</b><span>balances still owed</span></div></div>`}
  <div class="grid2"><section><h3>Upcoming events</h3>${up.map(strip).join('')||'<p class="empty">Nothing booked yet.</p>'}</section>
- <aside>${staff?'':`<div class="panel"><h3>Needs a reply</h3>${[...newOnes,...fol].map(c=>`<div class="row" data-open="${e(c.id)}" style="cursor:pointer"><div class="grow"><div class="nm" style="font-size:15px">${e(c.name)}</div><div class="meta">${pill(c.stage)} · ${e(c.source||'')} · event ${e(fd(c.date))}${c.owner?' · '+e(c.owner):''}</div></div></div>`).join('')||'<p class="empty">All caught up.</p>'}</div>`}
+ <aside>${staff||!apWait().length?'':`<div class="panel"><h3>Waiting for a yes</h3>${apWait().slice(0,4).map(a=>`<div class="row"><div class="grow"><div style="font-size:15px">${e(a.title)}</div><div class="meta">${e(AREA_NAME[a.area]||'')}${a.from?' · from '+e(a.from):''} · ${e(apWaitTxt(a))}</div></div></div>`).join('')}<p class="meta" style="margin:8px 0 0"><a href="#approvals">${apWait().length>4?'All '+apWait().length+' approvals':'Go to Approvals'}</a></p></div>`}${staff?'':`<div class="panel"><h3>Needs a reply</h3>${[...newOnes,...fol].map(c=>`<div class="row" data-open="${e(c.id)}" style="cursor:pointer"><div class="grow"><div class="nm" style="font-size:15px">${e(c.name)}</div><div class="meta">${pill(c.stage)} · ${e(c.source||'')} · event ${e(fd(c.date))}${c.owner?' · '+e(c.owner):''}</div></div></div>`).join('')||'<p class="empty">All caught up.</p>'}</div>`}
  ${staff?'':(()=>{const lat=[...new Set(D.checkins.map(c=>c.date))].sort().pop();const cs=D.checkins.filter(c=>c.date===lat);const ns=cs.flatMap(c=>ciOpen(c).filter(n=>n.who===who||n.who==='Everyone').map(n=>({...n,agent:c.agent})));const bl=cs.filter(c=>c.status==='blocked').length;return cs.length?`<div class="panel"><h3>From the agents</h3>${ns.slice(0,5).map(n=>`<div class="row"><div class="grow"><div style="font-size:15px">${e(n.text)}</div><div class="meta">${e(agentName(n.agent))}</div></div></div>`).join('')||'<p class="empty">Nothing waiting on you.</p>'}<p class="meta" style="margin:8px 0 0">${bl?`${bl} agent${bl===1?' is':'s are'} blocked · `:''}<a href="#checkins">All check-ins</a></p></div>`:''})()}
  <div class="panel"><h3>${staff?'Staff tasks':'Your tasks'}</h3>${myTasks.slice(0,8).map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}</div></aside></div>`},
 
@@ -814,7 +880,7 @@ function openClient(id){
  const s=(k,l,opts)=>`<label>${l}<select name="${k}"${staff?' disabled':''}>${opts.map(o=>`<option${o===c[k]?' selected':''}>${o}</option>`).join('')}</select></label>`;
  const pays=D.payments.filter(p=>p.client===c.id);
  $('#frm').innerHTML=`<div class="dh"><h3>${id?e(c.name):'New inquiry'}</h3><button class="btn ghost" type="button" data-close aria-label="Close">Close</button></div>
- <div class="fg">${f('name','Client and event','text',1)}${s('stage','Stage',STAGES)}${s('owner','Owner',['',...OWNERS])}${f('date','Event date','date')}${f('time','Start time')}${s('booth','Booth',BOOTHS)}${s('pkg','Package',['','Prints','Digital only','Prints + digital','Keepsake Collection'])}${f('type','Event type')}${f('guests','Guest count')}${f('venue','Venue / city','text',1)}${f('phone','Phone','tel')}${f('email','Email','email')}${s('source','Came in from',SOURCES)}${f('next','Next follow-up','date')}
+ <div class="fg">${f('name','Client and event','text',1)}${s('stage','Stage',STAGES)}${s('owner','Owner',['',...OWNERS])}${f('date','Event date','date')}${f('time','Start time')}${s('booth','Booth',boothOpts())}${s('pkg','Package',['','Prints','Digital only','Prints + digital','Keepsake Collection'])}${f('type','Event type')}${f('guests','Guest count')}${f('venue','Venue / city','text',1)}${f('phone','Phone','tel')}${f('email','Email','email')}${s('source','Came in from',SOURCES)}${f('next','Next follow-up','date')}
  ${staff?'':f('total','Price (total)','number')+f('rate','Rate (standard, founders, non-profit…)')}
  ${c.stage==='Lost'?f('lost','Why lost','text',1):''}
  <label class="w">Notes and handoff<textarea name="notes" rows="3"${staff?' readonly':''}>${e(c.notes||'')}</textarea></label></div>
@@ -874,6 +940,54 @@ document.addEventListener('input',ev=>{if(ev.target.id==='aq'){V.aq=ev.target.va
 $('#frm').addEventListener('submit',ev=>{ev.preventDefault();if($('#frm')._mode!=='client')return;const c=readForm(),old=D.clients.find(x=>x.id===c.id);
  const what=!old?`${who} added the inquiry`:old.stage!==c.stage?`${who} moved it to ${c.stage}`:`${who} edited the details`;
  c.log=[...arr(old&&old.log),{what,by:who,on:TODAY}].slice(-40);$('#dlg').close();save('clients',c)});
+function openPkg(id){const p=id?{...D.packages.find(x=>x.id===id)}:{id:uid('k'),kind:'booth',agreed:[]};if(id&&!p.name)return;
+ const f=(k,l,type='text',w,ph='')=>`<label${w?' class="w"':''}>${l}<input name="${k}" type="${type}" value="${e(p[k]??'')}"${type==='number'?' step="0.01" min="0"':''}${ph?` placeholder="${e(ph)}"`:''}></label>`;
+ $('#frm').innerHTML=`<div class="dh"><h3>${id?'Edit '+e(p.name):'New package'}</h3><button class="btn ghost" type="button" data-close aria-label="Close">Close</button></div>
+ <div class="fg">${f('name','Name','text',0)}<label>Kind<select name="kind">${PK_KIND.map(([k,l])=>`<option value="${k}"${k===(p.kind||'booth')?' selected':''}>${l}</option>`).join('')}</select></label>
+ ${f('desc',"What's included",'text',1,'e.g. vintage booth, drape, unlimited strips')}
+ ${f('price','Price','number',0,'Leave empty if not set yet')}${f('hours','Hours','text',0,'e.g. 3 hours, extra hour $X')}
+ ${f('addons','Add-ons','text',1)}${f('travel','Travel','text',1,'e.g. free within 30 miles')}
+ <label class="w">Notes<textarea name="notes" rows="2">${e(p.notes||'')}</textarea></label></div>
+ <p class="meta" style="margin-top:10px">Changing the price clears the ticks: all three of you agree again. Saving a new price ticks your name.</p>
+ ${arr(p.log).length?`<h3 style="margin-top:14px;font-size:17px">History</h3>${arr(p.log).slice().reverse().map(l=>`<div class="meta">${e(fd(l.on))} · ${e(l.what)}</div>`).join('')}`:''}
+ <div class="dfoot"><span>${id?'<button class="btn ghost" type="button" id="pkDel" style="color:var(--rose)">Delete</button>':''}</span><button class="btn" type="button" id="pkSave">Save</button></div>`;
+ $('#frm')._pk=p;$('#frm')._mode='pkg';$('#dlg').showModal()}
+function pkSaveLog(p,what,patch){save('packages',{...p,...patch,updated:TODAY,log:[...arr(p.log),{what,by:who,on:TODAY}].slice(-30)})}
+function openAp(id){const a=id?{...D.approvals.find(x=>x.id===id)}:{id:uid('a'),area:'today',from:who,status:'waiting'};if(id&&!a.title)return;
+ const cs=D.clients.slice().sort((x,y)=>(x.name||'').localeCompare(y.name||''));
+ $('#frm').innerHTML=`<div class="dh"><h3>${id?'Edit request':'Ask for a yes'}</h3><button class="btn ghost" type="button" data-close aria-label="Close">Close</button></div>
+ <div class="fg"><label class="w">What needs a yes<input name="title" value="${e(a.title||'')}" placeholder="e.g. Reply to the Frisco wedding inquiry"></label>
+ <label>Department<select name="area">${Object.entries(AREA_NAME).map(([k,l])=>`<option value="${k}"${k===a.area?' selected':''}>${e(l)}</option>`).join('')}</select></label>
+ <label>Drafted by<input name="from" value="${e(a.from||'')}" placeholder="Your name or the AI staff"></label>
+ <label class="w">Client (optional)<select name="client"><option value="">None</option>${cs.map(c=>`<option value="${e(c.id)}"${c.id===a.client?' selected':''}>${e(c.name)}</option>`).join('')}</select></label>
+ <label class="w">The draft, or what to check<textarea name="detail" rows="5">${e(a.detail||'')}</textarea></label></div>
+ ${arr(a.log).length?`<h3 style="margin-top:14px;font-size:17px">History</h3>${arr(a.log).slice().reverse().map(l=>`<div class="meta">${e(fd(l.on))} · ${e(l.what)}</div>`).join('')}`:''}
+ <div class="dfoot"><span>${id?'<button class="btn ghost" type="button" id="apDel" style="color:var(--rose)">Delete</button>':''}</span><button class="btn" type="button" id="apSave">${id?'Save':'Add it'}</button></div>`;
+ $('#frm')._ap=a;$('#frm')._mode='ap';$('#dlg').showModal()}
+function apSaveLog(a,what,patch){save('approvals',{...a,...patch,log:[...arr(a.log),{what,by:who,on:TODAY}].slice(-30)})}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+ if(t.id==='pkStart'){if(D.packages.length)return;BOOTHS.filter(b=>b!=='Undecided').forEach((b,i)=>save('packages',{id:uid('k')+i,name:b,kind:'booth',price:'',agreed:[],log:[{what:`${who} added it`,by:who,on:TODAY}]}));return}
+ if(t.id==='pkNew'){openPkg();return}
+ if(t.dataset.pked){openPkg(t.dataset.pked);return}
+ if(t.dataset.pkok){const p=D.packages.find(x=>x.id===t.dataset.pkok);if(!p||t.dataset.n!==who||!pkHas(p))return;const ok=arr(p.agreed),on=ok.includes(who);
+  pkSaveLog(p,on?`${who} took back their OK on ${money(p.price)}`:`${who} agreed to ${money(p.price)}`,{agreed:on?ok.filter(n=>n!==who):[...ok,who]});return}
+ if(t.id==='pkSave'){const o=formObj(),x=$('#frm')._pk,isNew=!D.packages.some(p=>p.id===x.id);if(!o.name){toast('The package needs a name');return}
+  o.price=o.price===''?'':Math.round(+o.price*100)/100;const pc=String(o.price)!==String(x.price??'');
+  const patch={...o};if(pc)patch.agreed=o.price===''?[]:[who];
+  const what=isNew?`${who} added it`+(o.price!==''?` at ${money(o.price)}`:''):pc?(o.price===''?`${who} cleared the price`:`${who} proposed ${money(o.price)}`):`${who} edited the details`;
+  $('#dlg').close();pkSaveLog(x,what,patch);return}
+ if(t.id==='pkDel'){const x=$('#frm')._pk;if(confirm(`Delete "${x.name}"?`)){$('#dlg').close();del('packages',x.id)}return}
+ if(t.id==='apNew'){openAp();return}
+ if(t.dataset.aped){openAp(t.dataset.aped);return}
+ if(t.id==='apSave'){const o=formObj(),x=$('#frm')._ap,isNew=!D.approvals.some(a=>a.id===x.id);if(!o.title){toast('Say what needs a yes');return}
+  $('#dlg').close();apSaveLog(x,isNew?`${who} asked for a yes`:`${who} edited it`,isNew?{...o,status:'waiting',on:TODAY,by:who}:o);return}
+ if(t.id==='apDel'){const x=$('#frm')._ap;if(confirm(`Delete "${x.title}"?`)){$('#dlg').close();del('approvals',x.id)}return}
+ if(t.dataset.apok){const a=D.approvals.find(x=>x.id===t.dataset.apok);if(!a)return;if(a.by===who&&!confirm('You added this one yourself. Approve it anyway?'))return;
+  apSaveLog(a,`${who} approved it`,{status:'approved',decidedBy:who,decidedOn:TODAY,note:''});return}
+ if(t.dataset.apback){const a=D.approvals.find(x=>x.id===t.dataset.apback);if(!a)return;const n=prompt('What should change? (optional)','');if(n===null)return;
+  apSaveLog(a,`${who} sent it back`+(n.trim()?`: “${n.trim()}”`:''),{status:'back',decidedBy:who,decidedOn:TODAY,note:n.trim()});return}
+ if(t.dataset.apre){const a=D.approvals.find(x=>x.id===t.dataset.apre);if(!a)return;apSaveLog(a,`${who} reopened it`,{status:'waiting',on:TODAY,decidedBy:'',decidedOn:'',note:''});return}
+});
 function tkSave(t,what,patch){const log=[...arr(t.log),{what,by:who,on:TODAY}].slice(-20);save('tasks',{...t,...patch,log})}
 function tkMove(id,st){const t=D.tasks.find(x=>x.id===id);if(!t||tkSt(t)===st)return;
  const p={status:st,done:st==='done',doneOn:st==='done'?TODAY:''};
