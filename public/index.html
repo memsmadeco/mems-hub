@@ -261,7 +261,7 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ---------- Side menu: departments, colour-coded (from the approved mockup) ---------- */
-:root{--a-today:#431215;--t-today:#F1E4E1;--a-company:#5D2A15;--t-company:#F0E3DC;--a-clients:#9A4E35;--t-clients:#F6E6DD;--a-ops:#4F6176;--t-ops:#E3E8EE;--a-money:#676B4E;--t-money:#E9EADB;--a-mkt:#8E5F26;--t-mkt:#F4E8D4;--a-creative:#8A4558;--t-creative:#F3E3E7;--a-studio:#3F6B66;--t-studio:#E0EBE9;--a-digital:#5B4A72;--t-digital:#E9E4EF;--a-team:#76695A;--t-team:#ECE7DF}
+:root{--bc-open:#B9A88F;--bc-doing:#4F6176;--bc-stuck:#A8323A;--bc-done:#838667;--a-today:#431215;--t-today:#F1E4E1;--a-company:#5D2A15;--t-company:#F0E3DC;--a-clients:#9A4E35;--t-clients:#F6E6DD;--a-ops:#4F6176;--t-ops:#E3E8EE;--a-money:#676B4E;--t-money:#E9EADB;--a-mkt:#8E5F26;--t-mkt:#F4E8D4;--a-creative:#8A4558;--t-creative:#F3E3E7;--a-studio:#3F6B66;--t-studio:#E0EBE9;--a-digital:#5B4A72;--t-digital:#E9E4EF;--a-team:#76695A;--t-team:#ECE7DF}
 [data-a=today]{--a:var(--a-today);--at:var(--t-today)}[data-a=company]{--a:var(--a-company);--at:var(--t-company)}[data-a=clients]{--a:var(--a-clients);--at:var(--t-clients)}[data-a=ops]{--a:var(--a-ops);--at:var(--t-ops)}[data-a=money]{--a:var(--a-money);--at:var(--t-money)}[data-a=mkt]{--a:var(--a-mkt);--at:var(--t-mkt)}[data-a=creative]{--a:var(--a-creative);--at:var(--t-creative)}[data-a=studio]{--a:var(--a-studio);--at:var(--t-studio)}[data-a=digital]{--a:var(--a-digital);--at:var(--t-digital)}[data-a=team]{--a:var(--a-team);--at:var(--t-team)}
 .shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
 .body{min-width:0;display:flex;flex-direction:column}.body main{flex:1}
@@ -319,6 +319,34 @@ footer .wm{width:150px;height:86px;background:var(--ink);-webkit-mask:url(wordma
  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.menu{transition:none}}
+
+/* ---------- Task Cards ---------- */
+.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.bcol{background:var(--tint);border-radius:10px;padding:10px;min-height:260px;border-top:4px solid var(--c);transition:box-shadow .15s,background-color .15s}
+.bcol[data-c=open]{--c:#B9A88F}.bcol[data-c=doing]{--c:var(--a-ops)}.bcol[data-c=stuck]{--c:var(--rose)}.bcol[data-c=done]{--c:var(--sage)}
+.bcol.over{box-shadow:inset 0 0 0 2px var(--c);background:#F3EDE2}
+.bcol>h3{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin:2px 4px 10px}
+.bcol>h3 span{font:500 13px Jost,system-ui,sans-serif;color:var(--soft)}
+.bcol .hint{font-size:13px;color:var(--soft);margin:-6px 4px 10px}
+.tk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.tk.dragging{opacity:.45}
+.tk-t{font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.tk .meta{font-size:13px;margin-top:3px}
+.tk .late{color:var(--rose);font-weight:500}
+.tk-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.pz{display:inline-flex;align-items:center;gap:6px;background:var(--brown);color:var(--cream);border-radius:99px;padding:3px 11px 3px 4px;font:500 13px Jost,system-ui,sans-serif;white-space:nowrap}
+.pz::before{content:"";width:16px;height:16px;border-radius:50%;background:rgba(249,243,231,.25);box-shadow:inset 0 0 0 1.5px var(--cream)}
+.pz.free{background:transparent;color:var(--soft);border:1px dashed var(--sand);padding:2px 10px;font-style:italic}.pz.free::before{display:none}
+.tk-f .grab{min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid var(--a-ops);background:var(--a-ops);color:#fff;cursor:pointer;font:500 13px Jost,system-ui,sans-serif}
+.tk-f .ed{min-height:32px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
+.tk-f select{flex:1 1 100%;min-height:34px;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:2px 8px;font-size:13px;color:var(--ink)}
+.tk-log{font-size:12px;color:var(--soft);margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-style:italic}
+.bd-add{display:flex;gap:6px;margin:0 0 10px}.bd-add input{flex:1;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px;font-size:15px}
+.bd-add button{min-height:40px;padding:6px 14px}
+.bd-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.bd-top .chips{margin:0}
+@media (max-width:1100px){.bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bd{grid-template-columns:minmax(0,1fr)}.bcol{min-height:0}.tk{cursor:default}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
@@ -365,7 +393,7 @@ const METHODS=['Zelle','Venmo','Cash','Card','Ramp'];
 const PREP=[['template','Print template designed'],['be','Event set up in Booth.Events'],['attract','Attract screen ready'],['drapes','Drapes sewn and pressed'],['stand','Contact paper / stand packed'],['dolly','Dolly wagon packed'],['confirm','Final details confirmed with client'],['staff','Attendant assigned']];
 // The side menu. Each page: [hash, label, view]. A view of null means the page is planned and shows "coming soon" with the build step.
 const MENU=[
- {a:'today',name:'Home',pages:[['today','Dashboard','today'],['calendar','Calendar','calendar'],['approvals','Approvals',null,4],['board','Team Board',null,2],['reminders','Reminders',null,6]]},
+ {a:'today',name:'Home',pages:[['today','Dashboard','today'],['calendar','Calendar','calendar'],['approvals','Approvals',null,4],['board','Task Cards','board'],['reminders','Reminders',null,6]]},
  {a:'company',name:'Company',pages:[['blueprint','Blueprint',null,6],['plan','2027 Plan',null,6],['scorecard','Scorecard',null,6],['decisions','Decisions',null,6],['legal','Legal',null,6],['contracts','Contracts',null,6]]},
  {sect:'Departments'},
  {a:'clients',name:'Sales',pages:[['pipeline','Leads & Pipeline','pipeline'],['packages','Packages & Pricing',null,4],['quotes','Quotes & Proposals',null,6],['accounts','Client Accounts',null,3]]},
@@ -382,6 +410,13 @@ PAGES['social-facebook']={...PAGES['social-instagram'],h:'social-facebook'};
 const STAFF_PAGES=['today','calendar','team'];
 const OLD_HASH={social:'social-instagram','social-insights':'social-instagram',marketing:'social-plan'};
 let openGrp=null;
+// Task Cards: a shared task list as cards. Your name goes on a card when you take it.
+const TK_COLS=[['open','Up for grabs','Anyone can take these'],['doing','In progress','Name on the card = who is on it'],['stuck','Needs attention','Stuck, waiting, or needs a decision'],['done','Done','Finished']];
+const TK_NAME=Object.fromEntries(TK_COLS.map(c=>[c[0],c[1]]));
+const PEOPLE=['Rim','Nafisa','Khadeeja'];
+const tkSt=t=>t.done?'done':TK_NAME[t.status]&&t.status!=='done'?t.status:(t.who&&t.who!=='Everyone'?'doing':'open');
+const tkMine=t=>t.who===who;
+let bdView='all',dragId=null,renderLater=false;
 const PILLARS=['Strip reveal','Guest reactions','Event recap','Behind the scenes','Strip trends','Promo / offer','Educational','Client testimonial'];
 const stKey=x=>{x=String(x||'').toLowerCase();if(STAGES.map(y=>y.toLowerCase()).includes(x))return x;if(/paid|posted|delivered|done|complete|ready/.test(x))return 'wrapped';if(/overdue|late|failed|unpaid|paused/.test(x))return 'alert';if(/sent|running|printing|scheduled|editing|filming|designing|partial|deposit/.test(x))return 'confirming';if(/draft|idea|planned/.test(x))return 'new';return 'new'};
 const pill=x=>x?`<span class="pill" data-s="${stKey(x)}">${e(x)}</span>`:'';
@@ -418,6 +453,7 @@ const route=()=>{let h=location.hash.slice(1);h=OLD_HASH[h]||h;if(!PAGES[h])h='t
 function badge(h){
  if(who==='Booth staff')return 0;
  if(h==='pipeline')return D.clients.filter(c=>c.stage==='New').length;
+ if(h==='board')return D.tasks.filter(t=>['open','stuck'].includes(tkSt(t))).length;
  if(h==='money')return D.clients.filter(c=>c.stage==='Booked'&&owed(c)>0&&days(c.date)!==null&&days(c.date)<=14).length;
  if(h==='checkins'){const lat=[...new Set(D.checkins.map(c=>c.date).filter(Boolean))].sort().pop();return D.checkins.filter(c=>c.date===lat).flatMap(c=>ciOpen(c)).filter(n=>n.who===who||n.who==='Everyone').length}
  return 0}
@@ -432,11 +468,11 @@ function nav(){
  const tb=$('#topbar');tb.dataset.a=cur.a;$('#crumb').innerHTML=`<i></i><b>${e(cur.g)}</b> › <span>${e(cur.l)}</span>`;
  $('#topNew').hidden=staff||r==='today'||r==='pipeline';
  document.title=cur.l+' · Mems Hub';
- const T=[['today','&#8962;','Home'],['pipeline','&#9638;','Pipeline'],['+'],['calendar','&#9783;','Calendar'],['menu','&#9776;','Menu']].filter(t=>!staff||t[0]!=='pipeline'&&t[0]!=='+');
+ const T=(staff?[['today','&#8962;','Home'],['calendar','&#9783;','Calendar'],['menu','&#9776;','Menu']]:[['today','&#8962;','Home'],['board','&#9638;','Tasks'],['+'],['pipeline','&#9783;','Pipeline'],['menu','&#9776;','Menu']]);
  $('#tabbar').innerHTML=T.map(t=>t[0]==='+'?'<button type="button" class="plus" data-new aria-label="New inquiry">+</button>':t[0]==='menu'?`<button type="button" data-menu aria-label="Open menu">${t[1]}<span>${t[2]}</span></button>`:`<a href="#${t[0]}"${t[0]===r?' aria-current="page"':''}>${t[1]}<span>${t[2]}</span></a>`).join('');
 }
 const setMenu=on=>{document.body.classList.toggle('open',on);$('#burger').setAttribute('aria-expanded',on);if(on){const a=$('#nav [aria-current]')||$('#nav a');a&&a.focus()}};
-function render(){const r=route(),p=PAGES[r];if(openGrp!==null&&render.last!==r)openGrp=p.a;render.last=r;nav();$('#view').innerHTML=p.v?V[p.v]():soonPage(p);if(p.v==='calendar')bindCal();if(p.v==='social')drawChart()}
+function render(){if(dragId){renderLater=true;return}const ae=document.activeElement,keep=ae&&ae.id&&$('#view').contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=='checkbox'?[ae.id,ae.value,ae.selectionStart]:null;const r=route(),p=PAGES[r];if(openGrp!==null&&render.last!==r)openGrp=p.a;render.last=r;nav();$('#view').innerHTML=p.v?V[p.v]():soonPage(p);if(p.v==='calendar')bindCal();if(p.v==='social')drawChart();if(keep&&keep[0]!=='q'){const el=document.getElementById(keep[0]);if(el){el.value=keep[1];el.focus();try{el.setSelectionRange(keep[2],keep[2])}catch(_){}}}}
 function soonPage(p){return `<div class="soonpg" data-a="${p.a}"><div class="eyebrow">${e(p.g)} · Coming soon</div><h2>${e(p.l)}</h2><p>This page is planned and comes in build step ${p.st} of 6. You can see how it will look in the menu mockup.</p><p>Nothing to do here yet.</p></div>`}
 
 const evTags=c=>`<div class="tags">${c.booth&&c.booth!=='Undecided'?`<span class="tag b-${e(bk(c.booth))}">${e(c.booth)}</span>`:'<span class="tag warn">Booth undecided</span>'}${c.pkg?`<span class="tag">${e(c.pkg)}</span>`:''}${who!=='Booth staff'&&c.stage==='Booked'?(owed(c)>0?`<span class="tag warn">${money(owed(c))} due</span>`:(+c.total?'<span class="tag good">Paid in full</span>':'<span class="tag warn">No price set</span>')):''}${prepLeft(c)?`<span class="tag">${prepLeft(c)} prep left</span>`:''}</div>`;
@@ -444,6 +480,19 @@ const prepLeft=c=>c.stage==='Booked'?PREP.filter(([k])=>!(c.prep||{})[k]).length
 const strip=c=>{const d=pd(c.date);return `<div class="strip" data-open="${e(c.id)}" tabindex="0"><div class="day"><span>${d?MON[d.getMonth()]:'—'}</span><b>${d?d.getDate():'?'}</b><span>${d?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:''}</span></div><div><div class="nm">${e(c.name)}</div><div class="meta">${e([c.type,c.time,c.venue].filter(Boolean).join(' · '))}${days(c.date)!==null?` · in ${days(c.date)} day${days(c.date)===1?'':'s'}`:''}</div>${evTags(c)}</div></div>`};
 
 const V={
+board(){
+ const all=D.tasks;
+ const shown=all.filter(t=>bdView==='all'||(bdView==='mine'?tkMine(t):tkSt(t)==='open'));
+ const card=t=>{const st=tkSt(t),lg=arr(t.log).slice(-1)[0],free=!t.who||t.who==='Everyone';
+  return `<article class="tk" draggable="true" data-tk="${e(t.id)}" style="--c:var(--bc-${st})"><div class="tk-t">${e(t.title)}</div>
+  ${t.due||t.area?`<div class="meta">${t.area?e(t.area):''}${t.area&&t.due?' · ':''}${t.due?`<span class="${st!=='done'&&days(t.due)<0?'late':''}">due ${e(fd(t.due))}</span>`:''}</div>`:''}
+  <div class="tk-f">${free?'<span class="pz free">Up for grabs</span>':`<span class="pz">${e(t.who)}</span>`}${st!=='done'&&!tkMine(t)?`<button type="button" class="grab" data-grab="${e(t.id)}">I've got it</button>`:''}<button type="button" class="ed" data-tked="${e(t.id)}" aria-label="Edit ${e(t.title)}">Edit</button>
+  <select data-tkmv="${e(t.id)}" aria-label="Move ${e(t.title)}">${TK_COLS.map(c=>`<option value="${c[0]}"${c[0]===st?' selected':''}>${c[1]}</option>`).join('')}</select></div>
+  ${lg?`<div class="tk-log">${e(lg.what)} · ${e(fd(lg.on))}</div>`:''}</article>`};
+ return `<div class="top"><div><h2>Task Cards</h2><p>Grab a card and your name goes on it, so everyone can see who's on what. Drag cards between columns, or use the menu on each card. Viewing as <b>${e(who)}</b>.</p></div></div>
+ <div class="bd-top"><div class="chips">${[['all','Everyone'],['mine','Mine'],['open','Up for grabs']].map(([k,l])=>`<button type="button" data-bdv="${k}" aria-pressed="${bdView===k}">${l}</button>`).join('')}</div></div>
+ <div class="bd">${TK_COLS.map(([k,l,h])=>{let cs=shown.filter(t=>tkSt(t)===k).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));const n=cs.length;if(k==='done')cs=cs.sort((a,b)=>(b.doneOn||'').localeCompare(a.doneOn||'')).slice(0,15);
+  return `<section class="bcol" data-c="${k}" data-drop="${k}" aria-label="${l}"><h3>${l}<span>${n}</span></h3><p class="hint">${h}</p>${k==='open'?'<div class="bd-add"><input id="bdNew" placeholder="Add a card…" aria-label="New card"><button type="button" class="btn" id="bdAdd">Add</button></div>':''}${cs.map(card).join('')||'<p class="empty" style="margin:4px">Nothing here.</p>'}</section>`}).join('')}</div>`},
 checkins(){
  const days_=[...new Set(D.checkins.map(c=>c.date).filter(Boolean))].sort().reverse();
  const day=ciDay&&days_.includes(ciDay)?ciDay:days_[0];
@@ -536,6 +585,7 @@ social(){
  return (an?`<nav class="subnav" aria-label="Analytics">${SUBS.slice(0,2).map(([k,l])=>`<a href="#social-${k}"${k===sub?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`:'')+(S[sub==='insights'?'instagram':sub]||S.instagram)()},
 
 team(){
+ const staff=who==='Booth staff';
 
  const open=D.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
  const done=D.tasks.filter(t=>t.done);
@@ -546,9 +596,10 @@ team(){
  <div class="panel"><h3>Khadeeja</h3><div class="meta">Mems Studio lead</div><ul><li>3D design and printing</li><li>Keychains for The Keepsake</li><li>Website, SEO, AI tools and automations</li></ul></div>
  <div class="panel"><h3>Booth staff</h3><div class="meta">Event day</div><ul><li>Arrive 60 minutes early, set up drapes and booth</li><li>Test print and test share before guests arrive</li><li>Keep paper and the printer stocked; tidy props</li><li>Pack down, photograph the setup, text the owner on the way out</li></ul></div>
  </div>
- <div class="grid2" style="margin-top:20px"><section class="panel"><h3>Open tasks</h3>${open.map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}
+ ${staff?'':`<div class="panel" style="margin-top:20px"><h3>Tasks moved to the Task Cards</h3><p style="margin:6px 0 0">${D.tasks.filter(t=>tkSt(t)!=='done').length} open cards. <a href="#board">Open the Task Cards</a> to grab one, move it or add a new one.</p></div>`}
+ ${!staff?'':`<div class="grid2" style="margin-top:20px"><section class="panel"><h3>Open tasks</h3>${open.map(taskRow).join('')||'<p class="empty">No open tasks.</p>'}
  <div class="addf"><input id="tt" placeholder="New task"><select id="tw" aria-label="Who">${['Rim','Nafisa','Khadeeja','Everyone','Booth staff'].map(x=>`<option${x===who?' selected':''}>${x}</option>`).join('')}</select><input id="td" type="date" aria-label="Due"><button class="btn" type="button" id="tadd">Add task</button></div></section>
- <aside class="panel"><h3>Done</h3>${done.slice(-10).reverse().map(taskRow).join('')||'<p class="empty">Nothing ticked off yet.</p>'}</aside></div>`}
+ <aside class="panel"><h3>Done</h3>${done.slice(-10).reverse().map(taskRow).join('')||'<p class="empty">Nothing ticked off yet.</p>'}</aside></div>`}`}
 };
 const KPI=[['followers','Followers'],['reach','Accounts reached'],['views','Views'],['interactions','Interactions'],['visits','Profile visits'],['clicks','Link clicks'],['dms','DMs / inquiries']];
 const igInq=()=>D.clients.filter(c=>/insta/i.test(c.source||'')||/instagram/i.test(c.notes||'')&&/heard via:? *instagram/i.test(c.notes||''));
@@ -700,6 +751,45 @@ document.addEventListener('change',ev=>{const t=ev.target;
 });
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){V.q=ev.target.value;clearTimeout(V.qt);V.qt=setTimeout(()=>{render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}});
 $('#frm').addEventListener('submit',ev=>{ev.preventDefault();if($('#frm')._mode!=='client')return;const c=readForm();$('#dlg').close();save('clients',c)});
+function tkSave(t,what,patch){const log=[...arr(t.log),{what,by:who,on:TODAY}].slice(-20);save('tasks',{...t,...patch,log})}
+function tkMove(id,st){const t=D.tasks.find(x=>x.id===id);if(!t||tkSt(t)===st)return;
+ const p={status:st,done:st==='done',doneOn:st==='done'?TODAY:''};
+ if(st==='open')p.who='';
+ if(st==='doing'&&(!t.who||t.who==='Everyone'))p.who=who;
+ tkSave(t,`${who} moved it to ${TK_NAME[st]}`,p)}
+function tkGrab(id){const t=D.tasks.find(x=>x.id===id);if(!t)return;
+ const taken=t.who&&t.who!=='Everyone'&&t.who!==who&&tkSt(t)!=='open';
+ if(taken&&!confirm(`${t.who} is on this. Take it over?`))return;
+ const st=tkSt(t)==='open'?'doing':tkSt(t);
+ tkSave(t,taken?`${who} took it over from ${t.who}`:`${who} grabbed it`,{who,status:st,done:false,doneOn:''})}
+function openTask(id){const t={...D.tasks.find(x=>x.id===id)};if(!t.id)return;
+ $('#frm').innerHTML=`<div class="dh"><h3>Edit card</h3><button class="btn ghost" type="button" data-close>Close</button></div>
+ <div class="fg"><label class="w">Card<input name="title" value="${e(t.title||'')}"></label>
+ <label>Who's on it<select name="who">${[['','Up for grabs'],...PEOPLE.map(p=>[p,p]),['Everyone','Everyone'],['Booth staff','Booth staff']].map(([v,l])=>`<option value="${v}"${(t.who||'')===v?' selected':''}>${l}</option>`).join('')}</select></label>
+ <label>Column<select name="status">${TK_COLS.map(c=>`<option value="${c[0]}"${c[0]===tkSt(t)?' selected':''}>${c[1]}</option>`).join('')}</select></label>
+ <label>Due<input name="due" type="date" value="${e(t.due||'')}"></label><label>Area or event<input name="area" value="${e(t.area||'')}" placeholder="e.g. Saturday wedding setup"></label>
+ <label class="w">Notes<textarea name="note" rows="3">${e(t.note||'')}</textarea></label></div>
+ ${arr(t.log).length?`<h3 style="margin-top:14px;font-size:17px">History</h3>${arr(t.log).slice().reverse().map(l=>`<div class="meta">${e(fd(l.on))} · ${e(l.what)}</div>`).join('')}`:''}
+ <div class="dfoot"><span><button class="btn ghost" type="button" id="tkDel" style="color:var(--rose)">Delete</button></span><button class="btn" type="button" id="tkSave">Save</button></div>`;
+ $('#frm')._tk=t;$('#frm')._mode='task';$('#dlg').showModal()}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.bdv){bdView=t.dataset.bdv;render();return}
+ if(t.dataset.grab){tkGrab(t.dataset.grab);return}
+ if(t.dataset.tked){openTask(t.dataset.tked);return}
+ if(t.id==='bdAdd'){const i=$('#bdNew'),v=i.value.trim();if(!v){toast('Write the card first');i.focus();return}i.value='';save('tasks',{id:uid('t'),title:v,who:'',status:'open',done:false,log:[{what:`${who} added it`,by:who,on:TODAY}]});return}
+ if(t.id==='tkSave'){const o=formObj(),x=$('#frm')._tk;if(!o.title){toast('The card needs a name');return}
+  if(o.status==='open')o.who='';else if(o.status==='doing'&&!o.who)o.who=who;
+  const ch=[];if(o.who!==(x.who||''))ch.push(o.who?`put ${o.who} on it`:'made it up for grabs');if(o.status!==tkSt(x))ch.push('moved it to '+TK_NAME[o.status]);if(!ch.length)ch.push('edited it');
+  $('#dlg').close();tkSave(x,`${who} ${ch.join(' and ')}`,{...o,done:o.status==='done',doneOn:o.status==='done'?(x.doneOn||TODAY):''});return}
+ if(t.id==='tkDel'){const x=$('#frm')._tk;if(confirm(`Delete "${x.title}"?`)){$('#dlg').close();del('tasks',x.id)}return}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='bdNew'){ev.preventDefault();$('#bdAdd').click()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.tkmv)tkMove(t.dataset.tkmv,t.value)});
+document.addEventListener('dragstart',ev=>{const c=ev.target.closest&&ev.target.closest('.tk');if(!c)return;dragId=c.dataset.tk;c.classList.add('dragging');ev.dataTransfer.effectAllowed='move';try{ev.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+document.addEventListener('dragover',ev=>{const col=ev.target.closest&&ev.target.closest('[data-drop]');if(!col||!dragId)return;ev.preventDefault();document.querySelectorAll('.bcol.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
+document.addEventListener('dragleave',ev=>{const col=ev.target.closest&&ev.target.closest('[data-drop]');if(col&&!col.contains(ev.relatedTarget))col.classList.remove('over')});
+document.addEventListener('drop',ev=>{const col=ev.target.closest&&ev.target.closest('[data-drop]');if(!col||!dragId)return;ev.preventDefault();const id=dragId;dragId=null;tkMove(id,col.dataset.drop);render()});
+document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.bcol.over,.tk.dragging').forEach(x=>x.classList.remove('over','dragging'));if(renderLater){renderLater=false;render()}});
 window.addEventListener('hashchange',()=>{setMenu(false);render();window.scrollTo(0,0)});
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-grp]');if(g){openGrp=openGrp===g.dataset.grp&&g.getAttribute('aria-expanded')==='true'?'':g.dataset.grp;nav();const b=$(`[data-grp="${g.dataset.grp}"]`);b&&b.focus();return}
  if(ev.target.closest('[data-menu]')||ev.target.closest('#burger')){setMenu(!document.body.classList.contains('open'));return}
