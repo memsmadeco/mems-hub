@@ -18,9 +18,10 @@
 @font-face{font-family:Sprat;src:url(fonts/Sprat-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Necto Mono";src:url(fonts/NectoMono-Regular.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Brand guide palette: Burgundy #431215, Chestnut #5D2A15, Sage #838667, Stone #CEC8B2, Linen #EAE4D8, Cream #F9F3E7 */
-:root{color-scheme:light;--bg:light-dark(#F9F3E7,#1c0c0c);--card:light-dark(#FFFCF6,#261212);--ink:light-dark(#431215,#F9F3E7);--soft:light-dark(#6B5048,#CEC8B2);--line:light-dark(#EAE4D8,#3d2422);--brown:#431215;--band:light-dark(#431215,#2b0c0d);--cara:light-dark(#5D2A15,#c9a48c);--sand:light-dark(#CEC8B2,#838667);--rose:light-dark(#A8323A,#e88d8d);--ok:light-dark(#5E6146,#b4b796);--tint:light-dark(#EAE4D8,#2e1918);--sage:#838667;--cream:#F9F3E7}
+:root{color-scheme:light !important;--bg:#F9F3E7;--card:#FFFCF6;--ink:#431215;--soft:#6B5048;--line:#EAE4D8;--brown:#431215;--band:#431215;--cara:#5D2A15;--sand:#CEC8B2;--rose:#A8323A;--ok:#5E6146;--tint:#EAE4D8;--sage:#838667;--cream:#F9F3E7}
 /* Always light: the Hub keeps its cream brand look even when the device or Claude is in dark mode */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light !important}
+html,body{background:#F9F3E7}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -76,15 +77,15 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 /* Status pills, Notion-style: each stage has its own highlight */
 .pill{display:inline-flex;align-items:center;gap:6px;font:13px/1.2 Jost,system-ui,sans-serif;padding:3px 10px 3px 8px;border-radius:6px;white-space:nowrap;background:var(--pb,var(--tint));color:var(--pt,var(--ink));border:1px solid var(--pbd,transparent)}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pd,currentColor);flex:none}
-[data-s]{--pb:light-dark(#EAE4D8,#33221f);--pt:light-dark(#5D2A15,#e6d6c8);--pd:#5D2A15;--acc:#CEC8B2}
-[data-s=new]{--pb:light-dark(#EAE4D8,#3a2a25);--pt:light-dark(#5D2A15,#ead9cb);--pd:light-dark(#5D2A15,#d9b8a0);--acc:#5D2A15}
-[data-s=replied]{--pb:light-dark(#E6E7DA,#2c2e22);--pt:light-dark(#4F5238,#d4d6bd);--pd:#838667;--acc:#838667}
-[data-s=quoted]{--pb:light-dark(#F1E2D7,#3b2419);--pt:light-dark(#7A3A22,#efc9b3);--pd:#B0643F;--acc:#B0643F}
-[data-s=confirming]{--pb:light-dark(#F3E7CD,#3a2f17);--pt:light-dark(#6A4A14,#eed9a8);--pd:#B58A3A;--acc:#B58A3A}
-[data-s=booked]{--pb:#431215;--pt:#F9F3E7;--pd:#F9F3E7;--pbd:light-dark(#431215,#7a3a3c);--acc:#431215}
+[data-s]{--pb:#EAE4D8;--pt:#5D2A15;--pd:#5D2A15;--acc:#CEC8B2}
+[data-s=new]{--pb:#EAE4D8;--pt:#5D2A15;--pd:#5D2A15;--acc:#5D2A15}
+[data-s=replied]{--pb:#E6E7DA;--pt:#4F5238;--pd:#838667;--acc:#838667}
+[data-s=quoted]{--pb:#F1E2D7;--pt:#7A3A22;--pd:#B0643F;--acc:#B0643F}
+[data-s=confirming]{--pb:#F3E7CD;--pt:#6A4A14;--pd:#B58A3A;--acc:#B58A3A}
+[data-s=booked]{--pb:#431215;--pt:#F9F3E7;--pd:#F9F3E7;--pbd:#431215;--acc:#431215}
 [data-s=wrapped]{--pb:#838667;--pt:#F9F3E7;--pd:#F9F3E7;--acc:#838667}
-[data-s=lost]{--pb:transparent;--pt:light-dark(#8B7B74,#a99890);--pd:light-dark(#CEC8B2,#6b5a54);--pbd:light-dark(#CEC8B2,#4a3632);--acc:#CEC8B2}
-[data-s=alert]{--pb:light-dark(#F6E1E0,#3d1c1d);--pt:light-dark(#A8323A,#f0a5a5);--pd:#A8323A;--acc:#A8323A}
+[data-s=lost]{--pb:transparent;--pt:#8B7B74;--pd:#CEC8B2;--pbd:#CEC8B2;--acc:#CEC8B2}
+[data-s=alert]{--pb:#F6E1E0;--pt:#A8323A;--pd:#A8323A;--acc:#A8323A}
 .col[data-s]{border-top:3px solid var(--acc)}
 .col h3 span.pill{font-size:14px;color:var(--pt)}
 .col[data-s] .card{border-left:3px solid var(--acc)}
