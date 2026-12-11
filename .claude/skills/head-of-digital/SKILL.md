@@ -31,11 +31,12 @@ See `references/estate.md` for every account, what it's for and who can get in.
 ## Setup progress (update as it moves)
 - [x] GitHub repo created, code pushed
 - [x] D1 `mems-hub` created and table made
-- [ ] Zero Trust team `memsmadeco`, Free plan
-- [ ] Worker from GitHub (build `npm run build`, deploy `npx wrangler deploy`), D1 id in wrangler.jsonc
-- [ ] Binding and variables set
-- [ ] Access application covering `mems-hub.memsmadeco.workers.dev` and (preview addresses are turned off)
-- [ ] `ACCESS_AUD` set, redeployed, login tested on all three phones
+- [x] Zero Trust Free plan; team `memsmadeco` (memsmadeco.cloudflareaccess.com)
+- [x] Worker `mems-hub` deployed from GitHub (build `npm run build`, deploy `npx wrangler deploy`), D1 and assets bound
+- [x] Worker Access: All traffic; policy "Email domain memsmadeco.com"; login method One-time PIN only, instant authentication on
+- [x] Variables: `ALLOWED_EMAILS=contact@memsmadeco.com`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`
+- [x] Login tested; phone app installed
+- [ ] Optional: tighten the Access policy from the whole domain to `contact@memsmadeco.com` only
 - [ ] Switch day (below)
 - [ ] Domain moved to the Mems Cloudflare account, then `hub.memsmadeco.com`
 
