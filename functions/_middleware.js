@@ -34,6 +34,16 @@ export async function onRequest(ctx) {
     (request.headers.get('cookie') || '').match(/CF_Authorization=([^;]+)/)?.[1];
   let payload = null;
   try { payload = token && await verify(token, env); } catch (_) {}
+  // Claude agents sign in with a Cloudflare Access service token (no email, a common_name instead).
+  // They may read and save drafts, never delete. Their saves are logged as "agent:<token id>".
+  const agentId = !payload?.email && payload?.common_name ? String(payload.common_name) : '';
+  const agents = (env.ALLOWED_SERVICE_TOKENS || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (agentId) {
+    if (!agents.includes(agentId)) return deny('This agent is not allowed into the Mems Hub.');
+    if (request.method === 'DELETE') return deny('Agents may not delete Hub records.');
+    ctx.data.email = 'agent:' + agentId;
+    return ctx.next();
+  }
   const email = (payload?.email || '').toLowerCase();
   const allowed = (env.ALLOWED_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
   if (!email || !allowed.includes(email)) return deny('This is a private page for the Mems Made Co owners.');
