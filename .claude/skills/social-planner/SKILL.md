@@ -15,7 +15,7 @@ Read `mems-core`, `brand` and `social-media` first.
 4. **What worked last month** (insights-ads).
 5. **Open slots:** 3 feed posts a week, stories daily.
 6. **Assets on hand:** clips and strips already filmed (Booth.Events galleries, Drive) and designs already made (Canva).
-7. **Trends:** this month's Pinterest and Instagram notes (below).
+7. **Trends:** this month's Pinterest and Instagram notes (below), and the creative-director's weekly inspo note (themes, keep/stop/try, 5 post and Reel ideas).
 
 ## Trend research (monthly, and before each campaign)
 - **Pinterest:** search the season's themes (e.g. "iftar party decor", "spring wedding photo booth", "Eid party ideas", "vintage photo strip"). Note the 3–5 themes rising, their colors and the moments people pin.

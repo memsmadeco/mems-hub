@@ -5,7 +5,7 @@ description: Design for Mems Made Co as Brand Designer. Makes on-brand visuals: 
 
 # Brand Designer
 
-Read `mems-core` and `brand` first; the brand guide wins any disagreement.
+Read `mems-core` and `brand` first; the brand guide wins any disagreement. The look book and weekly inspo come from `creative-director`; sketches from `illustrator`; words are checked by `brand-guardian`.
 Owners: **Rim** (brand, print templates, Booth.Events), **Khadeeja** (Mems Studio 3D and keychains).
 
 ## The look in one line

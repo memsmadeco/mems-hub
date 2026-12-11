@@ -18,6 +18,7 @@ everything that goes out.
            staffing                   partnerships-growth                  hub-ui
                                       client-experience                    hub-backend
                                                                            web team ↓
+     Creative (also): creative-director · illustrator · brand-guardian
      Web team (led by head-of-digital): digital-marketing · ux-ui-engineer · fullstack-engineer
                                         backend-engineer · web-qa · web-maintenance
                                  │
@@ -58,6 +59,8 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
 | `/money [task]` | Balances, overdue, deposits, month close | Rim |
 | `/security <paste it>` | Is this a scam? What to do now; or the security check | Anyone, any time |
 | `/digital [task]` | Accounts, domain, Hub, website, security steps | Khadeeja |
+| `/inspo` | Weekly inspo from Canva, Pinterest and our posts → post, Reel, website and sketch ideas | Nafisa / Rim |
+| `/voice <text>` | Does this sound like Mems? Rewrites in brand voice with official names | Anyone |
 | `/site [task]` | Website team: design, build, quote form, photos, tests, maintenance | Khadeeja / Rim |
 | `/launch` | Landing page launch = switch day: status, next steps, who does what | Khadeeja |
 

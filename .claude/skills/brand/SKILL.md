@@ -43,6 +43,8 @@ Source of truth: **"Brand Guide.jpg" in the Mems Google Drive** (brand moodboard
 | **Review ask** | Thank you for having Mems at your event! If you loved your strips, a quick Google review would mean the world to us 🤎 |
 
 ## Colors
+Product colors (the draping and backdrop colors we offer, such as navy) may appear inside drawings or photos of that product. Everything around them stays in this palette.
+
 
 | Name | Hex | Use |
 |---|---|---|

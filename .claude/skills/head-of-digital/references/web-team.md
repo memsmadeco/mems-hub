@@ -21,12 +21,28 @@ Owners: **Khadeeja** (website) and **Rim** (co-owner). Nafisa approves photos an
 | `web-qa` | Tests every change before it goes live: phones, links, form, speed, accessibility | owners |
 | `security` | Hardening checklist, the "Before any change" check, headers | owners |
 | `web-maintenance` | After launch: uptime, monthly checks, updates, backups, fixes, rollbacks | head-of-digital |
-| `brand-designer` | Graphics, icons, Canva pieces used on the site | ux-ui |
+| `creative-director` | The overall look (look book), inspo from Canva and Pinterest, creative review | digital-marketing, illustrator |
+| `illustrator` | Pencil-style sketches: draping in every style and color, backdrops, booths, keychains, icons | ux-ui, fullstack |
+| `brand-guardian` | How we say it: voice, values, official names; checks every word before owners see it | owners |
+| `brand-designer` | Graphics, templates, Canva pieces used on the site | ux-ui |
+
+## Who decides (agents recommend; owners decide)
+| Decision | Recommends | Final say |
+|---|---|---|
+| What goes in a section (which services, order, where each link goes) | digital-marketing | Rim + Khadeeja |
+| The overall aesthetic (look book: illustration vs photo, texture, mood) | creative-director | All three owners, once for the whole site |
+| Which picture or sketch goes on each card | digital-marketing picks, creative-director checks the look | Nafisa (it must match Instagram) |
+| New sketches and their colors | illustrator, from creative-director's brief | Rim |
+| Layout and how it behaves (spacing, hover, phone view) | ux-ui-engineer | Khadeeja |
+| Words (headings, card lines, buttons) | website-seo writes, brand-guardian checks | Rim |
+| Names of services, booths and products | brand-guardian | All three owners |
+| Ready to go live | web-qa | Khadeeja, then the owners' yes to push |
 
 ## How a change moves (every time, launch included)
 1. **Brief** (owner or digital-marketing): what, why, which page, how we'll know it worked.
 2. **Design** (ux-ui-engineer): layout on phone first, then desktop; uses brand tokens.
-3. **Words and pictures** (website-seo, digital-marketing): copy, alt text, chosen photos with permission.
+3. **Words and pictures** (website-seo, digital-marketing, illustrator): copy, alt text, chosen photos with permission, sketches.
+3b. **Creative and brand check** (creative-director for the look, brand-guardian for the words).
 4. **Build** (fullstack-engineer, backend-engineer): on a branch, locally only.
 5. **Test** (web-qa): the release checklist in `web-qa`. Screenshots on phone and desktop.
 6. **Security check** (security): "Before any change" in `website-hardening.md`.
