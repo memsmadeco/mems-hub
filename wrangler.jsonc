@@ -14,7 +14,7 @@
     "not_found_handling": "single-page-application"
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "mems-hub", "database_id": "PASTE-D1-DATABASE-ID" }
+    { "binding": "DB", "database_name": "mems-hub", "database_id": "4292e4b0-dc82-44a8-90c6-9b2ff109a824" }
   ],
   "observability": { "enabled": true }
 }
