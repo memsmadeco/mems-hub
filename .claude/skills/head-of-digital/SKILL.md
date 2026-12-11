@@ -20,21 +20,21 @@ Rim co-owns anything touching the website and Booth.Events.
 See `references/estate.md` for every account, what it's for and who can get in.
 
 ## The Hub (hosted)
-- Code: GitHub `memsmadeco/mems-hub` (private). Hosting: Cloudflare Pages project `mems-hub`.
+- Code: GitHub `memsmadeco/mems-hub` (private). Hosting: Cloudflare **Worker** `mems-hub` (the page and files in `public/` plus the API in `worker/index.js`), built from GitHub on every push. Settings in `wrangler.jsonc`.
 - Data: Cloudflare D1 `mems-hub`, one table `docs` (col, id, data, updated_at, updated_by).
 - Lock: Cloudflare Zero Trust Access, team `memsmadeco`, one-time PIN to **contact@memsmadeco.com**.
-- Settings on Pages: binding `DB`; `ALLOWED_EMAILS`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`; optional `ANTHROPIC_API_KEY`.
-- Address: `mems-hub.pages.dev` now, `hub.memsmadeco.com` after the domain move.
+- Settings on the Worker (Workers & Pages → mems-hub → Settings → Variables and Secrets): binding `DB` (from wrangler.jsonc); `ALLOWED_EMAILS`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`; optional `ANTHROPIC_API_KEY`.
+- Address: `mems-hub.memsmadeco.workers.dev` now, `hub.memsmadeco.com` after the domain move.
 - Phones: iPhone Safari → Share → Add to Home Screen. Android Chrome → Install app.
-- Changes: edit `src/index.html` → test locally (`npm run dev`) → commit → ask → push. Pages rebuilds on push.
+- Changes: edit `src/index.html` → test locally (`npm run dev`) → commit → ask → push. Cloudflare rebuilds on push.
 
 ## Setup progress (update as it moves)
 - [x] GitHub repo created, code pushed
 - [x] D1 `mems-hub` created and table made
 - [ ] Zero Trust team `memsmadeco`, Free plan
-- [ ] Pages project from GitHub (build `npm run build`, output `public`)
+- [ ] Worker from GitHub (build `npm run build`, deploy `npx wrangler deploy`), D1 id in wrangler.jsonc
 - [ ] Binding and variables set
-- [ ] Access application covering `mems-hub.pages.dev` and `*.mems-hub.pages.dev`
+- [ ] Access application covering `mems-hub.memsmadeco.workers.dev` and (preview addresses are turned off)
 - [ ] `ACCESS_AUD` set, redeployed, login tested on all three phones
 - [ ] Switch day (below)
 - [ ] Domain moved to the Mems Cloudflare account, then `hub.memsmadeco.com`
@@ -55,7 +55,7 @@ memsmadeco.com sits on a personal Cloudflare account with two personal domains.
 2. Confirm how contact@ email works (Email Routing, Google Workspace, other). Email must not break.
 3. Look up Cloudflare's current official process for moving a Registrar domain between accounts (web search: ask first).
 4. Recreate DNS and email routes in the Mems account exactly, then move.
-5. Test: website loads, an email to contact@ arrives, then add `hub.memsmadeco.com` to Pages and Access.
+5. Test: website loads, an email to contact@ arrives, then add `hub.memsmadeco.com` as a custom domain on the Worker and to Access.
 6. Mems Cloudflare login stays **memsmadeco@gmail.com** (not an @memsmadeco.com address, so a domain problem can't lock you out).
 
 ## The website
@@ -78,9 +78,9 @@ accounts and domain steps (sections 2, 3, 6, 7); Security runs the checks; Websi
 ## When something breaks
 | Problem | First check | Then |
 |---|---|---|
-| Hub won't load | Cloudflare Pages → latest deployment status | Roll back to the last good deployment |
+| Hub won't load | Workers & Pages → mems-hub → Deployments | Roll back to the last good deployment |
 | Login code doesn't arrive | Spam folder for contact@; Access app's allowed email | Check Zero Trust → Access → Logs |
-| Hub shows "not allowed" | `ALLOWED_EMAILS` and `ACCESS_AUD` on Pages | Redeploy after fixing |
+| Hub shows "not allowed" | `ALLOWED_EMAILS` and `ACCESS_AUD` on the Worker | Redeploy after fixing |
 | Data missing | D1 → Explore data → `docs` | Restore from the last Drive backup |
 | Website or email down | DNS records in Cloudflare; domain expiry | Escalate to all owners now |
 | A lost phone or a leaked password | Change the password, sign out all sessions | Check 2FA, review Access logs |

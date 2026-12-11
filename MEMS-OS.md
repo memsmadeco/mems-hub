@@ -78,10 +78,10 @@ shortcut or just ask in plain words ("what do I need to do today?", "reply to th
    Client ID and Secret into the owners' password manager. They are shown once.
 2. Access → the `mems-hub` application → add a policy: action **Service Auth**, include **Service Token
    `mems-agents`**.
-3. Pages → mems-hub → Settings → Variables: `ALLOWED_SERVICE_TOKENS` = the token's Client ID. Redeploy.
+3. Workers & Pages → mems-hub → Settings → Variables and Secrets: `ALLOWED_SERVICE_TOKENS` = the token's Client ID. Redeploy.
 4. Give the token to Claude without writing it in any file or chat: on a computer, environment variables
    `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`; in a Claude cloud session, the environment's saved
-   secrets (Head of Digital works out the exact steps at the time). Set `HUB_URL=https://mems-hub.pages.dev`.
+   secrets (Head of Digital works out the exact steps at the time). Set `HUB_URL=https://mems-hub.memsmadeco.workers.dev`.
 5. Test: `npm run hub -- cols` shows every collection's count.
 6. To cut agents off at any time: delete or revoke the service token. Owner logins keep working.
 

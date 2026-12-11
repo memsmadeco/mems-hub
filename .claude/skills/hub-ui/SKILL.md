@@ -86,13 +86,13 @@ Keep test scripts and screenshots in the scratchpad, not the repo.
 | Where | How | When |
 |---|---|---|
 | **Claude artifact** (live until switch day) | `publish_files` with `src/index.html` as `index.html`, `base_version` = live version (`get_artifact` first) | Owners use it today |
-| **GitHub → Cloudflare** | commit locally → ask → `git push origin main`; Pages rebuilds | The hosted Hub |
+| **GitHub → Cloudflare** | commit locally → ask → `git push origin main`; Cloudflare rebuilds | The hosted Hub |
 Say exactly which one you are asking for. Never bundle a publish and a push under one yes.
 Commit messages say what changed for the owners, e.g. "Pipeline: add venue to cards".
 
 ## Rollback
 - Artifact: republish the previous `src/index.html` from git (`git show <commit>:src/index.html`).
-- Cloudflare: Pages → Deployments → previous → "Rollback" (owner clicks), then `git revert` locally.
+- Cloudflare: Workers & Pages → mems-hub → Deployments → previous → "Rollback" (owner clicks), then `git revert` locally.
 
 ## Checklist before asking to ship
 - [ ] No console errors on any tab, owner and staff view

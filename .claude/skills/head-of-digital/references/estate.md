@@ -6,7 +6,7 @@ No passwords here, ever. Keep them in a password manager the three owners share.
 |---|---|---|---|---|
 | Google (Gmail, Drive) | memsmadeco@gmail.com | Business Google account; logins for Cloudflare and GitHub | To do (switch day) | Brand files in Drive |
 | Business email | contact@memsmadeco.com | Main client email; Hub login code | To do | Depends on memsmadeco.com; confirm how it's hosted |
-| Cloudflare (Mems) | memsmadeco@gmail.com | Pages, D1, Zero Trust; domain after the move | To do | New account |
+| Cloudflare (Mems) | memsmadeco@gmail.com | Hub Worker, D1, Zero Trust; domain after the move | To do | New account |
 | Cloudflare (personal) | an owner's personal email | Currently holds memsmadeco.com | — | Move the domain out, then Mems has nothing here |
 | GitHub | memsmadeco | Private repo mems-hub | To do | Claude has access to mems-hub only |
 | Domain | memsmadeco.com | Website, email, hub.memsmadeco.com | — | Cloudflare Registrar; check renewal |

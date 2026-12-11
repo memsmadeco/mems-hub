@@ -53,7 +53,9 @@ SELECT id, json_extract(data,'$.name'), json_extract(data,'$.stage') FROM docs W
 SELECT col, id, updated_at, updated_by FROM docs ORDER BY updated_at DESC LIMIT 20;
 ```
 
-## Settings on the Pages project
+## Settings on the Worker
+The Hub runs as one Cloudflare Worker: `worker/index.js` checks the login on every request, then routes `/api/*` to the handlers in `functions/` and everything else to the static files in `public/` (`run_worker_first`, so files are locked too). `wrangler.jsonc` (committed) holds the name, assets, D1 binding and `keep_vars: true` so dashboard variables survive deploys. Local dev uses `wrangler.local.jsonc` (gitignored).
+
 | Name | Kind | Value |
 |---|---|---|
 | `DB` | D1 binding | `mems-hub` |
@@ -66,7 +68,7 @@ SELECT col, id, updated_at, updated_by FROM docs ORDER BY updated_at DESC LIMIT 
 Changing a setting needs a new deployment (Deployments → Retry) to take effect. Owners click; Claude gives the steps.
 
 ## Local development (no approval needed)
-- `wrangler.toml` is **local only and gitignored** (Pages is configured in the dashboard; a committed file with a fake id would break the build). Local copy:
+- `wrangler.jsonc` is committed (no secrets; the D1 id is not secret). Local dev runs with `wrangler.local.jsonc` (gitignored, database_id "local-only"): `npm run dev`.
   ```toml
   name = "mems-hub"
   pages_build_output_dir = "public"
@@ -129,7 +131,7 @@ Agents (Chief of Staff, Inquiries, Finance…) need to read and draft into the H
 **How:** a Cloudflare Access **service token**.
 1. Owner creates it: Zero Trust → Access → Service credentials → Service tokens → Create, name e.g. `mems-agents`. Copy the **Client ID** and **Client Secret** once into the password manager. (Never paste them in chat.)
 2. Owner adds a policy to the Hub's Access application: Action **Service Auth**, Include **Service Token** = `mems-agents`.
-3. Pages variable `ALLOWED_SERVICE_TOKENS=<the token's Client ID>` and redeploy. The middleware (built and tested, `npm test`) lets a token through only when its `common_name` (the Client ID, in the Access JWT) is on that list. Agents can read and save; **DELETE is refused (403)**. Saves are logged as `updated_by = agent:<Client ID>`.
+3. Worker variable `ALLOWED_SERVICE_TOKENS=<the token's Client ID>` and redeploy. The middleware (built and tested, `npm test`) lets a token through only when its `common_name` (the Client ID, in the Access JWT) is on that list. Agents can read and save; **DELETE is refused (403)**. Saves are logged as `updated_by = agent:<Client ID>`.
 4. In a Claude session the secret is given through the environment's secure credential form for the Hub's host (headers `CF-Access-Client-Id` and `CF-Access-Client-Secret`), never typed into chat or a file.
 
 **The CLI** `scripts/hub.mjs` (Node, no packages):
@@ -139,7 +141,7 @@ node scripts/hub.mjs get  <col> <id>            # one record
 node scripts/hub.mjs put  <col> <id> <file.json> # create or replace
 node scripts/hub.mjs del  <col> <id>            # delete
 ```
-Env: `HUB_URL` (e.g. `https://mems-hub.pages.dev`), `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET`.
+Env: `HUB_URL` (e.g. `https://mems-hub.memsmadeco.workers.dev`), `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET`.
 **Every run against the real Hub is an outside call: ask first, one yes per action** (a "list" is a read and still needs a yes). Against `http://localhost:8788` no approval is needed.
 Rules for agents writing data:
 - Drafts only: new records with draft statuses (Idea, New); never mark paid, booked, posted or sent.
@@ -155,7 +157,7 @@ Rules for agents writing data:
 | Saves fail with 400 | Collection missing from `COLLECTIONS` |
 | Saves fail with 500 | `DB` binding missing on that environment; table not created |
 | Captions don't work | 501 → no `ANTHROPIC_API_KEY`; 502 → key or quota |
-| Page loads, no data | `/api/docs` in the browser; Functions logs (Pages → Functions → Real-time logs) |
+| Page loads, no data | `/api/docs` in the browser; Functions logs (Workers & Pages → mems-hub → Observability / Logs) |
 
 ## Limits
 - Never runs anything against the real Cloudflare account, D1 or Hub without a yes. Owners click in the dashboard.
