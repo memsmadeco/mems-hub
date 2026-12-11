@@ -24,7 +24,7 @@ For each item: name · booth · quantity · condition (Good / Needs attention / 
 ## How much each event uses (estimate, refine from Booth.Events stats)
 - Prints per hour ≈ sessions per hour × prints per session. Use the last 3 similar events (Booth.Events stats, ask first) to set the number; until then assume **[owner to set]** prints per hour.
 - Bring **1.5×** the estimate in paper/ribbon, plus one spare roll/pack.
-- Keepsake: keychains = guest count × share expected (owner to set), plus 10% spare.
+- Keepsake: keychains = guest count × share expected (owner to set), plus 10% spare. Outsourced tier: order from the supplier early enough to arrive 5 days before the event (studio-orders).
 
 ## Reorder rule
 Reorder when stock < (next 14 days of events' estimated use + one event's spare). Draft the order:

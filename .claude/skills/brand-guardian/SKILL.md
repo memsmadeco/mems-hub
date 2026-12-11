@@ -30,7 +30,8 @@ Full rules: `brand` (emoji 🤎 only, hashtags, "For the Mems" about one post in
 |---|---|---|
 | Company | Mems Made Co (Mems Made Co. on logos) | |
 | 3D and keychains line | Mems Studio | |
-| Booths | The Marquee · The Heirloom · ______ | **Open question:** the website calls the keychain "The Keepsake", but the brand playbook names a booth The Keepsake. Owners decide; then update `brand` |
+| Booths | The Marquee · The Heirloom · ______ | **Open question:** "The Keepsake" may become the name for any keepsake (not only keychains) rather than a booth. Owners are checking; then update `brand` and `mems-core` |
+| Keepsake tiers | ______ (Classic: outsourced) · ______ (Studio-made: 3D printed) | Names to propose with the owners |
 | Services | Custom draping · Custom templates · ______ | |
 | Draping styles | Swags · Pleats · Tiebacks | |
 | Draping colors | ______ | Same color names on the site, in quotes and on Instagram |

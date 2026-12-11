@@ -33,7 +33,11 @@ The foundation for all Mems work. Read this before any other Mems skill.
 - **Booths:**
   - **The Marquee**: enclosed, DSLR, prints.
   - **The Heirloom**: vintage wood.
-  - **The Keepsake**: comes with keychains from Mems Studio.
+  - **The Keepsake**: comes with keepsakes (keychains today) for guests. **The name is still being decided:** it may become the name for any keepsake rather than a booth. Owners will confirm.
+- **Keepsake / keychain bar, two tiers:**
+  - **Classic (affordable):** keychains made by an outside supplier. Lower price, longer lead time, less custom.
+  - **Studio-made (premium):** everything 3D printed in Mems Studio. Fully custom, made in-house.
+  Prices for both: owners to confirm.
 
   "Undecided" is used while a client is still choosing.
 - **Packages:** Prints · Digital only · Prints + digital · Keepsake Collection.

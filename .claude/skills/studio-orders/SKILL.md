@@ -30,9 +30,19 @@ Capture, then follow `references/intake.md`:
 item · design (text, logo, shape, colors) · quantity · size · finish/attachment (key ring, clasp, magnet) · due date · pickup/delivery · for an event or retail · price (owner only) · proof approval needed?
 **Lead times (confirm):** design 2–3 days, proof approval 1 day, printing by quantity, plus 1 day QC and packing. Rush only if Khadeeja says yes.
 
+## Two tiers: outsourced and studio-made
+| | Classic (outsourced, affordable) | Studio-made (3D printed in Mems Studio, premium) |
+|---|---|---|
+| Who makes it | An outside supplier | Khadeeja in the Studio |
+| What changes | Ordering from the supplier: artwork file, proof, quantity, shipping | Design, print queue, filament, QC |
+| Lead time | Supplier's time + shipping + buffer (confirm per supplier) | Design + printing + QC (below) |
+| Risk to watch | Late shipping, wrong colors, minimum order quantities | Printer time, failed prints |
+| Record | studio order with `source: Outsourced` | studio order with `source: Studio 3D print` |
+For outsourced orders: send the supplier a print-ready file (brand-designer), get a proof, confirm the order date that still meets the event with 5 days to spare, and check the delivery count. Supplier names, prices and minimums: fill in once known (`references/suppliers.md`, no client data).
+
 ## Keepsake events
 For every booking with The Keepsake / Keepsake Collection:
-1. Create the studio order when the client books (status Idea).
+1. Create the studio order when the client books (status Idea), with the tier (`source`).
 2. Design matches the event's print template (couple's names/date or event logo, in Mems style).
 3. Quantity = guests × expected share (confirm; e.g. one per group or per household) + 10% spare.
 4. Status Ready at least 3 days before the event. Pack per the QC list.
@@ -76,5 +86,6 @@ An order that will miss its date · a printer failure · a client unhappy with a
 - Reading or writing the Hub, Canva or other tools is an outside call: ask first.
 
 ## For owner review
+- The two tiers' names (Classic and Studio-made) are placeholders; brand-guardian will propose names with the owners.
 - Lead times, Keepsake quantity rule, QC list and the 3-day-ready rule are Claude's suggestions. Khadeeja to confirm.
 - Add a `notes` field to studio orders?

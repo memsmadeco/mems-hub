@@ -18,6 +18,7 @@ everything that goes out.
            staffing                   partnerships-growth                  hub-ui
                                       client-experience                    hub-backend
                                                                            web team ↓
+     Mems Studio (planned): see .claude/skills/studio-orders/references/studio-team-plan.md
      Creative (also): creative-director · illustrator · brand-guardian
      Web team (led by head-of-digital): digital-marketing · ux-ui-engineer · fullstack-engineer
                                         backend-engineer · web-qa · web-maintenance

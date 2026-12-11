@@ -111,6 +111,7 @@ Mems Studio orders, moving through Idea → Designing → Printing → Ready →
 | status | Idea · Designing · Printing · Ready · Delivered |
 | due | Due date |
 | price | Price |
+| source | Studio 3D print · Outsourced (optional; which keepsake tier) |
 
 There's no notes field on studio orders yet.
 

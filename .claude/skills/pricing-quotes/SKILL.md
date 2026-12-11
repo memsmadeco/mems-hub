@@ -29,7 +29,7 @@ Rule zero: **never guess a price.** Every number comes from the confirmed price 
 |---|---|---|
 | The Marquee (enclosed, DSLR, prints) | Prints | Extra hour |
 | The Heirloom (vintage wood) | Digital only | Custom print template (included?) |
-| The Keepsake (with Mems Studio keychains) | Prints + digital | Keychains per guest / keychain bar |
+| The Keepsake (with Mems Studio keychains) | Prints + digital | Keychains per guest / keychain bar: **two tiers**, Classic (outsourced, affordable) or Studio-made (3D printed, premium); prices owner-set |
 | | Keepsake Collection | Backdrop / drapes choice |
 | | | Guest book / album |
 | | | Travel outside DFW |
