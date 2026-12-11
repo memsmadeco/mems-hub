@@ -16,6 +16,8 @@ Local work needs no approval: editing files, building, and testing on the local 
 
 One yes covers only the action described. Ask again for the next one.
 
+When asking to push, list in plain bullet points what each commit changes (which files or playbooks, and what is different), so the owner knows exactly what goes to GitHub.
+
 ## Other standing rules
 
 - Notion is read-only reference. Never create, edit or delete anything in Notion.
